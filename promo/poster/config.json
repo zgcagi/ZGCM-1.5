@@ -1,0 +1,10 @@
+{
+  "_comment": "Poster links. QR codes and the URL list in the release panel are generated from these. Set 'paper' to the arXiv URL once known: it adds a fourth QR code (Paper) to the header and a line to the release panel.",
+  "links": {
+    "code": "https://github.com/zgcagi/ZGCM-1.5",
+    "model": "https://huggingface.co/zgcagi/ZGCM-1.5-27B",
+    "data": "https://huggingface.co/datasets/zgcagi/ZGCM-1.5-Data",
+    "paper": null
+  },
+  "contact": "Yifei Shen · shenyifei@bza.edu.cn"
+}

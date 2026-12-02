@@ -1,0 +1,12 @@
+# Build tools for the promo kit (page, intro video, poster). Python 3.10+.
+# After installing: python -m playwright install chromium
+playwright>=1.48
+pymupdf>=1.24
+fonttools>=4.50
+brotli>=1.1
+pillow>=10
+numpy>=1.26
+scipy>=1.11
+segno>=1.6
+edge-tts>=6.1
+imageio-ffmpeg>=0.5

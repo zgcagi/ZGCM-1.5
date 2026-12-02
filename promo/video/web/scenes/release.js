@@ -1,0 +1,52 @@
+/* Scene 12 · Open release: four artifacts + links with QR codes. */
+E.scene({
+  id: "release",
+  build(root) {
+    const C = E.C, D = window.DATA, st = {};
+    const icon = (k) => {
+      const s = `fill="none" stroke="${C.blue}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;
+      return {
+        w: `<svg width="64" height="64" viewBox="0 0 64 64"><path d="M32 6 54 18v28L32 58 10 46V18z" ${s}/><path d="M10 18l22 12 22-12M32 30v28" ${s}/></svg>`,
+        d: `<svg width="64" height="64" viewBox="0 0 64 64"><ellipse cx="32" cy="14" rx="20" ry="7" ${s}/><path d="M12 14v36c0 4 9 7 20 7s20-3 20-7V14M12 26c0 4 9 7 20 7s20-3 20-7M12 38c0 4 9 7 20 7s20-3 20-7" ${s}/></svg>`,
+        e: `<svg width="64" height="64" viewBox="0 0 64 64"><rect x="7" y="11" width="50" height="42" rx="6" ${s}/><path d="M7 21h50M17 33l7 6-7 6M30 45h14" ${s}/></svg>`,
+        i: `<svg width="64" height="64" viewBox="0 0 64 64"><path d="M23 18 9 32l14 14M41 18l14 14-14 14M36 12l-8 40" ${s}/></svg>`,
+      }[k];
+    };
+    const cards = [
+      ["w", "Model weights", D.meta.short],
+      ["d", "Training data", "verified trajectories"],
+      ["e", "Environments", "executable tasks"],
+      ["i", "Infrastructure code", "training + evaluation"],
+    ];
+    const cw = (1728 - 3 * 32) / 4;
+    st.cards = cards.map(([k, a, b], i) => {
+      const n = E.box(root, 96 + i * (cw + 32), 226, cw, 230, "card");
+      n.innerHTML = `<div style="position:absolute;left:34px;top:32px">${icon(k)}</div>` +
+        `<div style="position:absolute;left:34px;top:118px;font:600 31px/38px var(--zg-sans);color:${C.ink}">${a}</div>` +
+        `<div style="position:absolute;left:34px;top:162px;font:500 21px/30px var(--zg-sans);color:${C.muted}">${b}</div>`;
+      return n;
+    });
+    const L = D.meta.links;
+    const links = [["Code", L.code, "qr-code"], ["Model", L.model, "qr-model"], ["Data", L.data, "qr-data"]];
+    st.links = links.map(([lab, url, qr], i) => {
+      const n = E.box(root, 96 + i * 592, 530, 544, 380, "");
+      n.style.textAlign = "center";
+      const im = E.el("img", { src: `../../shared/qr/${qr}.svg`, alt: "" }, n);
+      Object.assign(im.style, { width: "196px", height: "196px", display: "block", margin: "0 auto", background: "#fff", padding: "14px", borderRadius: "14px", boxShadow: "0 8px 24px rgba(30,42,60,0.08)" });
+      E.el("div", {}, n, `<span style="font:600 24px/34px var(--zg-sans);color:${C.ink}">${lab}</span>`).style.marginTop = "22px";
+      E.el("div", {}, n, `<span style="font:500 19px/28px var(--zg-mono);color:${C.blue}">${url.replace("https://", "")}</span>`);
+      return n;
+    });
+    return st;
+  },
+  update(t, st) {
+    const M = E.M;
+    const tc = [M("c1.w"), M("c1.d"), M("c1.e"), M("c1.i")];
+    st.cards.forEach((n, i) => {
+      const k = E.tw(t, tc[i] - 0.2, 0.6, E.ease.outQuart);
+      E.show(n, k, 0, (1 - k) * 30, 0.96 + 0.04 * k);
+    });
+    const to = M("c1.open") - 0.35;
+    st.links.forEach((n, i) => E.reveal(n, E.tw(t, to + i * 0.15, 0.7, E.ease.outQuart), 20));
+  },
+});

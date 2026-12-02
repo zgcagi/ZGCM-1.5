@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training</title>
+  <meta name="description" content="ZGCM-1.5-27B is a fully open agentic model post-trained from Qwen3.8-27B with Environment–Task RSI. It improves on all 16 targeted settings, and seven findings map the gains and limits of benchmaxxing. Weights, training data, environments and code are open.">
+  <meta name="theme-color" content="#0A101E">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Social preview. Crawlers need absolute URLs: update the two URLs below if the site lives elsewhere (see README). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZGCM-1.5">
+  <meta property="og:title" content="ZGCM-1.5-27B: The Gains and Limits of Benchmaxxing in Post-Training">
+  <meta property="og:description" content="A fully open agentic model post-trained from Qwen3.8-27B. Gains on all 16 targeted settings, seven findings, three lessons. Weights, data, environments and code are open.">
+  <meta property="og:url" content="https://zgcagi.github.io/ZGCM-1.5/">
+  <meta property="og:image" content="https://zgcagi.github.io/ZGCM-1.5/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ZGCM-1.5-27B: a fully open study of the gains and limits of benchmaxxing in post-training.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ZGCM-1.5-27B: The Gains and Limits of Benchmaxxing in Post-Training">
+  <meta name="twitter:description" content="A fully open agentic model post-trained from Qwen3.8-27B. Gains on all 16 targeted settings, seven findings, three lessons.">
+  <meta name="twitter:image" content="https://zgcagi.github.io/ZGCM-1.5/assets/img/social-card.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <script>
+    /* Preload the two main faces when served over http(s); file:// previews skip it (fonts still load via fonts.css). */
+    (function () {
+      if (!/^https?:$/.test(location.protocol)) return;
+      ['newsreader-normal-latin', 'inter-normal-latin'].forEach(function (f) {
+        var l = document.createElement('link');
+        l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous';
+        l.href = 'assets/fonts/' + f + '.woff2';
+        document.head.appendChild(l);
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+
+  <script>document.documentElement.className = 'js';</script>
+  <script src="assets/js/site.config.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/viz.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/bg.js" defer></script>
+</head>
+<body>
+
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="zg-grad" gradientUnits="userSpaceOnUse" x1="52.4" y1="62.2" x2="84.5" y2="47.0">
+      <stop offset="0" stop-color="#C4B8FF"/><stop offset="1" stop-color="#6AA0F0"/>
+    </linearGradient>
+    <linearGradient id="zg-grad-w" gradientUnits="userSpaceOnUse" x1="52.4" y1="62.2" x2="84.5" y2="47.0">
+      <stop offset="0" stop-color="#CFC8EE"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <symbol id="zg-mark" viewBox="0 0 100 100">
+      <path d="M52.4 62.2 L52.5 63.0 52.5 63.8 52.5 64.7 52.5 65.6 52.3 66.4 52.1 67.3 51.9 68.2 51.6 69.1 51.2 70.0 50.8 70.9 50.3 71.7 49.7 72.6 49.1 73.4 48.4 74.2 47.7 74.9 46.9 75.7 46.0 76.3 45.1 77.0 44.1 77.5 43.1 78.1 42.0 78.6 40.9 79.0 39.7 79.3 38.5 79.6 37.3 79.8 36.0 79.9 34.7 80.0 33.4 80.0 32.1 79.9 30.8 79.7 29.4 79.4 28.1 79.0 26.8 78.6 25.5 78.1 24.2 77.5 22.9 76.8 21.6 76.0 20.4 75.1 19.3 74.1 18.1 73.1 17.1 72.0 16.1 70.8 15.1 69.5 14.2 68.2 13.4 66.8 12.7 65.3 12.0 63.8 11.5 62.2 11.0 60.6 10.6 58.9 10.3 57.2 10.2 55.4 10.1 53.7 10.1 51.9 10.2 50.1 10.5 48.3 10.8 46.5 11.3 44.6 11.9 42.8 12.6 41.1 13.4 39.3 14.3 37.6 15.3 35.9 16.4 34.3 17.7 32.8 19.0 31.2 20.5 29.8 22.0 28.4 23.6 27.2 25.4 26.0 27.2 24.9 29.0 23.9 31.0 23.0 33.0 22.2 35.1 21.5 37.2 21.0 39.4 20.5 41.6 20.2 43.9 20.1 46.2 20.0 48.5 20.1 50.8 20.3 53.1 20.7 55.4 21.2 57.7 21.9 59.9 22.6 62.2 23.6 64.4 24.6 66.5 25.8 68.6 27.2 70.6 28.6 72.5 30.2 74.4 31.9" fill="none" stroke-width="12.14" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--mark-stroke, url(#zg-grad))"/>
+      <path d="M86.8 51.53 L61.5 37.22 L89.93 22.63 Z" stroke-width="3.2" stroke-linejoin="round" style="fill: var(--mark-head, #6AA0F0); stroke: var(--mark-head, #6AA0F0)"/>
+    </symbol>
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.4 5.5l-2.8 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-model" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-data" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V6M5 12v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-6"/></g></symbol>
+    <symbol id="i-env" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="m7.5 9.5 3 2.5-3 2.5M12.5 15h4"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m21 16-5.5-5.5L5 20"/></g></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5M12 12l-6 6"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg__glow bg__glow--a"></div>
+  <div class="bg__glow bg__glow--b"></div>
+  <div class="bg__glow bg__glow--c"></div>
+  <canvas class="bg__flow"></canvas>
+  <div class="bg__grain"></div>
+</div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav" data-state="hero" id="site-nav">
+  <div class="container site-nav__inner">
+    <a class="wordmark" href="#top" aria-label="ZGCM-1.5, back to top">
+      <svg class="wordmark__mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#zg-mark"/></svg>
+      <span class="wordmark__text" aria-hidden="true"><b>ZGCM</b><span class="wordmark__ver">-1.5</span></span>
+    </a>
+    <nav class="site-nav__links" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#findings">Findings</a>
+      <a href="#efficiency">Efficiency</a>
+      <a href="#release">Release</a>
+      <a href="#cite">Cite</a>
+    </nav>
+    <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sheet">
+      <span class="sr-only">Sections menu</span>
+      <span class="burger" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+  <nav class="site-nav__sheet" id="nav-sheet" aria-label="Sections (menu)" hidden>
+    <a href="#overview"><span>01</span>Overview</a>
+    <a href="#method"><span>02</span>Method</a>
+    <a href="#results"><span>03</span>Results</a>
+    <a href="#findings"><span>04</span>Findings</a>
+    <a href="#efficiency"><span>05</span>Efficiency</a>
+    <a href="#release"><span>06</span>Release</a>
+    <a href="#cite"><span>07</span>Cite</a>
+  </nav>
+  <div class="site-nav__progress" aria-hidden="true"><span></span></div>
+</header>
+
+<main id="main">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__backdrop" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="hero__kicker">Fully open agentic model <span aria-hidden="true">·</span> post-trained from Qwen3.8-27B</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__name">ZGCM-1.5-27B</span>
+          <span class="hero__sub">A fully open study of the <em>gains and limits</em> of benchmaxxing in post-training</span>
+        </h1>
+        <div class="hero__byline">
+          <p class="hero__team">ZGCM Team</p>
+          <ul class="hero__affils" aria-label="Affiliations">
+            <li><img src="assets/img/zgca-seal-white.png" alt="" width="36" height="36">Zhongguancun Academy</li>
+            <li><img src="assets/img/zgcai-seal-white.png" alt="" width="36" height="36">Zhongguancun Institute of Artificial Intelligence</li>
+          </ul>
+        </div>
+        <div class="hero__actions">
+          <a class="pill pill--primary" data-link="paper" aria-disabled="true" title="The arXiv link goes live soon">
+            <svg class="i" aria-hidden="true"><use href="#i-paper"/></svg>Paper<span class="pill__badge" data-paper-badge>soon</span>
+          </a>
+          <a class="pill" href="https://github.com/zgcagi/ZGCM-1.5" data-link="code">
+            <svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Code
+          </a>
+          <a class="pill" href="https://huggingface.co/zgcagi/ZGCM-1.5-27B" data-link="model">
+            <svg class="i" aria-hidden="true"><use href="#i-model"/></svg>Model
+          </a>
+          <a class="pill" href="https://huggingface.co/datasets/zgcagi/ZGCM-1.5-Data" data-link="data">
+            <svg class="i" aria-hidden="true"><use href="#i-data"/></svg>Data
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <svg class="orbit" viewBox="0 0 640 560" focusable="false">
+          <g class="orbit__rings"></g>
+          <g class="orbit__back"></g>
+          <g class="orbit__mark" transform="translate(212 172) scale(2.15)">
+            <circle class="orbit__glow" cx="50" cy="50" r="46"/>
+            <path class="orbit__stroke" d="M52.4 62.2 L52.5 63.0 52.5 63.8 52.5 64.7 52.5 65.6 52.3 66.4 52.1 67.3 51.9 68.2 51.6 69.1 51.2 70.0 50.8 70.9 50.3 71.7 49.7 72.6 49.1 73.4 48.4 74.2 47.7 74.9 46.9 75.7 46.0 76.3 45.1 77.0 44.1 77.5 43.1 78.1 42.0 78.6 40.9 79.0 39.7 79.3 38.5 79.6 37.3 79.8 36.0 79.9 34.7 80.0 33.4 80.0 32.1 79.9 30.8 79.7 29.4 79.4 28.1 79.0 26.8 78.6 25.5 78.1 24.2 77.5 22.9 76.8 21.6 76.0 20.4 75.1 19.3 74.1 18.1 73.1 17.1 72.0 16.1 70.8 15.1 69.5 14.2 68.2 13.4 66.8 12.7 65.3 12.0 63.8 11.5 62.2 11.0 60.6 10.6 58.9 10.3 57.2 10.2 55.4 10.1 53.7 10.1 51.9 10.2 50.1 10.5 48.3 10.8 46.5 11.3 44.6 11.9 42.8 12.6 41.1 13.4 39.3 14.3 37.6 15.3 35.9 16.4 34.3 17.7 32.8 19.0 31.2 20.5 29.8 22.0 28.4 23.6 27.2 25.4 26.0 27.2 24.9 29.0 23.9 31.0 23.0 33.0 22.2 35.1 21.5 37.2 21.0 39.4 20.5 41.6 20.2 43.9 20.1 46.2 20.0 48.5 20.1 50.8 20.3 53.1 20.7 55.4 21.2 57.7 21.9 59.9 22.6 62.2 23.6 64.4 24.6 66.5 25.8 68.6 27.2 70.6 28.6 72.5 30.2 74.4 31.9" fill="none" stroke="url(#zg-grad-w)" stroke-width="12.14" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="orbit__head" d="M86.8 51.53 L61.5 37.22 L89.93 22.63 Z" fill="#fff" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/>
+          </g>
+          <g class="orbit__front"></g>
+        </svg>
+        <p class="orbit__legend">
+          <span><i class="odot odot--t"></i><b data-v="p:benchmarks.targeted_families.length">12</b> targeted benchmark families</span>
+          <span><i class="odot odot--h"></i><b data-v="p:benchmarks.held_out.length">6</b> held-out benchmarks</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== STATS ============================== -->
+  <section class="stats" aria-label="Headline numbers">
+    <div class="container">
+      <ul class="stats__grid">
+        <li class="stat">
+          <p class="stat__num"><span data-v="p:in_distribution.derived.improves_over_base_on">16</span><span class="stat__of">/<span data-v="p:in_distribution.derived.settings">16</span></span></p>
+          <p class="stat__label">targeted settings improved over the base model</p>
+        </li>
+        <li class="stat">
+          <p class="stat__num"><span data-v="id:DeepSWE v1.1:delta" data-fmt="s2">+15.30</span><span class="stat__unit">pp</span></p>
+          <p class="stat__label">on DeepSWE, <span data-v="id:DeepSWE v1.1:qwen" data-fmt="2">42.20</span> → <span data-v="id:DeepSWE v1.1:zgcm" data-fmt="2">57.50</span></p>
+        </li>
+        <li class="stat">
+          <p class="stat__num"><span data-v="id:GDPval-AA v2:zgcm" data-fmt="0">1602</span><span class="stat__unit">Elo</span></p>
+          <p class="stat__label">on GDPval-AA v2, up from <span data-v="id:GDPval-AA v2:qwen" data-fmt="0">1427</span></p>
+        </li>
+        <li class="stat">
+          <p class="stat__num"><span data-v="p:sft_speedup.projected_final.speedup" data-fmt="2">3.23</span><span class="stat__x">×</span></p>
+          <p class="stat__label">faster joint SFT, with a training stack tuned by an AI agent</p>
+        </li>
+        <li class="stat">
+          <p class="stat__num">4<span class="stat__x">×</span></p>
+          <p class="stat__label">faster inference from native MXFP4 training</p>
+        </li>
+        <li class="stat">
+          <p class="stat__num stat__num--word">Open</p>
+          <p class="stat__label">weights, training data, environments and infrastructure code</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== TEASER ============================== -->
+  <section class="teaser" aria-label="Teaser figure">
+    <div class="container">
+      <figure class="slot reveal" data-slot="teaser" style="--slot-ratio: 2.2">
+        <div class="slot__frame">
+          <img class="slot__img" src="assets/img/teaser.png" alt="Teaser figure for ZGCM-1.5-27B" decoding="async"
+               onload="this.closest('.slot').classList.add('is-loaded')"
+               onerror="this.closest('.slot').classList.add('is-missing')">
+          <div class="slot__ph" aria-hidden="true">
+            <svg class="slot__ph-icon"><use href="#i-image"/></svg>
+            <p class="slot__ph-title">Teaser figure</p>
+            <p class="slot__ph-meta">Aspect ratio 2.2 : 1 <span>·</span> <code>assets/img/teaser.png</code></p>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================== VIDEO ============================== -->
+  <section class="video-sec" id="video" aria-labelledby="video-title">
+    <div class="container">
+      <div class="video-sec__head reveal">
+        <div>
+          <p class="kicker">Video</p>
+          <h2 class="video-sec__title" id="video-title">A narrated tour of <em>ZGCM-1.5</em></h2>
+        </div>
+        <a class="text-link video-sec__dl" href="assets/video/zgcm15_intro.mp4" download hidden>
+          Download MP4 <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
+        </a>
+      </div>
+      <div class="video-frame reveal" id="video-frame">
+        <video class="video-frame__el" controls playsinline preload="metadata"
+               src="assets/video/zgcm15_intro.mp4" poster="assets/video/zgcm15_intro_poster.jpg"
+               aria-label="Intro video for ZGCM-1.5-27B"></video>
+        <div class="video-frame__ph">
+          <div class="video-frame__ph-inner">
+            <svg class="video-frame__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#zg-mark"/></svg>
+            <p class="video-frame__ph-kicker">Narrated introduction</p>
+            <p class="video-frame__ph-title">ZGCM-1.5-27B, <em>in motion</em></p>
+            <p class="video-frame__ph-note">The intro video premieres here soon.</p>
+          </div>
+          <span class="video-frame__ph-play" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 01 OVERVIEW ============================== -->
+  <section class="section" id="overview" aria-labelledby="overview-title">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="kicker"><span class="kicker__num">01</span>Overview</p>
+        <h2 class="sec-title sec-title--quote" id="overview-title"><span class="q">“</span>An agent can score higher on a benchmark and still be <em>more frustrating to use.</em>”</h2>
+        <p class="sec-attrib">The opening line of the paper</p>
+      </header>
+
+      <div class="question reveal">
+        <p class="question__label">The central question</p>
+        <p class="question__text">When does benchmark-guided <span class="nw">post-training</span> make agents <em>more useful in practice?</em></p>
+      </div>
+
+      <div class="abstract reveal">
+        <h3 class="abstract__title">Abstract</h3>
+        <div class="abstract__body prose">
+          <p>Public benchmarks are a natural guide for post-training: a failed run can pinpoint a missing step, such as an overlooked file or an unverified deliverable. We study <em>benchmaxxing</em> in this sense. Benchmark failures diagnose capability gaps, and the model trains on newly constructed tasks screened for contamination. ZGCM-1.5-27B is a fully open agentic model post-trained from Qwen3.8-27B through <strong>Environment–Task RSI</strong>, which iteratively converts failures into executable tasks and environments and collects verified successful trajectories.</p>
+          <p>ZGCM-1.5-27B improves over its base on all <span data-v="p:in_distribution.derived.settings">16</span> targeted settings, spanning software engineering, terminal operation, professional and workspace workflows, tool use and biological data analysis. It outperforms Nex-N2.5-Pro (397B) on <span data-v="h2h:nex:wins">15</span> settings with <span data-v="h2h:nex:ties">1</span> tie and Ornith-1.5-122B on <span data-v="h2h:ornith:wins">13</span>, and exceeds publicly reported GLM-5.2 scores on <span data-v="h2h:glm:wins">7</span> of <span data-v="h2h:glm:compared">9</span>. On held-out benchmarks it gains on OfficeQA-Pro V2, SWE-bench Pro, HLE w/ tools and ALE. An AI agent made joint SFT <span data-v="p:sft_speedup.projected_final.speedup" data-fmt="2">3.23</span>× faster, and native 4-bit training delivers 4× faster inference.</p>
+          <p>Seven findings distill three lessons: skills belong at rollout time; complementary tasks transfer when capabilities align; and higher benchmark scores can cost user experience. We release the <strong>model weights, training data, environments and infrastructure code</strong>.</p>
+        </div>
+      </div>
+
+      <div class="lessons">
+        <div class="lessons__head reveal">
+          <h3 class="block-title">Three lessons from seven findings</h3>
+          <a class="text-link" href="#findings">All findings <svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
+        </div>
+        <ol class="lessons__grid">
+          <li class="lesson lesson--skills reveal">
+            <p class="lesson__num">Lesson 1 <span>Findings 1–3</span></p>
+            <h4 class="lesson__title">Skills belong at rollout time</h4>
+            <p class="lesson__body">Procedural skills help teachers and the base model complete harder tasks. Skills guide rollouts; the student trains on the trajectories and runs skill-free.</p>
+            <p class="lesson__ev"><span>FrontierFinance R<sub>all</sub></span><b><span data-v="ff:base:r_all" data-fmt="2">48.37</span> → <span data-v="ff:skill:r_all" data-fmt="2">58.15</span></b></p>
+            <a class="lesson__link" href="#lesson-1">Read lesson 1<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
+          </li>
+          <li class="lesson lesson--transfer reveal">
+            <p class="lesson__num">Lesson 2 <span>Findings 4, 5, 7</span></p>
+            <h4 class="lesson__title">Complementary tasks transfer when capabilities align</h4>
+            <p class="lesson__body">Joint training builds shared execution skills: locating information, checking results, recovering from errors. Gains carry to held-out office, reasoning and SWE tasks and hold up when an evaluator changes.</p>
+            <p class="lesson__ev"><span>OfficeQA-Pro V2, held-out</span><b><span data-v="ood:OfficeQA-Pro V2:delta" data-fmt="s2">+10.00</span> pp</b></p>
+            <a class="lesson__link" href="#lesson-2">Read lesson 2<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
+          </li>
+          <li class="lesson lesson--cost reveal">
+            <p class="lesson__num">Lesson 3 <span>Finding 6</span></p>
+            <h4 class="lesson__title">Higher scores can cost user experience</h4>
+            <p class="lesson__body">Benchmark-targeted training can lengthen executions: more tool calls, repeated deliberation, and a context window spent before the agent delivers.</p>
+            <p class="lesson__ev"><span>Tool calls per task</span><b><span data-v="p:frontierfinance_skill_distillation.tool_calls_per_task_before" data-fmt="2">49.36</span> → <span data-v="p:frontierfinance_skill_distillation.tool_calls_per_task_after" data-fmt="2">129.69</span></b></p>
+            <a class="lesson__link" href="#lesson-3">Read lesson 3<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 02 METHOD ============================== -->
+  <section class="section section--alt" id="method" aria-labelledby="method-title">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="kicker"><span class="kicker__num">02</span>Method</p>
+        <h2 class="sec-title" id="method-title">Environment–Task RSI turns <em>failures into new tasks</em></h2>
+        <p class="lede">For each targeted benchmark, a loop diagnoses where the model fails, builds new executable tasks and environments around the missing capabilities, collects verified trajectories, trains a benchmark-specific expert and re-evaluates. The remaining failures decide what to build next. RSI stands for recursive self-improvement; original benchmark instances are excluded from training.</p>
+      </header>
+
+      <div class="card loop reveal" id="rsi-loop">
+        <div class="loop__head">
+          <div>
+            <p class="card__kicker">Interactive · one benchmark, many rounds</p>
+            <h3 class="card__title">The Environment–Task RSI loop</h3>
+          </div>
+          <p class="loop__hint">Select a stage, or use the arrow keys</p>
+        </div>
+        <div class="loop__body">
+          <div class="loop__diagram" data-viz="loop"></div>
+          <div class="loop__panel" id="loop-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+        <div class="loop__foot">
+          <svg class="i" aria-hidden="true"><use href="#i-right"/></svg>
+          <p>After the loop, every benchmark's accumulated data merges with general data, smaller datasets upsampled, and <strong>one joint SFT</strong> from the original Qwen3.8-27B checkpoint produces <strong>ZGCM-1.5-27B</strong>.</p>
+        </div>
+      </div>
+
+      <div class="fig-cards">
+        <figure class="card fig-card reveal">
+          <div class="fig-card__text">
+            <p class="card__kicker">Paper figure · pipeline</p>
+            <h3 class="card__title">Three rollout routes feed every benchmark loop</h3>
+            <p class="card__body">Each targeted benchmark gets its own rounds of task construction, rollouts, data accumulation, training and evaluation, with failures guiding the next round. The accumulated datasets then merge for joint SFT, and every SFT run starts from the original Qwen3.8-27B checkpoint.</p>
+          </div>
+          <div class="fig-card__media">
+            <div class="fig-scroll">
+              <img src="assets/img/pipeline.svg" alt="Pipeline diagram: task construction feeds three rollout routes (teacher distillation with DeepSeek-V4.1-Flash or Qwen3.8-Max, skill-assisted teacher distillation with Qwen3.8-Flash, skill-assisted self-distillation with Qwen3.8-27B) into a loop of training a domain expert, evaluation, and filtering and accumulating traces, followed by a mixture-ratio ablation and joint SFT of ZGCM 1.5-27B." width="1725" height="375" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption class="fig-cap"><span>Skills guide rollout generation and are stripped from student training inputs; evaluation runs skill-free.</span><button class="fig-zoom" type="button" data-zoom="assets/img/pipeline.svg" data-zoom-alt="Post-training pipeline diagram"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge figure</button></figcaption>
+        </figure>
+
+        <figure class="card fig-card reveal">
+          <div class="fig-card__text">
+            <p class="card__kicker">Paper figure · task construction</p>
+            <h3 class="card__title">Capability-driven task construction</h3>
+            <p class="card__body">Failures on reference tasks are decomposed into atomic capabilities and recomposed into substantively new variants. A task enters rollout once task-quality validation and decontamination both pass; issues found in rollouts flow back into task composition, and accepted trajectories become training data.</p>
+          </div>
+          <div class="fig-card__media">
+            <div class="fig-scroll">
+              <picture>
+                <source srcset="assets/img/task_construction.webp" type="image/webp">
+                <img src="assets/img/task_construction.png" alt="Eight-step task construction pipeline: 1 reference task analysis, 2 atomic capability decomposition, 3 component variant generation, 4 task composition, then 5 task quality validation and 6 decontamination (both must pass), 7 real agent rollouts and 8 data delivery; issues found in rollouts feed back to task composition." width="2400" height="671" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </div>
+          <figcaption class="fig-cap"><span>Difficulty is calibrated through teacher trial runs; revised tasks are validated again as new versions.</span><button class="fig-zoom" type="button" data-zoom="assets/img/task_construction.png" data-zoom-alt="Task construction pipeline diagram"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge figure</button></figcaption>
+        </figure>
+      </div>
+
+      <div class="routes">
+        <div class="block-head reveal">
+          <h3 class="block-title">Three routes to trajectories the student can learn from</h3>
+          <p class="block-lede">Each dataset picks its route by trajectory quality, collection cost and how well the student learns from the demonstrations.</p>
+        </div>
+        <ol class="routes__grid">
+          <li class="route route--teacher reveal">
+            <p class="route__num">Route 1</p>
+            <h4 class="route__title">Teacher distillation</h4>
+            <p class="route__who"><span>Teacher</span>DeepSeek-V4.1-Flash or Qwen3.8-Max</p>
+            <p class="route__body">Executions are sampled directly from a stronger teacher. A one-epoch in-sample check confirms the student improves on the very tasks it trains on before the teacher is adopted.</p>
+          </li>
+          <li class="route route--skillteacher reveal">
+            <p class="route__num">Route 2</p>
+            <h4 class="route__title">Skill-assisted teacher distillation</h4>
+            <p class="route__who"><span>Teacher</span>Qwen3.8-Flash + a SkillOpt-Lite skill</p>
+            <p class="route__body">A procedural skill is optimized with SkillOpt-Lite for three epochs, frozen, and appended to the teacher prompt during rollouts. The compact teacher keeps collection affordable.</p>
+          </li>
+          <li class="route route--self reveal">
+            <p class="route__num">Route 3</p>
+            <h4 class="route__title">Skill-assisted self-distillation</h4>
+            <p class="route__who"><span>Teacher</span>Qwen3.8-27B itself + multiple skills</p>
+            <p class="route__body">The base model generates its own demonstrations. Several skills, one per task family or alternative versions of one skill pooled together, widen the set of tasks it solves.</p>
+          </li>
+        </ol>
+        <div class="skillfree reveal">
+          <p class="skillfree__title">Skills guide rollouts; <em>the student runs skill-free.</em></p>
+          <ol class="skillfree__flow" aria-label="How skills enter and leave the pipeline">
+            <li class="sf sf--skill">Rollout prompt <b>+ skill</b></li>
+            <li class="sf">Verified trajectory</li>
+            <li class="sf sf--strip">Skill text stripped</li>
+            <li class="sf sf--student">Student SFT</li>
+            <li class="sf sf--eval">Skill-free evaluation</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="datamix">
+        <div class="datamix__text reveal">
+          <p class="kicker kicker--plain">Data mix</p>
+          <h3 class="block-title">Benchmark data plus general data, merged into one joint SFT</h3>
+          <p class="block-lede">General data rounds out the mixture: queries from public datasets and earlier collections covering math, search, coding and chat, each re-rolled by Qwen3.8-27B. Per-benchmark datasets merge, smaller ones are upsampled to comparable exposure, and a single joint SFT from the original checkpoint produces ZGCM-1.5-27B.</p>
+          <ul class="tags" aria-label="General data domains">
+            <li>Math</li><li>Search</li><li>Coding</li><li>Chat</li>
+          </ul>
+        </div>
+        <figure class="slot slot--datamix reveal" data-slot="dataMix" style="--slot-ratio: 1.3333">
+          <div class="slot__frame">
+            <img class="slot__img" src="assets/img/data_mix.png" alt="Composition of the full ZGCM-1.5 training set" loading="lazy" decoding="async"
+                 onload="this.closest('.slot').classList.add('is-loaded')"
+                 onerror="this.closest('.slot').classList.add('is-missing')">
+            <div class="slot__ph" aria-hidden="true">
+              <svg class="slot__ph-icon"><use href="#i-pie"/></svg>
+              <p class="slot__ph-title">Training data composition</p>
+              <p class="slot__ph-meta">Aspect ratio 4 : 3 <span>·</span> <code>assets/img/data_mix.png</code></p>
+            </div>
+          </div>
+          <figcaption class="fig-cap">Composition of the full training set.</figcaption>
+        </figure>
+      </div>
+
+      <div class="setup reveal">
+        <p class="kicker kicker--plain">Training setup</p>
+        <dl class="setup__grid">
+          <div><dt>Base model</dt><dd data-v="p:meta.base_model" data-fmt="text">Qwen3.8-27B</dd></div>
+          <div><dt>Epochs</dt><dd><span data-v="p:training_setup.epochs">3</span>, full supervised fine-tuning</dd></div>
+          <div><dt>Trainable</dt><dd>All language-model parameters; vision encoder and merger frozen</dd></div>
+          <div><dt>Global batch</dt><dd data-v="p:training_setup.global_batch">64</dd></div>
+          <div><dt>Max sequence</dt><dd><span data-v="p:training_setup.max_seq_len" data-fmt="int">262,144</span> tokens</dd></div>
+          <div><dt>Hardware</dt><dd><span data-v="p:training_setup.gpus">64</span> GPUs, 8 nodes × 8</dd></div>
+          <div><dt>Parallelism</dt><dd>FSDP2 sharding + 8-way sequence parallelism</dd></div>
+          <div><dt>Precision</dt><dd>BF16 compute, FP32 parameters</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 03 RESULTS ============================== -->
+  <section class="section" id="results" aria-labelledby="results-title">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="kicker"><span class="kicker__num">03</span>Results</p>
+        <h2 class="sec-title" id="results-title">Gains on <em>all <span data-v="p:in_distribution.derived.improves_over_base_on">16</span></em> targeted settings</h2>
+        <p class="lede">Among the seven models below 400B parameters, ZGCM-1.5-27B ranks first on <span data-v="p:in_distribution.derived.best_below_400B.length">9</span> of <span data-v="p:in_distribution.derived.settings">16</span> settings and second on <span data-v="p:in_distribution.derived.second_below_400B.length">5</span> more. Six held-out benchmarks measure how far the gains carry.</p>
+      </header>
+
+      <div class="suite reveal" aria-label="Evaluation suite">
+        <div class="suite__row">
+          <p class="suite__label"><b>Targeted</b><span><span data-v="p:benchmarks.targeted_families.length">12</span> families · <span data-v="p:in_distribution.derived.settings">16</span> settings</span></p>
+          <ul class="suite__list" data-list="targeted"></ul>
+        </div>
+        <div class="suite__row">
+          <p class="suite__label"><b>Held-out</b><span><span data-v="p:benchmarks.held_out.length">6</span> benchmarks</span></p>
+          <ul class="suite__list suite__list--held" data-list="heldout"></ul>
+        </div>
+      </div>
+
+      <div class="card board reveal" id="leaderboard">
+        <div class="board__head">
+          <div>
+            <p class="card__kicker">In-distribution · interactive</p>
+            <h3 class="card__title">ZGCM-1.5-27B against six models below 400B and two flagship references</h3>
+          </div>
+          <button class="switch" type="button" role="switch" aria-checked="false" id="delta-switch">
+            <span class="switch__track" aria-hidden="true"></span>Show Δ vs base
+          </button>
+        </div>
+        <div class="board__controls">
+          <div class="chips" role="group" aria-label="Filter benchmarks by group" id="group-chips"></div>
+        </div>
+        <div class="board__legend" id="board-legend" aria-live="polite"></div>
+        <div class="tbl-wrap" tabindex="0" role="region" aria-labelledby="board-caption">
+          <table class="tbl tbl--board" id="board-table">
+            <caption class="sr-only" id="board-caption">In-distribution results for 16 settings across nine models</caption>
+          </table>
+        </div>
+        <p class="board__note"><span data-v="p:in_distribution.caption" data-fmt="text">Scores are percentages except GDPval-AA v2 (Elo). Rank is among the seven models below 400B total parameters. GLM-5.2 and Kimi K3 are public flagship references.</span> Select a column header to sort; a dash marks an unreported score.</p>
+        <noscript><p class="board__note">The interactive table needs JavaScript; the full table is in the paper.</p></noscript>
+      </div>
+
+      <div class="card gains reveal" id="gains">
+        <div class="gains__head">
+          <div>
+            <p class="card__kicker">Gains over the base</p>
+            <h3 class="card__title">Every targeted setting moves up</h3>
+            <p class="card__body">From Qwen3.8-27B to ZGCM-1.5-27B. The largest gains land on DeepSWE (<span data-v="id:DeepSWE v1.1:delta" data-fmt="s2">+15.30</span>), Terminal-Bench 2.1 (<span data-v="id:Terminal-Bench 2.1:delta" data-fmt="s2">+12.36</span>) and SWE Atlas QnA (<span data-v="id:SWE Atlas QnA:delta" data-fmt="s2">+10.69</span>).</p>
+          </div>
+          <div class="gains__tools">
+            <div class="legend">
+              <span class="legend__item"><i class="sw sw--dot sw--base"></i>Qwen3.8-27B (base)</span>
+              <span class="legend__item"><i class="sw sw--dot sw--ours"></i>ZGCM-1.5-27B</span>
+            </div>
+            <div class="seg" role="group" aria-label="Order of benchmarks" id="gains-sort">
+              <button type="button" aria-pressed="true" data-sort="gain">Largest gain first</button>
+              <button type="button" aria-pressed="false" data-sort="paper">Paper order</button>
+            </div>
+          </div>
+        </div>
+        <div class="viz" data-viz="gains" role="group" aria-label="Score of Qwen3.8-27B and ZGCM-1.5-27B on 15 percentage-scored settings"></div>
+        <div class="viz viz--elo" data-viz="gains-elo" role="group" aria-label="GDPval-AA v2 Elo of Qwen3.8-27B and ZGCM-1.5-27B"></div>
+      </div>
+
+      <div class="h2h">
+        <div class="block-head reveal">
+          <h3 class="block-title">Head-to-head on the targeted settings</h3>
+          <p class="block-lede">One square per setting. Blue: ZGCM-1.5-27B scores higher. Hover or focus a square for both scores.</p>
+        </div>
+        <div class="h2h__grid" id="h2h-grid"></div>
+      </div>
+
+      <div class="card heldout reveal" id="heldout">
+        <div class="heldout__grid">
+          <div class="heldout__text">
+            <p class="card__kicker">Held-out · controlled evaluation</p>
+            <h3 class="card__title">Transfer to six held-out benchmarks</h3>
+            <p class="card__body">Qwen3.8-27B, AREX-2-27B and ZGCM-1.5-27B share task subsets and evaluation settings. ZGCM-1.5-27B gains on OfficeQA-Pro V2 (<span data-v="ood:OfficeQA-Pro V2:delta" data-fmt="s2">+10.00</span>), SWE-bench Pro (<span data-v="ood:SWE-bench Pro (110-task subset):delta" data-fmt="s2">+5.50</span>), HLE w/ tools (<span data-v="ood:HLE w/ Tools (216-task subset):delta" data-fmt="s2">+4.70</span>) and the ALE pass rate (<span data-v="ood:ALE (Pass Rate):delta" data-fmt="s2">+4.36</span>), and declines on TerminalWorld (<span data-v="ood:TerminalWorld:delta" data-fmt="s2">−4.99</span>) and BankerToolBench (<span data-v="ood:BankerToolBench (Pass@1):delta" data-fmt="s2">−4.00</span>).</p>
+            <p class="card__body">Against GLM-5.2's publicly reported numbers it is competitive on ALE (<span data-v="ood:ALE (Pass Rate):zgcm" data-fmt="2">21.50</span> vs <span data-v="ood:ALE (Pass Rate):glm_public" data-fmt="2">20.39</span> pass rate) and OfficeQA-Pro V2 (<span data-v="ood:OfficeQA-Pro V2:zgcm" data-fmt="2">43.33</span> vs <span data-v="ood:OfficeQA-Pro V2:glm_public" data-fmt="2">40.00</span>).</p>
+            <div class="legend legend--tight">
+              <span class="legend__item"><i class="sw sw--bar sw--gain"></i>Gain vs Qwen3.8-27B</span>
+              <span class="legend__item"><i class="sw sw--bar sw--loss"></i>Decline vs Qwen3.8-27B</span>
+            </div>
+          </div>
+          <div class="viz" data-viz="heldout" role="group" aria-label="Change of ZGCM-1.5-27B versus Qwen3.8-27B on held-out benchmarks"></div>
+        </div>
+        <div class="tbl-wrap tbl-wrap--plain" tabindex="0" role="region" aria-label="Held-out results table">
+          <table class="tbl tbl--ood" id="ood-table"></table>
+        </div>
+        <p class="board__note" data-v="p:out_of_distribution.caption" data-fmt="text">Qwen3.8-27B, AREX-2-27B and ZGCM-1.5-27B use identical task subsets and evaluation settings. GLM-5.2 values are publicly reported references from different benchmark versions, task sets or harnesses.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 04 FINDINGS ============================== -->
+  <section class="section section--alt" id="findings" aria-labelledby="findings-title">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="kicker"><span class="kicker__num">04</span>Findings</p>
+        <h2 class="sec-title" id="findings-title">Seven findings, <em>three lessons</em></h2>
+        <p class="lede">Pilots, ablations and held-out runs map where benchmaxxing pays off, where it transfers, and what it costs.</p>
+      </header>
+
+      <!-- Lesson 1 -->
+      <div class="lesson-group lesson-group--skills" id="lesson-1">
+        <div class="lg-head reveal">
+          <p class="lg-head__num">Lesson 1</p>
+          <h3 class="lg-head__title">Skills belong at rollout time</h3>
+          <p class="lg-head__lede">Rollout-time skills improve both teacher distillation and self-distillation, and the student runs skill-free.</p>
+        </div>
+        <div class="fgrid">
+          <article class="card finding reveal" aria-labelledby="f1-title">
+            <p class="finding__tag"><b>Finding 1</b>Teacher selection</p>
+            <h4 class="finding__title" id="f1-title">Choose teachers by what the student learns</h4>
+            <p class="finding__body">Solving the task is the prerequisite; the student's response is the deciding test. In pilots on some datasets, fine-tuning on successful DeepSeek-V4.1-Flash trajectories lowered the student's score even on its training tasks, so each candidate teacher now gets a one-epoch in-sample check.</p>
+            <div class="tflow" aria-label="Teacher selection check">
+              <div class="tflow__step"><span class="tflow__n">1</span>Successful teacher trajectories</div>
+              <div class="tflow__step"><span class="tflow__n">2</span>One-epoch SFT from Qwen3.8-27B</div>
+              <div class="tflow__step"><span class="tflow__n">3</span>Re-score the same task instances</div>
+              <div class="tflow__split">
+                <div class="tflow__out tflow__out--keep"><b>Score rises</b>Adopt the teacher</div>
+                <div class="tflow__out tflow__out--swap"><b>Score drops</b><span>Try <span class="nw">Qwen3.8-Flash</span> or <span class="nw">Qwen3.8-Max</span></span></div>
+              </div>
+            </div>
+            <div class="roster">
+              <p class="roster__label">Teachers in use</p>
+              <ul class="roster__list"><li>DeepSeek-V4.1-Flash</li><li>Qwen3.8-Flash</li><li>Qwen3.8-Max</li></ul>
+              <p class="roster__note">Qwen3.8-Flash is preferred when its trajectories meet the quality bar; the working hypothesis is that same-family demonstrations are easier for Qwen3.8-27B to learn from.</p>
+            </div>
+          </article>
+
+          <article class="card finding reveal" aria-labelledby="f2-title">
+            <p class="finding__tag"><b>Finding 2</b>Skill-assisted distillation</p>
+            <h4 class="finding__title" id="f2-title">Skill-guided trajectories bring the student close to its teacher</h4>
+            <p class="finding__body">Qwen3.8-Flash generated <span data-v="p:frontierfinance_skill_distillation.rollouts_generated">425</span> skill-guided rollouts on synthetic financial tasks; <span data-v="p:frontierfinance_skill_distillation.trajectories_retained">407</span> passed validation and the R<sub>all</sub> &gt; 40% filter. Trained on them, Qwen3.8-27B gains <span data-v="p:frontierfinance_skill_distillation.gain_r_all_pp" data-fmt="s2">+9.78</span> points on R<sub>all</sub>, evaluated skill-free.</p>
+            <div class="finding__tools">
+              <div class="seg" role="group" aria-label="FrontierFinance metric" id="ff-metric">
+                <button type="button" aria-pressed="true" data-metric="r_all">R<sub>all</sub></button>
+                <button type="button" aria-pressed="false" data-metric="r_musthave">R<sub>must-have</sub></button>
+              </div>
+            </div>
+            <div class="viz" data-viz="ff" role="group" aria-label="FrontierFinance rubric scores, all evaluated skill-free"></div>
+            <div class="cost">
+              <p class="cost__label">The cost side of the gain: tool calls per task</p>
+              <div class="viz" data-viz="toolcalls" role="group" aria-label="Tool calls per task before and after skill-assisted distillation"></div>
+            </div>
+          </article>
+
+          <article class="card finding finding--wide reveal" aria-labelledby="f3-title">
+            <div class="finding__split">
+              <div>
+                <p class="finding__tag"><b>Finding 3</b>Skill-assisted self-distillation</p>
+                <h4 class="finding__title" id="f3-title">Self-distillation with skills matches the skill-prompted base, skill-free</h4>
+                <p class="finding__body">On Toolathlon, six skill versions are pooled. Successful skill-free rollouts on tasks the base already solved combine with skill-guided rollouts on tasks it failed. With the expanded pool of 300+ trajectories, the student reaches <span data-v="tool:expanded" data-fmt="1">70.3</span> skill-free, equal to the base prompted with its best skill.</p>
+                <p class="finding__body">A Workspace-Bench-Lite pilot tells the same story: <span data-v="p:workspace_self_distillation.trajectories">117</span> self-generated trajectories from <span data-v="p:workspace_self_distillation.new_tasks">36</span> new tasks (<span data-v="p:workspace_self_distillation.with_skill">103</span> with a skill, <span data-v="p:workspace_self_distillation.without_skill">14</span> without) lift the rubric score from <span data-v="ws:base:rubric" data-fmt="2">55.77</span> to <span data-v="ws:sft:rubric" data-fmt="2">60.28</span>, skill-free.</p>
+                <p class="finding__aside">Recommendation: use multiple skills per dataset, tailored to task families or as alternative versions, to broaden the pool of successful self-generated trajectories.</p>
+              </div>
+              <div class="finding__charts">
+                <div class="mini">
+                  <p class="mini__title">Toolathlon score</p>
+                  <div class="viz" data-viz="toolathlon" role="group" aria-label="Toolathlon scores for base and self-distilled students"></div>
+                </div>
+                <div class="mini">
+                  <p class="mini__title">Workspace-Bench-Lite rubric gain, skill-free</p>
+                  <div class="viz" data-viz="wsci" role="group" aria-label="Rubric gain with 95 percent interval"></div>
+                  <p class="mini__foot">Rubric <span data-v="ws:base:rubric" data-fmt="2">55.77</span> → <span data-v="ws:sft:rubric" data-fmt="2">60.28</span> · success rate <span data-v="ws:base:success" data-fmt="2">14.00</span> → <span data-v="ws:sft:success" data-fmt="2">16.50</span>; four paired evaluations on the 100 tasks</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Lesson 2 -->
+      <div class="lesson-group lesson-group--transfer" id="lesson-2">
+        <div class="lg-head reveal">
+          <p class="lg-head__num">Lesson 2</p>
+          <h3 class="lg-head__title">Complementary tasks transfer when capabilities align</h3>
+          <p class="lg-head__lede">Joint training reinforces shared execution skills, and transfer follows the capabilities a task demands.</p>
+        </div>
+        <div class="fgrid">
+          <article class="card finding finding--wide reveal" aria-labelledby="f4-title">
+            <div class="finding__split">
+              <div>
+                <p class="finding__tag"><b>Finding 4</b>Capability-aligned generalization</p>
+                <h4 class="finding__title" id="f4-title">Gains carry over where capabilities align</h4>
+                <p class="finding__body">Long-horizon planning, document processing, tool use and error recovery transfer to office, reasoning and SWE tasks. Transfer is weaker to low-level terminal interaction, where TerminalWorld's authors report r = 0.20 with Terminal-Bench, and to strict end-to-end financial deliverables such as BankerToolBench.</p>
+                <p class="finding__aside">Same domain, different operations: the model gains <span data-v="id:Terminal-Bench 2.1:delta" data-fmt="s2">+12.36</span> on Terminal-Bench 2.1 and moves <span data-v="ood:TerminalWorld:delta" data-fmt="s2">−4.99</span> on TerminalWorld.</p>
+              </div>
+              <div>
+                <div class="viz" data-viz="transfer" role="group" aria-label="Held-out change versus base, grouped by capability alignment"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card finding finding--wide reveal" aria-labelledby="f5-title">
+            <div class="finding__split finding__split--table">
+              <div>
+                <p class="finding__tag"><b>Finding 5</b>Complementary-task synergy</p>
+                <h4 class="finding__title" id="f5-title">Mixed training wins on shared skills; experts win on specialized deliverables</h4>
+                <p class="finding__body">The joint model leads the ablation on all four SWE and terminal benchmarks, AutomationBench and FrontierFinance. Per-benchmark Domain Experts lead on GDPval-AA, APEX-Agents, Toolathlon and Workspace-Bench, where tools and deliverables are specialized.</p>
+                <dl class="abl-legend" id="abl-legend"></dl>
+              </div>
+              <div>
+                <div class="finding__tools finding__tools--top">
+                  <div class="seg" role="group" aria-label="Ablation split" id="abl-split">
+                    <button type="button" aria-pressed="true" data-split="id">Targeted</button>
+                    <button type="button" aria-pressed="false" data-split="ood">Held-out</button>
+                  </div>
+                  <div class="legend legend--cells">
+                    <span class="legend__item"><i class="sw sw--cell sw--best"></i>Best in row</span>
+                    <span class="legend__item"><i class="sw sw--cell sw--second"></i>Second</span>
+                  </div>
+                </div>
+                <div class="tbl-wrap tbl-wrap--plain tbl-wrap--mini" tabindex="0" role="region" aria-label="Ablation table">
+                  <table class="tbl tbl--abl" id="abl-table"></table>
+                </div>
+                <p class="board__note" id="abl-note"></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card finding finding--wide reveal" aria-labelledby="f7-title">
+            <div class="finding__split finding__split--even">
+              <div>
+                <p class="finding__tag"><b>Finding 7</b>Robustness to evaluator shift</p>
+                <h4 class="finding__title" id="f7-title">Mixed-domain training holds up when the evaluator changes</h4>
+                <p class="finding__body">On APEX-Agents 1.0, the Domain Expert gains the most over the base (<span data-v="apex:expert:v10:0" data-fmt="s2">+5.73</span> Mean). On version 1.1 it lands <span data-v="apex:expert:v11:0" data-fmt="abs2">12.87</span> below the base, while ZGCM-1.5 gains <span data-v="apex:zgcm:v11:0" data-fmt="s2">+8.67</span> and DomainMix <span data-v="apex:mix:v11:0" data-fmt="s2">+8.56</span>. Diverse task mixtures favor reusable capabilities over evaluator-specific strategies.</p>
+                <p class="finding__aside">Each point compares a model with Qwen3.8-27B within one version; the two versions use different evaluation specifications.</p>
+              </div>
+              <div>
+                <div class="finding__tools finding__tools--top">
+                  <div class="legend legend--lines">
+                    <span class="legend__item"><i class="sw sw--line sw--ours"></i>ZGCM-1.5</span>
+                    <span class="legend__item"><i class="sw sw--line sw--mix"></i>DomainMix</span>
+                    <span class="legend__item"><i class="sw sw--line sw--expert"></i>Domain Expert</span>
+                  </div>
+                  <div class="seg" role="group" aria-label="APEX-Agents metric" id="apex-metric">
+                    <button type="button" aria-pressed="true" data-metric="0">Mean</button>
+                    <button type="button" aria-pressed="false" data-metric="1">Pass@1</button>
+                  </div>
+                </div>
+                <div class="viz" data-viz="apex" role="group" aria-label="Change versus base on APEX-Agents 1.0 and 1.1"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Lesson 3 -->
+      <div class="lesson-group lesson-group--cost" id="lesson-3">
+        <div class="lg-head reveal">
+          <p class="lg-head__num">Lesson 3</p>
+          <h3 class="lg-head__title">Higher scores can cost user experience</h3>
+          <p class="lg-head__lede">Benchmark-targeted training can lengthen executions until the context window runs out.</p>
+        </div>
+        <article class="card finding finding--wide reveal" aria-labelledby="f6-title">
+          <div class="finding__split">
+            <div>
+              <p class="finding__tag"><b>Finding 6</b>Agentic over-reasoning</p>
+              <h4 class="finding__title" id="f6-title">Longer executions can exhaust the context before delivery</h4>
+              <p class="finding__body">On some long-horizon held-out tasks, DomainMix revisits the same hypotheses and repeats tool calls until the context window runs out before it delivers. The traces point to stopping decisions and context management as part of the skill of finishing long tasks.</p>
+              <ul class="factrow">
+                <li><span class="factrow__label">OfficeQA-Pro V2</span><span class="factrow__vals"><b class="ours" data-v="abood:OfficeQA-Pro V2:zgcm" data-fmt="2">43.33</b> full model <i>·</i> <b class="is-cost" data-v="abood:OfficeQA-Pro V2:domainmix" data-fmt="2">25.56</b> DomainMix <i>·</i> <b data-v="abood:OfficeQA-Pro V2:qwen" data-fmt="2">33.33</b> base</span></li>
+                <li><span class="factrow__label">FrontierFinance tool calls per task</span><span class="factrow__vals"><b data-v="p:frontierfinance_skill_distillation.tool_calls_per_task_before" data-fmt="2">49.36</b> → <b class="is-cost" data-v="p:frontierfinance_skill_distillation.tool_calls_per_task_after" data-fmt="2">129.69</b> <i>·</i> <span data-v="calc:toolratio" data-fmt="1">2.6</span>× after skill-assisted distillation</span></li>
+              </ul>
+            </div>
+            <div class="ctx" aria-label="Schematic of two long-horizon traces">
+              <p class="mini__title">Schematic · one long-horizon task, same context budget</p>
+              <div class="ctx__row">
+                <p class="ctx__who">Full model</p>
+                <div class="ctx__bar">
+                  <span class="seg-plan" style="--w:14">Plan</span>
+                  <span class="seg-tools" style="--w:30">Tool calls</span>
+                  <span class="seg-check" style="--w:14">Verify</span>
+                  <span class="seg-deliver" style="--w:16"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Deliver</span>
+                  <span class="seg-free" style="--w:26"></span>
+                </div>
+              </div>
+              <div class="ctx__row">
+                <p class="ctx__who">DomainMix</p>
+                <div class="ctx__bar">
+                  <span class="seg-plan" style="--w:12">Plan</span>
+                  <span class="seg-tools" style="--w:22">Tool calls</span>
+                  <span class="seg-loop" style="--w:24">Revisit hypotheses</span>
+                  <span class="seg-loop seg-loop--2" style="--w:28">Repeat tool calls</span>
+                  <span class="seg-out" style="--w:14">Context full</span>
+                </div>
+              </div>
+              <div class="ctx__axis"><span>Start</span><span>Context window limit</span></div>
+              <ul class="ctx__key" aria-hidden="true">
+                <li><i class="seg-plan"></i>Plan</li><li><i class="seg-tools"></i>Tool calls</li><li><i class="seg-check"></i>Verify</li><li><i class="seg-deliver"></i>Deliver</li>
+                <li><i class="seg-loop"></i>Revisit hypotheses</li><li><i class="seg-loop seg-loop--2"></i>Repeat tool calls</li><li><i class="seg-out"></i>Context full</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="takeaway reveal">
+        <p class="takeaway__kicker">Takeaway</p>
+        <p class="takeaway__text">Evaluate benchmark-guided <span class="nw">post-training</span> on <em>task performance, transfer, and the work required to reach a usable result.</em></p>
+        <div class="takeaway__next">
+          <p class="takeaway__label">Next for ZGCM</p>
+          <p>Scale post-training to real-world use. Recurring failures in user interactions guide new tasks and environments, and user corrections and verifiable task outcomes inform rewards for reinforcement learning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 05 EFFICIENCY ============================== -->
+  <section class="section" id="efficiency" aria-labelledby="efficiency-title">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="kicker"><span class="kicker__num">05</span>Efficiency &amp; AI4AI</p>
+        <h2 class="sec-title" id="efficiency-title"><em><span data-v="p:sft_speedup.projected_final.speedup" data-fmt="2">3.23</span>×</em> faster training, <em>4×</em> faster inference</h2>
+        <p class="lede">An AI agent optimized the joint SFT stack stage by stage, and native 4-bit training makes the released model fast to serve. A survey of the team maps where agents already lead data construction.</p>
+      </header>
+
+      <div class="card waterfall reveal" id="waterfall">
+        <div class="waterfall__grid">
+          <div class="waterfall__text">
+            <p class="card__kicker">Agent-optimized training stack</p>
+            <h3 class="card__title">From <span data-v="p:sft_speedup.baseline_time" data-fmt="time">40&nbsp;h&nbsp;58&nbsp;min</span> to <span data-v="p:sft_speedup.projected_final.time" data-fmt="time">12&nbsp;h&nbsp;41&nbsp;min</span> on <span data-v="p:training_setup.gpus">64</span> GPUs</h3>
+            <p class="card__body">With the data mixture, supervision masks, global batch and hardware fixed, an agent profiled each configuration, implemented and benchmarked candidate optimizations, and carried forward the changes that cut training time.</p>
+            <dl class="kv">
+              <div><dt>Measured, B0–B7</dt><dd><b><span data-v="p:sft_speedup.measured_final.speedup" data-fmt="2">2.73</span>×</b><span data-v="p:sft_speedup.measured_final.time" data-fmt="time">15&nbsp;h&nbsp;01&nbsp;min</span></dd></div>
+              <div><dt>With B8–B11 (≈ projection)</dt><dd><b>≈<span data-v="p:sft_speedup.projected_final.speedup" data-fmt="2">3.23</span>×</b><span data-v="p:sft_speedup.projected_final.time" data-fmt="time">12&nbsp;h&nbsp;41&nbsp;min</span></dd></div>
+              <div><dt>Largest single saving</dt><dd><b>B2</b><span><span data-v="p:sft_speedup.milestones.B1" data-fmt="time">40&nbsp;h&nbsp;32&nbsp;min</span> → <span data-v="p:sft_speedup.milestones.B2" data-fmt="time">29&nbsp;h&nbsp;50&nbsp;min</span></span></dd></div>
+            </dl>
+          </div>
+          <div class="waterfall__chart">
+            <div class="legend legend--tight">
+              <span class="legend__item"><i class="sw sw--bar sw--b0"></i>Baseline</span>
+              <span class="legend__item"><i class="sw sw--bar sw--ours"></i>Measured stage</span>
+              <span class="legend__item"><i class="sw sw--bar sw--proj"></i>≈ Projected stage</span>
+            </div>
+            <div class="viz" data-viz="waterfall" role="group" aria-label="Cumulative speedup of joint SFT by optimization stage"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mx reveal" id="mxfp4">
+        <div class="mx__grid">
+          <div class="mx__visual">
+            <div class="viz" data-viz="mxgrid" role="img" aria-label="400 screened decoder matrices: 340 in MXFP4 and 60 in W8A16, plus the LM head in W8A16"></div>
+          </div>
+          <div class="mx__text">
+            <p class="card__kicker">Native 4-bit post-training</p>
+            <h3 class="card__title"><span data-v="p:mxfp4.mxfp4_matrices">340</span> of <span data-v="p:mxfp4.screened_decoder_matrices">400</span> decoder matrices train in MXFP4</h3>
+            <p class="card__body">A sensitivity screen on the frozen checkpoint chose which matrices keep 8-bit weights. Restoring the large projections of the final two layers lowered WikiText-2 perplexity from <span data-v="p:mxfp4.screen.baseline_wikitext2_ppl" data-fmt="4">8.6709</span> to <span data-v="p:mxfp4.screen.restore_final_two_layers_ppl" data-fmt="4">8.5425</span>; restoring the Gated DeltaNet output projections lowered ARC-Easy choice NLL from <span data-v="p:mxfp4.screen.baseline_arc_easy_nll" data-fmt="4">1.2099</span> to <span data-v="p:mxfp4.screen.restore_gdn_out_proj_nll" data-fmt="4">1.1439</span>. Their union, 60 matrices, plus the LM head trains in W8A16.</p>
+            <dl class="specs">
+              <div><dt>MXFP4</dt><dd>Groups of <span data-v="p:mxfp4.group_size">32</span> along the input dimension; shared E8M0 power-of-two scale; E2M1 elements (max magnitude 6)</dd></div>
+              <div><dt>W8A16</dt><dd>Symmetric INT8 in [−127, 127], per-group power-of-two scale, BF16 activations</dd></div>
+              <div><dt>Training</dt><dd>Quantization-aware SFT: dynamic round-to-nearest quantize–dequantize with a straight-through estimator and FP32 master weights; same data and order as the BF16 run</dd></div>
+            </dl>
+            <div class="callout4">
+              <p class="callout4__num">4<span>×</span></p>
+              <p class="callout4__label">faster inference with native 4-bit training</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card ai4ai reveal" id="ai4ai">
+        <div class="ai4ai__grid">
+          <div class="ai4ai__text">
+            <p class="card__kicker">AI4AI · agents in the data pipeline</p>
+            <h3 class="card__title">Agents lead execution; people lead planning</h3>
+            <p class="card__body"><span data-v="p:ai4ai_autonomy.participants">14</span> participants rated AI autonomy from L1 to L5 on <span data-v="p:ai4ai_autonomy.dimensions.length">8</span> dimensions of synthetic data construction, <span data-v="p:ai4ai_autonomy.ratings_total">112</span> ratings in all.</p>
+            <ul class="insights">
+              <li><b>Execution is the most autonomous.</b> Input &amp; environment construction draws <span data-v="ai:Input & environment construction:L4">12</span> of 14 ratings at L4; solution generation draws <span data-v="calc:solgen45">10</span> of 14 at L4–L5.</li>
+              <li><b>Planning and data mixture stay human-led.</b> Synthesis planning draws <span data-v="ai:Synthesis planning:L2">11</span> of 14 ratings at L2.</li>
+              <li><b>Decontamination splits the panel most.</b> Deduplication &amp; decontamination: mean <span data-v="ai:Deduplication & decontamination:mean" data-fmt="2">3.64</span>, SD <span data-v="ai:Deduplication & decontamination:sd" data-fmt="2">1.28</span>.</li>
+            </ul>
+            <ol class="levels" id="levels"></ol>
+          </div>
+          <div class="ai4ai__chart">
+            <div class="legend legend--tight">
+              <span class="legend__item"><i class="sw sw--bar sw--mean"></i>Mean rating</span>
+              <span class="legend__item"><i class="sw sw--whisker"></i>±1 SD</span>
+              <span class="legend__item"><i class="sw sw--dot sw--rating"></i>One participant</span>
+            </div>
+            <div class="viz" data-viz="ai4ai" role="group" aria-label="AI autonomy ratings for eight data-construction dimensions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 06 RELEASE ============================== -->
+  <section class="section section--wash" id="release" aria-labelledby="release-title">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="kicker"><span class="kicker__num">06</span>Open release</p>
+        <h2 class="sec-title" id="release-title">Everything is <em>open</em></h2>
+        <p class="lede">Model weights, training data, executable environments and infrastructure code, released to support further research on post-training.</p>
+      </header>
+      <ul class="release">
+        <li class="rcard reveal">
+          <div class="rcard__top">
+            <svg class="rcard__icon" aria-hidden="true"><use href="#i-model"/></svg>
+            <img class="rcard__qr" src="assets/img/qr-model.svg" alt="QR code linking to the ZGCM-1.5-27B model page" width="60" height="60" loading="lazy">
+          </div>
+          <h3 class="rcard__title">Model weights</h3>
+          <p class="rcard__body">ZGCM-1.5-27B, post-trained from Qwen3.8-27B.</p>
+          <p class="rcard__foot"><span class="rcard__host">Hugging Face</span><a class="rcard__link" href="https://huggingface.co/zgcagi/ZGCM-1.5-27B" data-link="model">zgcagi/ZGCM-1.5-27B<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </li>
+        <li class="rcard reveal">
+          <div class="rcard__top">
+            <svg class="rcard__icon" aria-hidden="true"><use href="#i-data"/></svg>
+            <img class="rcard__qr" src="assets/img/qr-data.svg" alt="QR code linking to the ZGCM-1.5 dataset" width="60" height="60" loading="lazy">
+          </div>
+          <h3 class="rcard__title">Training data</h3>
+          <p class="rcard__body">The trajectories and general data behind the joint SFT.</p>
+          <p class="rcard__foot"><span class="rcard__host">Hugging Face datasets</span><a class="rcard__link" href="https://huggingface.co/datasets/zgcagi/ZGCM-1.5-Data" data-link="data">zgcagi/ZGCM-1.5-Data<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </li>
+        <li class="rcard reveal">
+          <div class="rcard__top">
+            <svg class="rcard__icon" aria-hidden="true"><use href="#i-env"/></svg>
+          </div>
+          <h3 class="rcard__title">Environments</h3>
+          <p class="rcard__body">Executable task environments built with Environment–Task RSI.</p>
+          <p class="rcard__foot"><span class="rcard__host">GitHub</span><a class="rcard__link" href="https://github.com/zgcagi/ZGCM-1.5" data-link="environments">zgcagi/ZGCM-1.5<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </li>
+        <li class="rcard reveal">
+          <div class="rcard__top">
+            <svg class="rcard__icon" aria-hidden="true"><use href="#i-code"/></svg>
+            <img class="rcard__qr" src="assets/img/qr-code.svg" alt="QR code linking to the ZGCM-1.5 GitHub repository" width="60" height="60" loading="lazy">
+          </div>
+          <h3 class="rcard__title">Infrastructure code</h3>
+          <p class="rcard__body">The training infrastructure, including the agent-optimized SFT stack.</p>
+          <p class="rcard__foot"><span class="rcard__host">GitHub</span><a class="rcard__link" href="https://github.com/zgcagi/ZGCM-1.5" data-link="code">zgcagi/ZGCM-1.5<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== 07 CITE + TEAM ============================== -->
+  <section class="section" id="cite" aria-labelledby="cite-title">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="kicker"><span class="kicker__num">07</span>Cite</p>
+        <h2 class="sec-title" id="cite-title">Cite <em>ZGCM-1.5</em></h2>
+      </header>
+      <div class="bib reveal">
+        <div class="bib__bar">
+          <span class="bib__label">BibTeX</span>
+          <button class="bib__copy" type="button" id="bib-copy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+        </div>
+        <pre class="bib__code" id="bibtex" tabindex="0"><code>@misc{zgcm2026zgcm15,
+  title  = {{ZGCM-1.5-27B}: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training},
+  author = {{ZGCM Team}},
+  year   = {2026},
+  note   = {Zhongguancun Academy and Zhongguancun Institute of Artificial Intelligence},
+  url    = {https://github.com/zgcagi/ZGCM-1.5}
+}</code></pre>
+        <p class="bib__status" id="bib-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="team reveal" id="team">
+        <div class="team__head">
+          <h3 class="block-title">ZGCM Team</h3>
+          <ul class="team__affils">
+            <li><img src="assets/img/zgca-seal-disc.png" alt="Zhongguancun Academy seal" width="48" height="48" loading="lazy">Zhongguancun Academy</li>
+            <li><img src="assets/img/zgcai-seal-disc.png" alt="Zhongguancun Institute of Artificial Intelligence seal" width="48" height="48" loading="lazy">Zhongguancun Institute of Artificial Intelligence</li>
+          </ul>
+        </div>
+        <div class="team__grid">
+          <div class="team__col">
+            <p class="team__role">Project leads <span>alphabetical</span></p>
+            <ul class="team__names" data-team="project_lead">
+              <li>Haoxiang Guan</li><li>Jiyan He</li><li>Yifei Shen</li><li>Xiaoqing Zhang</li>
+            </ul>
+          </div>
+          <div class="team__col team__col--wide">
+            <p class="team__role">Core contributors <span>alphabetical</span></p>
+            <ul class="team__names" data-team="core">
+              <li>Shuai Chen</li><li>Zhangquan Chen</li><li>Wenjun Feng</li><li>Jinghao Guo</li><li>Guang Liang</li><li>Xinping Lei</li><li>Hao Liu</li><li>Shuai Liu</li><li>Yuxuan Ren</li><li>Jinbo Sun</li><li>Chuyang Wei</li><li>Yantai Xie</li><li>Yanzhi Zhang</li><li>Kexin Zhou</li><li>Minghang Zhu</li>
+            </ul>
+          </div>
+          <div class="team__col">
+            <p class="team__role">Contributors <span>alphabetical</span></p>
+            <ul class="team__names" data-team="contributors">
+              <li>Yitong Duan</li><li>Weiyang Jin</li><li>Tie-Yan Liu</li><li>Duyu Tang</li><li>Yu Shi</li><li>Shizhao Sun</li><li>Zihan Zhang</li><li>Shuxin Zheng</li>
+            </ul>
+          </div>
+        </div>
+        <p class="team__contact"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Corresponding author: <span data-contact-name>Yifei Shen</span> · <a href="mailto:shenyifei@bza.edu.cn" data-contact-email>shenyifei@bza.edu.cn</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a class="wordmark wordmark--light" href="#top" aria-label="ZGCM-1.5, back to top">
+        <svg class="wordmark__mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#zg-mark"/></svg>
+        <span class="wordmark__text" aria-hidden="true"><b>ZGCM</b><span class="wordmark__ver">-1.5</span></span>
+      </a>
+      <p class="footer__tag">A fully open study of the gains and limits of benchmaxxing in post-training.</p>
+    </div>
+    <nav class="footer__links" aria-label="Project links">
+      <a data-link="paper" aria-disabled="true">Paper <span class="pill__badge pill__badge--dark" data-paper-badge>soon</span></a>
+      <a href="https://github.com/zgcagi/ZGCM-1.5" data-link="code">Code</a>
+      <a href="https://huggingface.co/zgcagi/ZGCM-1.5-27B" data-link="model">Model</a>
+      <a href="https://huggingface.co/datasets/zgcagi/ZGCM-1.5-Data" data-link="data">Data</a>
+      <a href="#cite">Cite</a>
+    </nav>
+    <div class="footer__base">
+      <p>© 2026 ZGCM Team · Zhongguancun Academy · Zhongguancun Institute of Artificial Intelligence</p>
+      <div class="footer__seals" aria-hidden="true">
+        <img src="assets/img/zgca-seal-white.png" alt="" width="34" height="34" loading="lazy">
+        <img src="assets/img/zgcai-seal-white.png" alt="" width="34" height="34" loading="lazy">
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+  <form method="dialog" class="lightbox__bar">
+    <p class="lightbox__title" id="lightbox-title"></p>
+    <button class="lightbox__close" type="submit" aria-label="Close enlarged figure"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </form>
+  <div class="lightbox__body"><img id="lightbox-img" alt=""></div>
+</dialog>
+
+</body>
+</html>

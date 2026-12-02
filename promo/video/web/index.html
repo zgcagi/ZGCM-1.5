@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ZGCM-1.5 intro video stage</title>
+<link rel="stylesheet" href="../../shared/fonts/fonts.css">
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage"></div>
+<!-- data -->
+<script src="timeline.js"></script>
+<script src="data.js"></script>
+<script src="brand.js"></script>
+<!-- engine -->
+<script src="engine.js"></script>
+<script src="kit.js"></script>
+<!-- scenes (registration order is irrelevant; script.json decides the order) -->
+<script src="scenes/hook.js"></script>
+<script src="scenes/title.js"></script>
+<script src="scenes/method.js"></script>
+<script src="scenes/routes.js"></script>
+<script src="scenes/skills.js"></script>
+<script src="scenes/results.js"></script>
+<script src="scenes/h2h.js"></script>
+<script src="scenes/heldout.js"></script>
+<script src="scenes/apex.js"></script>
+<script src="scenes/limits.js"></script>
+<script src="scenes/efficiency.js"></script>
+<script src="scenes/release.js"></script>
+<script src="scenes/end.js"></script>
+<!-- stage builds everything and defines window.seek / window.READY -->
+<script src="stage.js"></script>
+</body>
+</html>

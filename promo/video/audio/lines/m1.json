@@ -1,0 +1,74 @@
+{
+ "id": "m1",
+ "key": "4a48090838527946",
+ "dur": 7.435,
+ "trim": 0.105,
+ "text": "Environment-Task R-S-I turns benchmark failures into new tasks and environments, screened for contamination.",
+ "words": [
+  {
+   "t": -0.0285,
+   "d": 0.956625,
+   "w": "Environment-Task"
+  },
+  {
+   "t": 0.9282,
+   "d": 0.6505,
+   "w": "R-S-I"
+  },
+  {
+   "t": 1.6935,
+   "d": 0.344375,
+   "w": "turns"
+  },
+  {
+   "t": 2.0506,
+   "d": 0.561208,
+   "w": "benchmark"
+  },
+  {
+   "t": 2.6118,
+   "d": 0.714291,
+   "w": "failures"
+  },
+  {
+   "t": 3.4154,
+   "d": 0.216833,
+   "w": "into"
+  },
+  {
+   "t": 3.645,
+   "d": 0.344375,
+   "w": "new"
+  },
+  {
+   "t": 4.0021,
+   "d": 0.688791,
+   "w": "tasks"
+  },
+  {
+   "t": 4.7675,
+   "d": 0.191333,
+   "w": "and"
+  },
+  {
+   "t": 4.9588,
+   "d": 0.714291,
+   "w": "environments"
+  },
+  {
+   "t": 5.9027,
+   "d": 0.484666,
+   "w": "screened"
+  },
+  {
+   "t": 6.3873,
+   "d": 0.114791,
+   "w": "for"
+  },
+  {
+   "t": 6.5021,
+   "d": 0.803583,
+   "w": "contamination"
+  }
+ ]
+}

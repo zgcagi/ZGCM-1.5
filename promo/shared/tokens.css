@@ -1,0 +1,52 @@
+/* ZGCM-1.5 shared design tokens: website, intro video and poster all use these.
+   Palette is sampled from the paper's own figures (pipeline, task construction, speedup waterfall)
+   so redrawn charts sit naturally next to the original figures. */
+:root {
+  /* surfaces */
+  --zg-paper: #F6F8FB;       /* page / slide background base */
+  --zg-panel: #FFFFFF;
+  --zg-wash: #EEF3F8;        /* tinted panel */
+  --zg-line: #DCE3EC;        /* hairlines */
+  --zg-line-strong: #C3CEDC;
+
+  /* ink */
+  --zg-ink: #1E2A3C;         /* primary text (paper figure text navy) */
+  --zg-ink-2: #3D4A63;       /* secondary text */
+  --zg-muted: #6A7489;       /* captions, axis labels (4.6:1 on white) */
+
+  /* brand blues (from paper figures) */
+  --zg-navy: #244E78;        /* figure strokes, rules */
+  --zg-navy-2: #3C547E;      /* bars (waterfall) */
+  --zg-blue: #2B5C9E;        /* PRIMARY ACCENT: gains, ZGCM-1.5, links (6.7:1 on white) */
+  --zg-blue-300: #B6D4E6;    /* best-cell blue / medium light blue */
+  --zg-blue-200: #D8E4EA;    /* light blue-gray boxes */
+  --zg-blue-100: #EAF1F6;
+
+  /* lavender: skills, self-distillation, feedback loops */
+  --zg-lav: #6F6A9E;         /* feedback arrows (text-safe) */
+  --zg-lav-500: #8F86BE;
+  --zg-lav-300: #CDC7DA;     /* pipeline lavender boxes */
+  --zg-lav-100: #EEEBF4;
+
+  /* warm accent: limits, costs, declines (use for negative deltas, tool-call cost, context exhaustion) */
+  --zg-amber: #A65B24;       /* text-safe (5.1:1 on white) */
+  --zg-amber-500: #C9803F;   /* fills, bars */
+  --zg-amber-300: #E9C39F;
+  --zg-amber-100: #F7EADF;
+
+  /* neutral comparison series (other models, base model) */
+  --zg-base: #9AA6B8;        /* Qwen3.8-27B base model marks */
+  --zg-other: #C4CCD8;       /* other comparison models */
+
+  /* dark surfaces (hero, title cards) */
+  --zg-night: #131D33;
+  --zg-night-2: #1B2945;
+
+  /* seal blue: ZGCA logos only */
+  --zg-royal: #0E1E96;
+
+  /* type */
+  --zg-serif: 'Newsreader', 'Source Serif 4', Georgia, serif;
+  --zg-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --zg-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}

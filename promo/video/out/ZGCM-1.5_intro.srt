@@ -1,0 +1,127 @@
+1
+00:00:00,600 --> 00:00:03,198
+An agent can score higher on a benchmark…
+
+2
+00:00:03,238 --> 00:00:05,605
+and still be more frustrating to use.
+
+3
+00:00:05,645 --> 00:00:08,144
+More tool calls. Longer reasoning.
+
+4
+00:00:08,184 --> 00:00:11,980
+A context window that fills before the work is done.
+
+5
+00:00:12,020 --> 00:00:17,785
+So when does benchmark-guided post-training make agents more useful in practice?
+
+6
+00:00:17,825 --> 00:00:24,370
+We study this question with ZGCM-1.5, a fully open agentic model.
+
+7
+00:00:24,870 --> 00:00:28,195
+Environment–Task RSI turns benchmark failures
+
+8
+00:00:28,235 --> 00:00:32,545
+into new tasks and environments, screened for contamination.
+
+9
+00:00:32,585 --> 00:00:36,286
+Verified trajectories train a benchmark expert,
+
+10
+00:00:36,326 --> 00:00:39,610
+and its remaining failures decide what to build next.
+
+11
+00:00:39,650 --> 00:00:44,865
+Twelve benchmark families and general data merge into one joint model.
+
+12
+00:00:45,265 --> 00:00:50,820
+Trajectories come from teachers, skill-guided teachers, or the model itself.
+
+13
+00:00:50,860 --> 00:00:54,355
+Teachers are chosen by how well the student learns from them.
+
+14
+00:00:54,395 --> 00:01:00,070
+Skills guide the rollouts, then step aside: the student runs skill-free.
+
+15
+00:01:00,110 --> 00:01:07,188
+Skill-guided students climb from 48.37 to 58.15 on FrontierFinance,
+
+16
+00:01:07,228 --> 00:01:10,925
+and match the best skill-prompted score on Toolathlon.
+
+17
+00:01:10,965 --> 00:01:17,210
+ZGCM-1.5 improves over its base on all 16 targeted settings.
+
+18
+00:01:17,250 --> 00:01:22,645
+Highlights: DeepSWE, Terminal-Bench and GDPval.
+
+19
+00:01:22,895 --> 00:01:29,600
+It beats the far larger Nex-N2.5-Pro on 15 of 16 settings.
+
+20
+00:01:29,750 --> 00:01:33,515
+On held-out benchmarks, the gains follow the capabilities.
+
+21
+00:01:33,555 --> 00:01:37,228
+Office, reasoning and software tasks rise;
+
+22
+00:01:37,268 --> 00:01:40,730
+low-level terminal and strict finance tasks dip.
+
+23
+00:01:40,770 --> 00:01:44,703
+The APEX-Agents expert gains on version 1.0,
+
+24
+00:01:44,743 --> 00:01:49,035
+then falls 12.87 points below base on 1.1.
+
+25
+00:01:49,075 --> 00:01:52,490
+Mixed-domain training gains on both versions.
+
+26
+00:01:52,530 --> 00:01:55,006
+Higher scores can cost user experience:
+
+27
+00:01:55,046 --> 00:01:59,225
+2.6× as many tool calls on FrontierFinance.
+
+28
+00:01:59,265 --> 00:02:06,150
+On long held-out tasks, repeated deliberation can fill the context before the agent delivers.
+
+29
+00:02:06,190 --> 00:02:11,569
+An AI agent made joint SFT 3.23× faster;
+
+30
+00:02:11,609 --> 00:02:15,805
+native 4-bit training makes inference 4× faster.
+
+31
+00:02:16,055 --> 00:02:20,760
+Weights, data, environments and code are all open.
+
+32
+00:02:21,260 --> 00:02:26,715
+ZGCM-1.5: the gains, and the limits, of benchmaxxing.

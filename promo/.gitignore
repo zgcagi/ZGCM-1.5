@@ -1,0 +1,13 @@
+# generated during builds
+__pycache__/
+.DS_Store
+video/build/*
+!video/build/.gitkeep
+poster/build/*
+!poster/build/.gitkeep
+website/qa/
+website/tools/_social.html
+# audio stems are rebuilt by video/build.sh (narration clips restore from audio/lines/*.mp3)
+video/audio/*.wav
+video/audio/lines/*.wav
+video/audio/lines/*.raw.wav

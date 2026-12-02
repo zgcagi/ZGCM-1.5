@@ -1,0 +1,439 @@
+{
+  "_doc": "Narration + caption script. caption = burned-in caption + SRT text (numerals, proper names); tts = what the voice says (spelled for pronunciation). '|' splits a line into caption chunks (same count in caption and tts). highlight = caption phrases drawn in the scene accent; a leading '!' draws that phrase in amber (limits/costs). marks = {name: tts substring}; the start time of the word where the substring begins is exported as beat 'lineid.name'. pause_before / pause_after add silence around a line (s). nocap hides the burned-in caption (the SRT keeps it).",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-2%",
+  "pitch": "+0Hz",
+  "lead_in": 0.6,
+  "gap_line": 0.28,
+  "gap_scene": 0.55,
+  "tail": 3.1,
+  "scenes": [
+    {
+      "id": "hook",
+      "lines": [
+        {
+          "id": "hook1",
+          "caption": "An agent can score higher on a benchmark…|and still be more frustrating to use.",
+          "tts": "An agent can score higher on a benchmark... | and still be more frustrating to use.",
+          "highlight": [
+            "score higher",
+            "!more frustrating to use"
+          ],
+          "marks": {
+            "score": "score higher",
+            "bench": "benchmark",
+            "trace": "and still",
+            "frustrating": "frustrating"
+          }
+        },
+        {
+          "id": "hook2",
+          "caption": "More tool calls. Longer reasoning.|A context window that fills before the work is done.",
+          "tts": "More tool calls. Longer reasoning. | A context window that fills before the work is done.",
+          "highlight": [
+            "!More tool calls.",
+            "!Longer reasoning.",
+            "!fills before the work is done"
+          ],
+          "marks": {
+            "calls": "More tool",
+            "reasoning": "Longer",
+            "context": "A context",
+            "fills": "fills",
+            "done": "done"
+          }
+        },
+        {
+          "id": "hook3",
+          "caption": "So when does benchmark-guided post-training make agents more useful in practice?",
+          "tts": "So when does benchmark-guided post-training make agents more useful in practice?",
+          "highlight": [
+            "more useful in practice?"
+          ],
+          "marks": {
+            "q": "So when",
+            "guided": "benchmark-guided",
+            "useful": "more useful"
+          },
+          "pause_before": 0.15,
+          "nocap": true
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "lines": [
+        {
+          "id": "title1",
+          "caption": "We study this question with ZGCM-1.5, a fully open agentic model.",
+          "tts": "We study this question with Z-G-C-M one point five: a fully open agentic model.",
+          "highlight": [
+            "ZGCM-1.5",
+            "fully open"
+          ],
+          "marks": {
+            "name": "Z-G-C-M",
+            "open": "a fully open",
+            "model": "model"
+          },
+          "pause_after": 0.55
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "kicker": "Method",
+      "title": "Environment–Task RSI turns *failures into new tasks.*",
+      "lines": [
+        {
+          "id": "m1",
+          "caption": "Environment–Task RSI turns benchmark failures|into new tasks and environments, screened for contamination.",
+          "tts": "Environment-Task R-S-I turns benchmark failures | into new tasks and environments, screened for contamination.",
+          "highlight": [
+            "Environment–Task RSI",
+            "new tasks and environments"
+          ],
+          "marks": {
+            "rsi": "Environment",
+            "n1": "turns",
+            "n2": "failures",
+            "n3": "into new",
+            "n4": "tasks and",
+            "n5": "screened"
+          }
+        },
+        {
+          "id": "m2",
+          "caption": "Verified trajectories train a benchmark expert,|and its remaining failures decide what to build next.",
+          "tts": "Verified trajectories train a benchmark expert, | and its remaining failures decide what to build next.",
+          "highlight": [
+            "Verified trajectories",
+            "remaining failures"
+          ],
+          "marks": {
+            "n6": "Verified",
+            "n7": "train a",
+            "loop": "and its remaining",
+            "next": "build next"
+          }
+        },
+        {
+          "id": "m3",
+          "caption": "Twelve benchmark families and general data merge into one joint model.",
+          "tts": "Twelve benchmark families and general data merge into one joint model.",
+          "highlight": [
+            "one joint model"
+          ],
+          "marks": {
+            "chips": "Twelve",
+            "general": "and general",
+            "merge": "merge",
+            "model": "joint model"
+          },
+          "pause_after": 0.45
+        }
+      ]
+    },
+    {
+      "id": "routes",
+      "kicker": "Rollouts",
+      "title": "Skills guide rollouts*, then step aside.*",
+      "accent_mark": "r3.aside",
+      "lines": [
+        {
+          "id": "r1",
+          "caption": "Trajectories come from teachers, skill-guided teachers, or the model itself.",
+          "tts": "Trajectories come from teachers, skill-guided teachers, or the model itself.",
+          "highlight": [
+            "teachers,",
+            "skill-guided teachers",
+            "the model itself"
+          ],
+          "marks": {
+            "lane1": "teachers,",
+            "lane2": "skill-guided",
+            "lane3": "or the model"
+          }
+        },
+        {
+          "id": "r2",
+          "caption": "Teachers are chosen by how well the student learns from them.",
+          "tts": "Teachers are chosen by how well the student learns from them.",
+          "highlight": [
+            "how well the student learns"
+          ],
+          "marks": {
+            "check": "chosen",
+            "learns": "how well"
+          }
+        },
+        {
+          "id": "r3",
+          "caption": "Skills guide the rollouts, then step aside: the student runs skill-free.",
+          "tts": "Skills guide the rollouts, then step aside: the student runs skill-free.",
+          "highlight": [
+            "Skills guide the rollouts",
+            "skill-free"
+          ],
+          "marks": {
+            "skill": "Skills guide",
+            "aside": "then step",
+            "free": "the student"
+          }
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "kicker": "Skills",
+      "title": "Skill-guided rollouts make *stronger students.*",
+      "lines": [
+        {
+          "id": "s1",
+          "caption": "Skill-guided students climb from 48.37 to 58.15 on FrontierFinance,|and match the best skill-prompted score on Toolathlon.",
+          "tts": "Skill-guided students climb from forty-eight point three seven to fifty-eight point one five on Frontier Finance, | and match the best skill-prompted score on Tool-athlon.",
+          "highlight": [
+            "58.15",
+            "match the best skill-prompted score"
+          ],
+          "marks": {
+            "base": "forty-eight",
+            "skill": "fifty-eight",
+            "ff": "Frontier",
+            "match": "and match",
+            "tool": "Tool-athlon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "kicker": "Results",
+      "title": "Gains on *all 16 targeted settings.*",
+      "lines": [
+        {
+          "id": "g1",
+          "caption": "ZGCM-1.5 improves over its base on all 16 targeted settings.",
+          "tts": "Z-G-C-M one point five improves over its base on all sixteen targeted settings.",
+          "highlight": [
+            "all 16 targeted settings"
+          ],
+          "marks": {
+            "bars": "improves",
+            "all": "all sixteen"
+          }
+        },
+        {
+          "id": "g2",
+          "caption": "Highlights: DeepSWE, Terminal-Bench and GDPval.",
+          "tts": "Highlights: Deep S-W-E, Terminal Bench, and G-D-P-val.",
+          "highlight": [
+            "DeepSWE",
+            "Terminal-Bench",
+            "GDPval"
+          ],
+          "marks": {
+            "t1": "Deep",
+            "t2": "Terminal",
+            "t3": "G-D-P"
+          },
+          "pause_after": 0.3
+        }
+      ]
+    },
+    {
+      "id": "h2h",
+      "kicker": "Head-to-head",
+      "title": "27B parameters, *ahead of far larger models.*",
+      "lines": [
+        {
+          "id": "g3",
+          "caption": "It beats the far larger Nex-N2.5-Pro on 15 of 16 settings.",
+          "tts": "It beats the far larger Nex N two point five Pro on fifteen of sixteen settings.",
+          "highlight": [
+            "15 of 16 settings"
+          ],
+          "marks": {
+            "nex": "far larger",
+            "wins": "fifteen"
+          },
+          "pause_after": 0.2
+        }
+      ]
+    },
+    {
+      "id": "heldout",
+      "kicker": "Held-out",
+      "title": "Gains carry over *where capabilities align.*",
+      "lines": [
+        {
+          "id": "o1",
+          "caption": "On held-out benchmarks, the gains follow the capabilities.",
+          "tts": "On held-out benchmarks, the gains follow the capabilities.",
+          "highlight": [
+            "follow the capabilities"
+          ],
+          "marks": {
+            "axis": "held-out",
+            "follow": "follow"
+          }
+        },
+        {
+          "id": "o2",
+          "caption": "Office, reasoning and software tasks rise;|low-level terminal and strict finance tasks dip.",
+          "tts": "Office, reasoning, and software tasks rise; | low-level terminal and strict finance tasks dip.",
+          "highlight": [
+            "rise",
+            "!dip"
+          ],
+          "marks": {
+            "up": "Office",
+            "up2": "reasoning",
+            "up3": "software",
+            "neg": "low-level",
+            "fin": "strict",
+            "dip": "dip"
+          }
+        }
+      ]
+    },
+    {
+      "id": "apex",
+      "kicker": "Robustness",
+      "tone": "limit",
+      "title": "Specialists can be *brittle under evaluator shift.*",
+      "lines": [
+        {
+          "id": "a1",
+          "caption": "The APEX-Agents expert gains on version 1.0,|then falls 12.87 points below base on 1.1.",
+          "tts": "The Apex Agents expert gains on version one point oh, | then falls twelve point eight seven points below base on one point one.",
+          "highlight": [
+            "gains on version 1.0",
+            "!12.87 points below base"
+          ],
+          "marks": {
+            "expert": "Apex",
+            "v10": "gains",
+            "fall": "then falls",
+            "v11": "on one point one"
+          }
+        },
+        {
+          "id": "a2",
+          "caption": "Mixed-domain training gains on both versions.",
+          "tts": "Mixed-domain training gains on both versions.",
+          "highlight": [
+            "gains on both versions"
+          ],
+          "marks": {
+            "mix": "Mixed",
+            "both": "both"
+          }
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "kicker": "Limits",
+      "tone": "limit",
+      "title": "Higher scores can *cost user experience.*",
+      "lines": [
+        {
+          "id": "l1",
+          "caption": "Higher scores can cost user experience:|2.6× as many tool calls on FrontierFinance.",
+          "tts": "Higher scores can cost user experience: | two point six times as many tool calls on Frontier Finance.",
+          "highlight": [
+            "!cost user experience",
+            "!2.6× as many tool calls"
+          ],
+          "marks": {
+            "cost": "cost",
+            "x": "two point six",
+            "ff": "Frontier"
+          }
+        },
+        {
+          "id": "l2",
+          "caption": "On long held-out tasks, repeated deliberation can fill the context before the agent delivers.",
+          "tts": "On long held-out tasks, repeated deliberation can fill the context before the agent delivers.",
+          "highlight": [
+            "!fill the context"
+          ],
+          "marks": {
+            "trace": "On long",
+            "repeat": "repeated",
+            "fill": "fill the",
+            "deliver": "delivers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "efficiency",
+      "kicker": "Efficiency",
+      "title": "Faster to train, *faster to serve.*",
+      "lines": [
+        {
+          "id": "e1",
+          "caption": "An AI agent made joint SFT 3.23× faster;|native 4-bit training makes inference 4× faster.",
+          "tts": "An A-I agent made joint S-F-T three point two three times faster; | native four-bit training makes inference four times faster.",
+          "highlight": [
+            "3.23× faster",
+            "4× faster"
+          ],
+          "marks": {
+            "agent": "agent",
+            "x": "three point two three",
+            "grid": "native",
+            "x4": "four times"
+          },
+          "pause_after": 0.3
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "kicker": "Open release",
+      "title": "Fully open, *end to end.*",
+      "lines": [
+        {
+          "id": "c1",
+          "caption": "Weights, data, environments and code are all open.",
+          "tts": "Weights, data, environments, and code are all open.",
+          "highlight": [
+            "all open"
+          ],
+          "marks": {
+            "w": "Weights",
+            "d": "data",
+            "e": "environments",
+            "i": "code",
+            "open": "all open"
+          },
+          "pause_after": 0.55
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "lines": [
+        {
+          "id": "z1",
+          "caption": "ZGCM-1.5: the gains, and the limits, of benchmaxxing.",
+          "tts": "Z-G-C-M one point five: the gains, and the limits, of bench-maxing.",
+          "highlight": [
+            "the gains",
+            "!the limits"
+          ],
+          "marks": {
+            "name": "Z-G-C-M",
+            "gains": "the gains",
+            "limits": "the limits",
+            "bm": "bench-maxing"
+          },
+          "nocap": true
+        }
+      ]
+    }
+  ]
+}

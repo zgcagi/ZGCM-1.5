@@ -1,0 +1,64 @@
+{
+ "id": "hook3",
+ "key": "e186cde2ca8785d5",
+ "dur": 5.255,
+ "trim": 0.135,
+ "text": "So when does benchmark-guided post-training make agents more useful in practice?",
+ "words": [
+  {
+   "t": -0.033,
+   "d": 0.204083,
+   "w": "So"
+  },
+  {
+   "t": 0.3497,
+   "d": 0.127541,
+   "w": "when"
+  },
+  {
+   "t": 0.4772,
+   "d": 0.229583,
+   "w": "does"
+  },
+  {
+   "t": 0.7196,
+   "d": 0.931125,
+   "w": "benchmark-guided"
+  },
+  {
+   "t": 1.6507,
+   "d": 0.778041,
+   "w": "post-training"
+  },
+  {
+   "t": 2.6329,
+   "d": 0.229583,
+   "w": "make"
+  },
+  {
+   "t": 2.939,
+   "d": 0.58675,
+   "w": "agents"
+  },
+  {
+   "t": 3.6915,
+   "d": 0.280583,
+   "w": "more"
+  },
+  {
+   "t": 3.9721,
+   "d": 0.420916,
+   "w": "useful"
+  },
+  {
+   "t": 4.4058,
+   "d": 0.051,
+   "w": "in"
+  },
+  {
+   "t": 4.4568,
+   "d": 0.676,
+   "w": "practice"
+  }
+ ]
+}

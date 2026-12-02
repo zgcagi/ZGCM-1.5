@@ -1,0 +1,73 @@
+/* ZGCM-1.5 project page: design tokens, dark edition.
+   Same token names as shared/tokens.css (poster + video), re-tuned for a deep-navy page.
+   Data colours keep their meaning: ZGCM-1.5 = blue, base model = grey, declines/costs = amber,
+   skills = lavender. The extended hues colour sections and benchmark groups. */
+:root {
+  color-scheme: dark;
+
+  /* surfaces */
+  --zg-paper: #0A101E;       /* page */
+  --zg-panel: #121A2C;       /* cards */
+  --zg-panel-2: #182237;     /* raised: table heads, buttons */
+  --zg-panel-3: #222E49;     /* pressed / selected */
+  --zg-inset: #0E1526;       /* insets inside cards */
+  --zg-wash: #0F1729;        /* tinted bands */
+  --zg-line: #232D44;        /* hairlines */
+  --zg-line-strong: #34415E;
+  --zg-grid: #1D263B;        /* chart grid */
+
+  /* ink */
+  --zg-ink: #EDF1F8;         /* primary text (16:1 on paper) */
+  --zg-ink-2: #B7C2D4;       /* secondary text */
+  --zg-muted: #8995AC;       /* captions, axis labels (5.7:1 on panel) */
+
+  /* blues: ZGCM-1.5, gains, links */
+  --zg-navy: #A9C6F2;        /* light blue text on blue tints, link hover */
+  --zg-navy-2: #4C5E82;      /* hover borders */
+  --zg-blue: #6AA0F0;        /* PRIMARY ACCENT (6.6:1 on panel) */
+  --zg-blue-strong: #2F63AE; /* fills that carry white text */
+  --zg-blue-300: #33557F;    /* muted blue fills (projected, direct distillation, means) */
+  --zg-blue-200: #22385A;
+  --zg-blue-100: #18284A;    /* blue-tinted backgrounds */
+
+  /* lavender: skills, self-distillation, feedback loops */
+  --zg-lav: #B9AEF2;         /* text */
+  --zg-lav-500: #9A8FE0;     /* fills, strokes */
+  --zg-lav-300: #433E74;     /* muted lavender fills, tracks */
+  --zg-lav-100: #211F42;     /* lavender-tinted backgrounds */
+
+  /* amber: limits, costs, declines */
+  --zg-amber: #F0A469;       /* text */
+  --zg-amber-500: #D7884A;   /* fills */
+  --zg-amber-300: #6E4A2E;
+  --zg-amber-100: #2C2129;
+
+  /* comparison series */
+  --zg-base: #7F8BA3;        /* Qwen3.8-27B base model */
+  --zg-other: #46536E;       /* other models */
+
+  /* deep surfaces */
+  --zg-night: #0D1530;
+  --zg-night-2: #16224A;
+  --zg-royal: #0E1E96;       /* seals only */
+
+  /* extended hues: sections, benchmark groups, decoration */
+  --zg-teal: #4CC3C9;
+  --zg-violet: #9C7CF4;
+  --zg-rose: #E77FAE;
+  --zg-peach: #F2BD8E;
+  --zg-gold: #D9B86A;
+  --zg-green: #6CC596;
+
+  /* benchmark groups (results table, chips, family lists) */
+  --zg-g-swe: var(--zg-teal);
+  --zg-g-pro: var(--zg-gold);
+  --zg-g-tool: var(--zg-violet);
+  --zg-g-work: var(--zg-green);
+  --zg-g-bio: var(--zg-rose);
+
+  /* type */
+  --zg-serif: 'Newsreader', 'Source Serif 4', Georgia, serif;
+  --zg-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --zg-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}

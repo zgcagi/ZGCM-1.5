@@ -1,0 +1,59 @@
+{
+ "id": "r1",
+ "key": "a1faa1dd6a5e2244",
+ "dur": 5.315,
+ "trim": 0.125,
+ "text": "Trajectories come from teachers, skill-guided teachers, or the model itself.",
+ "words": [
+  {
+   "t": -0.023,
+   "d": 0.701541,
+   "w": "Trajectories"
+  },
+  {
+   "t": 0.6786,
+   "d": 0.255083,
+   "w": "come"
+  },
+  {
+   "t": 0.9337,
+   "d": 0.229583,
+   "w": "from"
+  },
+  {
+   "t": 1.176,
+   "d": 0.676,
+   "w": "teachers"
+  },
+  {
+   "t": 2.0306,
+   "d": 0.68875,
+   "w": "skill-guided"
+  },
+  {
+   "t": 2.7194,
+   "d": 0.6505,
+   "w": "teachers"
+  },
+  {
+   "t": 3.6505,
+   "d": 0.216833,
+   "w": "or"
+  },
+  {
+   "t": 4.0459,
+   "d": 0.063791,
+   "w": "the"
+  },
+  {
+   "t": 4.1097,
+   "d": 0.433666,
+   "w": "model"
+  },
+  {
+   "t": 4.5561,
+   "d": 0.66325,
+   "w": "itself"
+  }
+ ]
+}
