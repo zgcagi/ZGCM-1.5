@@ -1,0 +1,29 @@
+# Python & PyTorch
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Training runtime & checkpoints
+*.distcp
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+wandb/
+logs/
+*.log
+*.exit
+
+# OS & Editor
+.DS_Store
+._*
+*.swp
