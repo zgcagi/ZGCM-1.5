@@ -39,7 +39,7 @@ PT_PER_PX = 0.75
 
 DATA = json.loads((SHARED / "data.json").read_text())
 CONFIG = json.loads((HERE / "config.json").read_text())
-SLOTS = {"teaser": ("Teaser figure", "2.2 : 1"), "data_mix": ("Training data composition", "4 : 3")}
+SLOTS = {"teaser": ("Teaser figure", "1.86 : 1"), "data_mix": ("Training data composition", "2.52 : 1")}
 EXTS = ["pdf", "svg", "png", "jpg", "jpeg"]
 SLOT_SIZES = {}
 
@@ -61,6 +61,46 @@ def find_figure(stem):
     return None
 
 
+_MASK_RE = re.compile(
+    r'<mask id="(?P<id>[^"]+)">\s*<g transform="(?P<tf>[^"]+)">\s*'
+    r'<image id="[^"]*" width="(?P<w>\d+)" height="(?P<h>\d+)" xlink:href="data:image/png;base64,(?P<b64>[^"]+)"/>\s*'
+    r'</g>\s*</mask>')
+_USE_RE = re.compile(
+    r'<g mask="url\(#(?P<id>[^)]+)\)">(?P<pre>\s*<g transform="(?P<tf>[^"]+)">\s*'
+    r'<image id="[^"]*" width="(?P<w>\d+)" height="(?P<h>\d+)" xlink:href=")'
+    r'data:image/(?P<fmt>jpeg|png);base64,(?P<b64>[^"]+)"')
+
+
+def merge_masked_images(svg):
+    """PyMuPDF writes a PDF image with a soft mask as an SVG <mask> (grayscale image) applied to a
+    JPEG/PNG. Chromium shows that on screen, but its printed PDF loses the transparency (white box in
+    PyMuPDF, black box in macOS Quartz). Bake each such mask into one RGBA PNG and drop the <mask>."""
+    import base64, io
+    from PIL import Image
+
+    def decode(b64):
+        return Image.open(io.BytesIO(base64.b64decode(re.sub(r"\s+", "", b64))))
+
+    masks = {m["id"]: m for m in _MASK_RE.finditer(svg)}
+
+    def repl(u):
+        m = masks.get(u["id"])
+        if m is None or m["tf"] != u["tf"]:
+            return u.group(0)
+        rgb = decode(u["b64"]).convert("RGB")
+        alpha = decode(m["b64"]).convert("L")
+        if alpha.size != rgb.size:
+            alpha = alpha.resize(rgb.size, Image.LANCZOS)
+        rgb.putalpha(alpha)
+        buf = io.BytesIO()
+        rgb.save(buf, "PNG", optimize=True)
+        return "<g>" + u["pre"] + "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode() + '"'
+
+    out = _USE_RE.sub(repl, svg)
+    used = set(re.findall(r'mask="url\(#([^)]+)\)"', out))
+    return _MASK_RE.sub(lambda m: m.group(0) if m["id"] in used else "", out)
+
+
 def prepare_figure(stem):
     """returns (src relative to poster/, aspect) or (None, None)"""
     p = find_figure(stem)
@@ -72,7 +112,7 @@ def prepare_figure(stem):
     if p.suffix.lower() == ".pdf":
         doc = pymupdf.open(p)
         page = doc[0]
-        svg = page.get_svg_image(text_as_path=True)
+        svg = merge_masked_images(page.get_svg_image(text_as_path=True))
         BUILD.mkdir(exist_ok=True)
         out = BUILD / f"{stem}.svg"
         out.write_text(svg)
@@ -290,6 +330,7 @@ def main():
     html = set_block(html, "tiles", charts.gains_tiles())
     html = set_block(html, "table", charts.id_table())
     html = set_block(html, "leaders", charts.leaders_html())
+    html = set_block(html, "inference-speedup", f'{DATA["mxfp4"]["inference_speedup"]:.2f}×')
     for stem, fig in figs.items():  # slot state classes before measuring
         html = re.sub(r'(<div class="slot)( empty| filled)?(" data-slot="%s")' % stem,
                       lambda m: m.group(1) + (" filled" if fig[0] else " empty") + m.group(3), html)

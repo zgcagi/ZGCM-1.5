@@ -7,6 +7,7 @@ E.scene({
     st.mark = K.mark(root, 0, 196, 150);
     st.wm = K.wordmark(root, 0, 212, 112, true);
     st.wm.style.lineHeight = "112px";
+    st.mascot = K.kangaroo(root, 0, 155, 181);
     st.tag = E.box(root, 160, 372, 1600, 80, "serif");
     st.tag.style.cssText += `;text-align:center;font-size:60px;line-height:76px;color:${C.ink};letter-spacing:-0.01em`;
     st.tag.innerHTML = `The <em style="color:${C.blue}">gains</em>, and the <em style="color:${C.amber}">limits</em>, of benchmaxxing.`;
@@ -39,11 +40,14 @@ E.scene({
     const M = E.M, t0 = info.t0;
     if (!st.laid) {
       st.laid = true;
-      const gw = 150 + 30 + st.wm.offsetWidth, gx = Math.round((1920 - gw) / 2);
+      const logoWidth = 150 + 30 + st.wm.offsetWidth, mascotGap = 38;
+      const gx = Math.round((1920 - logoWidth - mascotGap - st.mascot.el.offsetWidth) / 2);
       st.mark.svg.style.left = gx + "px"; st.wm.style.left = gx + 180 + "px";
+      st.mascot.el.style.left = gx + logoWidth + mascotGap + "px";
     }
     st.mark.update(E.prog(t, t0 + 0.05, 1.4));
     const kw = E.tw(t, t0 + 0.55, 0.9, E.ease.outQuart);
+    st.mascot.update(t, t0 + 0.80, M("z1.bm") + 0.65, "nod");
     E.set(st.wm, "clip-path", `inset(-20px ${((1 - kw) * 100).toFixed(2)}% -20px 0)`);
     E.show(st.wm, kw > 0 ? 1 : 0, (1 - kw) * -24, 0);
     E.reveal(st.tag, E.tw(t, M("z1.gains") - 0.6, 0.9, E.ease.outQuart), 18, 5);

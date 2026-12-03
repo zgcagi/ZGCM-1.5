@@ -1,5 +1,5 @@
 {
- "_source": "ZGCM-1.5-27B paper. All numbers transcribed from the LaTeX tables; derived fields (deltas, ranks, head-to-head counts, AI4AI means) computed and cross-checked against the paper text.",
+ "_source": "ZGCM-1.5-27B paper, revision e10ad51 (2026-12-02). All numbers transcribed from the LaTeX tables; derived fields (deltas, ranks, head-to-head counts, AI4AI means) computed and cross-checked against the paper text.",
  "meta": {
   "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
   "short": "ZGCM-1.5-27B",
@@ -140,8 +140,8 @@
      "ornith": 25.7,
      "naive": 67.8,
      "nex": 55.8,
-     "glm": 46.2,
-     "kimi": 67.5
+     "glm": 43.78,
+     "kimi": 68.51
     },
     "delta_vs_base": 15.3,
     "rank_below_400B": 3
@@ -158,7 +158,7 @@
      "ornith": 43.91,
      "naive": 49.59,
      "nex": 43.54,
-     "glm": null,
+     "glm": 48.9,
      "kimi": 63.1
     },
     "delta_vs_base": 5.18,
@@ -177,7 +177,7 @@
      "naive": null,
      "nex": 31.45,
      "glm": 48.12,
-     "kimi": 35.2
+     "kimi": 65.32
     },
     "delta_vs_base": 10.69,
     "rank_below_400B": 1
@@ -212,8 +212,8 @@
      "ornith": 1245,
      "naive": null,
      "nex": 1536,
-     "glm": 1510,
-     "kimi": 1686
+     "glm": 1524,
+     "kimi": 1687
     },
     "delta_vs_base": 175,
     "rank_below_400B": 1
@@ -230,8 +230,8 @@
      "ornith": 21.33,
      "naive": 30.58,
      "nex": 38.17,
-     "glm": 26.2,
-     "kimi": 46.7
+     "glm": 26.17,
+     "kimi": 46.67
     },
     "delta_vs_base": 10.08,
     "rank_below_400B": 2
@@ -248,7 +248,7 @@
      "ornith": 48.07,
      "naive": 21.14,
      "nex": 36.28,
-     "glm": null,
+     "glm": 52.2,
      "kimi": 55.4
     },
     "delta_vs_base": 1.23,
@@ -302,8 +302,8 @@
      "ornith": 70.8,
      "naive": null,
      "nex": 68.5,
-     "glm": 59.9,
-     "kimi": 76.5
+     "glm": 59.88,
+     "kimi": 76.54
     },
     "delta_vs_base": 2.8,
     "rank_below_400B": 3
@@ -313,7 +313,7 @@
     "benchmark": "SkillsBench",
     "unit": "%",
     "scores": {
-     "zgcm": 41.36,
+     "zgcm": 51.82,
      "qwen": 38.38,
      "arex": 39.54,
      "nanbeige": 43.79,
@@ -323,8 +323,8 @@
      "glm": 45.08,
      "kimi": 51.9
     },
-    "delta_vs_base": 2.98,
-    "rank_below_400B": 2
+    "delta_vs_base": 13.44,
+    "rank_below_400B": 1
    },
    {
     "group": "Document and workspace workflows",
@@ -392,8 +392,8 @@
      "ornith": 55.62,
      "naive": 48.43,
      "nex": 29.62,
-     "glm": null,
-     "kimi": null
+     "glm": 69.3,
+     "kimi": 72.38
     },
     "delta_vs_base": 3.79,
     "rank_below_400B": 1
@@ -410,7 +410,7 @@
      "ornith": 57.78,
      "naive": 58.89,
      "nex": 57.78,
-     "glm": null,
+     "glm": 64.4,
      "kimi": 72.59
     },
     "delta_vs_base": 6.64,
@@ -425,6 +425,7 @@
     "SWE Atlas QnA",
     "GDPval-AA v2",
     "FrontierFinance",
+    "SkillsBench",
     "Workspace-Bench (Success)",
     "Workspace-Bench (Micro Rubric)",
     "Workspace-Bench-Lite (Success)",
@@ -435,8 +436,7 @@
     "Terminal-Bench 2.1",
     "AutomationBench",
     "APEX-Agents 1.0 (Mean)",
-    "APEX-Agents 1.0 (Pass@1)",
-    "SkillsBench"
+    "APEX-Agents 1.0 (Pass@1)"
    ],
    "head_to_head": {
     "ornith": {
@@ -452,16 +452,16 @@
      "compared": 16
     },
     "glm": {
-     "wins": 7,
+     "wins": 9,
      "ties": 0,
-     "losses": 2,
-     "compared": 9
+     "losses": 4,
+     "compared": 13
     },
     "kimi": {
-     "wins": 3,
+     "wins": 2,
      "ties": 0,
-     "losses": 9,
-     "compared": 12
+     "losses": 11,
+     "compared": 13
     },
     "arex": {
      "wins": 16,
@@ -470,9 +470,9 @@
      "compared": 16
     },
     "nanbeige": {
-     "wins": 12,
+     "wins": 13,
      "ties": 0,
-     "losses": 4,
+     "losses": 3,
      "compared": 16
     },
     "naive": {
@@ -646,7 +646,7 @@
     "benchmark": "Toolathlon-Verified",
     "unit": "%",
     "zgcm": 68.5,
-    "expert": 70.3,
+    "expert": 78.7,
     "domainmix": 68.5,
     "qwen": 65.7
    },
@@ -654,7 +654,7 @@
     "group": "Tool use and procedural skills",
     "benchmark": "SkillsBench",
     "unit": "%",
-    "zgcm": 41.36,
+    "zgcm": 51.82,
     "expert": 50.2,
     "domainmix": 54.41,
     "qwen": 38.38
@@ -1049,7 +1049,8 @@
    "restore_final_two_layers_ppl": 8.5425,
    "restore_gdn_out_proj_nll": 1.1439
   },
-  "headline": "Native 4-bit training: 4x faster inference (paper abstract)"
+  "headline": "Native 4-bit training: 3.16x faster inference (paper abstract and introduction)",
+  "inference_speedup": 3.16
  },
  "training_setup": {
   "epochs": 3,
@@ -1303,6 +1304,135 @@
      "L4": 2,
      "L5": 0
     }
+   }
+  ]
+ },
+ "data_mix": {
+  "note": "Each example is one training window; supervised tokens are positions in the loss; all tokens include non-supervised positions.",
+  "totals": {
+   "examples": 23996,
+   "supervised_tokens": 481981834,
+   "all_tokens": 1076613582,
+   "supervised_tokens_M": 481.98,
+   "all_tokens_B": 1.08
+  },
+  "rows": [
+   {
+    "category": "General data",
+    "examples": 15347,
+    "supervised_tokens": 131208644,
+    "all_tokens": 288705720,
+    "pct_examples": 64.0,
+    "pct_supervised": 27.2,
+    "pct_all": 26.8
+   },
+   {
+    "category": "AutomationBench",
+    "examples": 1501,
+    "supervised_tokens": 32575448,
+    "all_tokens": 69605553,
+    "pct_examples": 6.3,
+    "pct_supervised": 6.8,
+    "pct_all": 6.5
+   },
+   {
+    "category": "WorkspaceBench",
+    "examples": 1204,
+    "supervised_tokens": 11898281,
+    "all_tokens": 39305452,
+    "pct_examples": 5.0,
+    "pct_supervised": 2.5,
+    "pct_all": 3.7
+   },
+   {
+    "category": "NL2Repo",
+    "examples": 1160,
+    "supervised_tokens": 59888000,
+    "all_tokens": 179522383,
+    "pct_examples": 4.8,
+    "pct_supervised": 12.4,
+    "pct_all": 16.7
+   },
+   {
+    "category": "SWE-Atlas-QnA",
+    "examples": 1126,
+    "supervised_tokens": 37530617,
+    "all_tokens": 86584589,
+    "pct_examples": 4.7,
+    "pct_supervised": 7.8,
+    "pct_all": 8.0
+   },
+   {
+    "category": "Terminal-Bench",
+    "examples": 621,
+    "supervised_tokens": 47347697,
+    "all_tokens": 64506612,
+    "pct_examples": 2.6,
+    "pct_supervised": 9.8,
+    "pct_all": 6.0
+   },
+   {
+    "category": "FrontierFinance",
+    "examples": 539,
+    "supervised_tokens": 53229001,
+    "all_tokens": 89308393,
+    "pct_examples": 2.2,
+    "pct_supervised": 11.0,
+    "pct_all": 8.3
+   },
+   {
+    "category": "APEX-Agents",
+    "examples": 505,
+    "supervised_tokens": 9429659,
+    "all_tokens": 39793741,
+    "pct_examples": 2.1,
+    "pct_supervised": 2.0,
+    "pct_all": 3.7
+   },
+   {
+    "category": "Toolathlon",
+    "examples": 316,
+    "supervised_tokens": 6962176,
+    "all_tokens": 29722518,
+    "pct_examples": 1.3,
+    "pct_supervised": 1.4,
+    "pct_all": 2.8
+   },
+   {
+    "category": "GDPval",
+    "examples": 309,
+    "supervised_tokens": 28257669,
+    "all_tokens": 46835879,
+    "pct_examples": 1.3,
+    "pct_supervised": 5.9,
+    "pct_all": 4.4
+   },
+   {
+    "category": "SkillsBench",
+    "examples": 600,
+    "supervised_tokens": 23694450,
+    "all_tokens": 49474082,
+    "pct_examples": 2.5,
+    "pct_supervised": 4.9,
+    "pct_all": 4.6
+   },
+   {
+    "category": "DeepSWE",
+    "examples": 460,
+    "supervised_tokens": 26816320,
+    "all_tokens": 68207352,
+    "pct_examples": 1.9,
+    "pct_supervised": 5.6,
+    "pct_all": 6.3
+   },
+   {
+    "category": "BioMysteryBench",
+    "examples": 308,
+    "supervised_tokens": 13143872,
+    "all_tokens": 25041308,
+    "pct_examples": 1.3,
+    "pct_supervised": 2.7,
+    "pct_all": 2.3
    }
   ]
  },

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZGCM-1.5-27B · NeurIPS 2026 poster</title>
 <!--
   NeurIPS 2026 main-conference poster, 140 cm x 90 cm landscape.
@@ -20,7 +21,7 @@
 <header class="mast">
   <div class="mast-main">
     <div class="lockup">
-      <img class="mark" src="../shared/brand/mark-white.svg" alt="">
+      <img class="mark" src="../shared/brand/mark.svg" alt="">
       <span class="wordmark">ZGCM<span class="v">-1.5</span><span class="s">-27B</span></span>
       <span class="venue">NeurIPS 2026</span>
     </div>
@@ -29,6 +30,7 @@
   </div>
   <div class="mast-side">
     <div class="seals">
+      <img class="mascot" src="../shared/brand/zhongguancun-kangaroo.png" alt="Zhongguancun kangaroo mascot">
       <img src="../shared/logos/zgca-seal-disc.png" alt="Zhongguancun Academy">
       <img src="../shared/logos/zgcai-seal-disc.png" alt="Zhongguancun Institute of Artificial Intelligence">
     </div>
@@ -48,7 +50,7 @@
     <p class="lede">Benchmark failures show what to fix next. We ask:</p>
     <blockquote class="question">When does benchmark-guided <span class="nw">post-training</span> make agents more useful in practice?</blockquote>
   </div>
-  <div class="slot empty" data-slot="teaser" data-label="Teaser figure" data-aspect="2.2 : 1"><!-- GEN:slot-teaser --><div class="ph"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="4" fill="none" stroke="#244E78" stroke-width="2.6"/><circle cx="16" cy="19" r="4" fill="#8F86BE"/><path d="M8 36 L19 26 L26 32 L32 25 L40 34 V36 Z" fill="#B6D4E6" stroke="#244E78" stroke-width="2" stroke-linejoin="round"/></svg><div class="ph-title">Teaser figure</div><div class="ph-size">29.0 × 13.2 cm · 2.2 : 1</div><div class="ph-file">figures/teaser.(pdf|svg|png|jpg)</div></div><!-- /GEN:slot-teaser --></div>
+  <div class="slot filled" data-slot="teaser" data-label="Teaser figure" data-aspect="2.2 : 1"><!-- GEN:slot-teaser --><img src="build/teaser.svg" alt="Teaser figure"><!-- /GEN:slot-teaser --></div>
   <div class="lessons">
     <div class="sub-kicker">Three lessons · seven findings</div>
     <div class="lesson l1"><div class="ln">1</div><div>
@@ -158,14 +160,10 @@
 <text x="493.8" y="610.0" font-size="22" font-weight="600" fill="#6F6A9E" text-anchor="start" class="s">Skills guide rollouts; the student trains</text>
 <text x="493.8" y="638.0" font-size="22" font-weight="600" fill="#6F6A9E" text-anchor="start" class="s">and runs skill-free.</text></svg><!-- /GEN:chart-method --></div>
   <div class="datamix">
-    <div class="slot empty" data-slot="data_mix" data-label="Training data composition" data-aspect="4 : 3"><!-- GEN:slot-data_mix --><div class="ph"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="4" fill="none" stroke="#244E78" stroke-width="2.6"/><circle cx="16" cy="19" r="4" fill="#8F86BE"/><path d="M8 36 L19 26 L26 32 L32 25 L40 34 V36 Z" fill="#B6D4E6" stroke="#244E78" stroke-width="2" stroke-linejoin="round"/></svg><div class="ph-title">Training data composition</div><div class="ph-size">18.6 × 14.0 cm · 4 : 3</div><div class="ph-file">figures/data_mix.(pdf|svg|png|jpg)</div></div><!-- /GEN:slot-data_mix --></div>
+    <div class="slot filled" data-slot="data_mix" data-label="Training data composition" data-aspect="4 : 3"><!-- GEN:slot-data_mix --><img src="build/data_mix.svg" alt="Training data composition"><!-- /GEN:slot-data_mix --></div>
     <div class="dm-note">
-      <div class="sub-kicker">Data mix · one joint SFT</div>
-      <ul>
-        <li>Data built for all 12 benchmark families; small sets upsampled</li>
-        <li>General math, search, coding and chat queries, re-rolled by Qwen3.8-27B</li>
-        <li>One joint SFT from the original Qwen3.8-27B checkpoint: 3 epochs on 64 GPUs</li>
-      </ul>
+      <div class="sub-kicker">Data mix · one joint SFT · 3 epochs · 64 GPUs</div>
+      <p class="dm-summary">12 benchmark families (small sets upsampled) plus general Qwen3.8-27B rollouts.</p>
     </div>
   </div>
   <div class="lesson-block lv-1">
@@ -220,7 +218,7 @@
   </div>
   <!-- GEN:tiles --><div class="tiles"><div class="tile tile-hero"><div class="tv">16<span class="of">/16</span></div><div class="tl">targeted settings improve over <span class="nw">Qwen3.8-27B</span></div></div><div class="tile"><div class="tk">DeepSWE v1.1</div><div class="tv">57.50</div><div class="tf">from 42.20 <b>+15.30</b></div></div><div class="tile"><div class="tk">Terminal-Bench 2.1</div><div class="tv">83.15</div><div class="tf">from 70.79 <b>+12.36</b></div></div><div class="tile"><div class="tk">GDPval-AA v2</div><div class="tv">1602<span class="unit">Elo</span></div><div class="tf">from 1427 <b>+175</b></div></div></div><!-- /GEN:tiles -->
   <div class="block tight">
-    <!-- GEN:table --><table class="idt"><colgroup><col class="c-bm"><col class="c-zgcm"><col class="c-qwen"><col class="c-nanbeige"><col class="c-ornith"><col class="c-naive"><col class="c-nex"><col class="c-glm"></colgroup><thead><tr class="hm"><th class="bm">Benchmark</th><th class="zgcm"><span class="mn">ZGCM-1.5</span><span class="ms">27B</span></th><th class="qwen"><span class="mn">Qwen3.8</span><span class="ms">27B base</span></th><th class="nanbeige"><span class="mn">Nanbeige4.3</span><span class="ms">33B</span></th><th class="ornith"><span class="mn">Ornith-1.5</span><span class="ms">122B</span></th><th class="naive"><span class="mn">Naive-N0.5</span><span class="ms">Flash 309B</span></th><th class="nex"><span class="mn">Nex-N2.5</span><span class="ms">Pro 397B</span></th><th class="glm"><span class="mn">GLM-5.2†</span><span class="ms">744B</span></th></tr></thead><tbody><tr class="grp"><td colspan="8">Software engineering &amp; terminal</td></tr><tr><td class="bm">DeepSWE v1.1</td><td class="zgcm">57.50</td><td class="qwen">42.20</td><td class="nanbeige second">63.70</td><td class="ornith">25.70</td><td class="naive best">67.80</td><td class="nex">55.80</td><td class="glm">46.20</td></tr><tr><td class="bm">NL2Repo (OpenHands)</td><td class="zgcm best">50.01</td><td class="qwen">44.83</td><td class="nanbeige">41.37</td><td class="ornith">43.91</td><td class="naive second">49.59</td><td class="nex">43.54</td><td class="glm na">–</td></tr><tr><td class="bm">SWE Atlas QnA</td><td class="zgcm best">58.06</td><td class="qwen">47.37</td><td class="nanbeige second">50.80</td><td class="ornith">50.00</td><td class="naive na">–</td><td class="nex">31.45</td><td class="glm">48.12</td></tr><tr><td class="bm">Terminal-Bench 2.1</td><td class="zgcm second">83.15</td><td class="qwen">70.79</td><td class="nanbeige">80.90</td><td class="ornith">81.20</td><td class="naive best">86.70</td><td class="nex">82.70</td><td class="glm">82.70</td></tr><tr class="grp"><td colspan="8">Professional workflows &amp; finance</td></tr><tr><td class="bm">GDPval-AA v2 (Elo)</td><td class="zgcm best">1602</td><td class="qwen">1427</td><td class="nanbeige">1348</td><td class="ornith">1245</td><td class="naive na">–</td><td class="nex second">1536</td><td class="glm">1510</td></tr><tr><td class="bm">AutomationBench</td><td class="zgcm second">50.08</td><td class="qwen">40.00</td><td class="nanbeige best">56.33</td><td class="ornith">21.33</td><td class="naive">30.58</td><td class="nex">38.17</td><td class="glm">26.20</td></tr><tr><td class="bm">APEX-Agents 1.0 (Mean)</td><td class="zgcm second">44.56</td><td class="qwen">43.33</td><td class="nanbeige">34.87</td><td class="ornith best">48.07</td><td class="naive">21.14</td><td class="nex">36.28</td><td class="glm na">–</td></tr><tr><td class="bm">APEX-Agents 1.0 (Pass@1)</td><td class="zgcm second">31.46</td><td class="qwen">29.79</td><td class="nanbeige">21.94</td><td class="ornith best">32.08</td><td class="naive">8.33</td><td class="nex">23.54</td><td class="glm">35.60</td></tr><tr><td class="bm">FrontierFinance</td><td class="zgcm best">59.02</td><td class="qwen second">48.37</td><td class="nanbeige">47.86</td><td class="ornith">33.81</td><td class="naive na">–</td><td class="nex">37.90</td><td class="glm">42.80</td></tr><tr class="grp"><td colspan="8">Tool use &amp; procedural skills</td></tr><tr><td class="bm">Toolathlon-Verified</td><td class="zgcm">68.50</td><td class="qwen">65.70</td><td class="nanbeige best">74.00</td><td class="ornith second">70.80</td><td class="naive na">–</td><td class="nex">68.50</td><td class="glm">59.90</td></tr><tr><td class="bm">SkillsBench</td><td class="zgcm second">41.36</td><td class="qwen">38.38</td><td class="nanbeige best">43.79</td><td class="ornith">30.47</td><td class="naive">30.89</td><td class="nex">20.33</td><td class="glm">45.08</td></tr><tr class="grp"><td colspan="8">Document &amp; workspace workflows</td></tr><tr><td class="bm">Workspace-Bench (Success)</td><td class="zgcm best">12.63</td><td class="qwen second">9.54</td><td class="nanbeige">8.76</td><td class="ornith">7.47</td><td class="naive">4.12</td><td class="nex">3.35</td><td class="glm na">–</td></tr><tr><td class="bm">Workspace-Bench (Micro Rubric)</td><td class="zgcm best">57.24</td><td class="qwen second">57.22</td><td class="nanbeige">46.64</td><td class="ornith">51.06</td><td class="naive">40.11</td><td class="nex">24.74</td><td class="glm na">–</td></tr><tr><td class="bm">Workspace-Bench-Lite (Success)</td><td class="zgcm best">22.00</td><td class="qwen second">18.00</td><td class="nanbeige">16.00</td><td class="ornith">13.00</td><td class="naive">7.00</td><td class="nex">6.00</td><td class="glm na">–</td></tr><tr><td class="bm">Workspace-Bench-Lite (Micro Rubric)</td><td class="zgcm best">67.30</td><td class="qwen second">63.51</td><td class="nanbeige">51.57</td><td class="ornith">55.62</td><td class="naive">48.43</td><td class="nex">29.62</td><td class="glm na">–</td></tr><tr class="grp"><td colspan="8">Biological data analysis</td></tr><tr><td class="bm">BioMysteryBench</td><td class="zgcm best">62.20</td><td class="qwen">55.56</td><td class="nanbeige">44.44</td><td class="ornith">57.78</td><td class="naive second">58.89</td><td class="nex">57.78</td><td class="glm na">–</td></tr></tbody></table><!-- /GEN:table -->
+    <!-- GEN:table --><table class="idt"><colgroup><col class="c-bm"><col class="c-zgcm"><col class="c-qwen"><col class="c-nanbeige"><col class="c-ornith"><col class="c-naive"><col class="c-nex"><col class="c-glm"></colgroup><thead><tr class="hm"><th class="bm">Benchmark</th><th class="zgcm"><span class="mn">ZGCM-1.5</span><span class="ms">27B</span></th><th class="qwen"><span class="mn">Qwen3.8</span><span class="ms">27B base</span></th><th class="nanbeige"><span class="mn">Nanbeige4.3</span><span class="ms">33B</span></th><th class="ornith"><span class="mn">Ornith-1.5</span><span class="ms">122B</span></th><th class="naive"><span class="mn">Naive-N0.5</span><span class="ms">Flash 309B</span></th><th class="nex"><span class="mn">Nex-N2.5</span><span class="ms">Pro 397B</span></th><th class="glm"><span class="mn">GLM-5.2†</span><span class="ms">744B</span></th></tr></thead><tbody><tr class="grp"><td colspan="8">Software engineering &amp; terminal</td></tr><tr><td class="bm">DeepSWE v1.1</td><td class="zgcm">57.50</td><td class="qwen">42.20</td><td class="nanbeige second">63.70</td><td class="ornith">25.70</td><td class="naive best">67.80</td><td class="nex">55.80</td><td class="glm">43.78</td></tr><tr><td class="bm">NL2Repo (OpenHands)</td><td class="zgcm best">50.01</td><td class="qwen">44.83</td><td class="nanbeige">41.37</td><td class="ornith">43.91</td><td class="naive second">49.59</td><td class="nex">43.54</td><td class="glm">48.90</td></tr><tr><td class="bm">SWE Atlas QnA</td><td class="zgcm best">58.06</td><td class="qwen">47.37</td><td class="nanbeige second">50.80</td><td class="ornith">50.00</td><td class="naive na">–</td><td class="nex">31.45</td><td class="glm">48.12</td></tr><tr><td class="bm">Terminal-Bench 2.1</td><td class="zgcm second">83.15</td><td class="qwen">70.79</td><td class="nanbeige">80.90</td><td class="ornith">81.20</td><td class="naive best">86.70</td><td class="nex">82.70</td><td class="glm">82.70</td></tr><tr class="grp"><td colspan="8">Professional workflows &amp; finance</td></tr><tr><td class="bm">GDPval-AA v2 (Elo)</td><td class="zgcm best">1602</td><td class="qwen">1427</td><td class="nanbeige">1348</td><td class="ornith">1245</td><td class="naive na">–</td><td class="nex second">1536</td><td class="glm">1524</td></tr><tr><td class="bm">AutomationBench</td><td class="zgcm second">50.08</td><td class="qwen">40.00</td><td class="nanbeige best">56.33</td><td class="ornith">21.33</td><td class="naive">30.58</td><td class="nex">38.17</td><td class="glm">26.17</td></tr><tr><td class="bm">APEX-Agents 1.0 (Mean)</td><td class="zgcm second">44.56</td><td class="qwen">43.33</td><td class="nanbeige">34.87</td><td class="ornith best">48.07</td><td class="naive">21.14</td><td class="nex">36.28</td><td class="glm">52.20</td></tr><tr><td class="bm">APEX-Agents 1.0 (Pass@1)</td><td class="zgcm second">31.46</td><td class="qwen">29.79</td><td class="nanbeige">21.94</td><td class="ornith best">32.08</td><td class="naive">8.33</td><td class="nex">23.54</td><td class="glm">35.60</td></tr><tr><td class="bm">FrontierFinance</td><td class="zgcm best">59.02</td><td class="qwen second">48.37</td><td class="nanbeige">47.86</td><td class="ornith">33.81</td><td class="naive na">–</td><td class="nex">37.90</td><td class="glm">42.80</td></tr><tr class="grp"><td colspan="8">Tool use &amp; procedural skills</td></tr><tr><td class="bm">Toolathlon-Verified</td><td class="zgcm">68.50</td><td class="qwen">65.70</td><td class="nanbeige best">74.00</td><td class="ornith second">70.80</td><td class="naive na">–</td><td class="nex">68.50</td><td class="glm">59.88</td></tr><tr><td class="bm">SkillsBench</td><td class="zgcm best">51.82</td><td class="qwen">38.38</td><td class="nanbeige second">43.79</td><td class="ornith">30.47</td><td class="naive">30.89</td><td class="nex">20.33</td><td class="glm">45.08</td></tr><tr class="grp"><td colspan="8">Document &amp; workspace workflows</td></tr><tr><td class="bm">Workspace-Bench (Success)</td><td class="zgcm best">12.63</td><td class="qwen second">9.54</td><td class="nanbeige">8.76</td><td class="ornith">7.47</td><td class="naive">4.12</td><td class="nex">3.35</td><td class="glm na">–</td></tr><tr><td class="bm">Workspace-Bench (Micro Rubric)</td><td class="zgcm best">57.24</td><td class="qwen second">57.22</td><td class="nanbeige">46.64</td><td class="ornith">51.06</td><td class="naive">40.11</td><td class="nex">24.74</td><td class="glm na">–</td></tr><tr><td class="bm">Workspace-Bench-Lite (Success)</td><td class="zgcm best">22.00</td><td class="qwen second">18.00</td><td class="nanbeige">16.00</td><td class="ornith">13.00</td><td class="naive">7.00</td><td class="nex">6.00</td><td class="glm na">–</td></tr><tr><td class="bm">Workspace-Bench-Lite (Micro Rubric)</td><td class="zgcm best">67.30</td><td class="qwen second">63.51</td><td class="nanbeige">51.57</td><td class="ornith">55.62</td><td class="naive">48.43</td><td class="nex">29.62</td><td class="glm">69.30</td></tr><tr class="grp"><td colspan="8">Biological data analysis</td></tr><tr><td class="bm">BioMysteryBench</td><td class="zgcm best">62.20</td><td class="qwen">55.56</td><td class="nanbeige">44.44</td><td class="ornith">57.78</td><td class="naive second">58.89</td><td class="nex">57.78</td><td class="glm">64.40</td></tr></tbody></table><!-- /GEN:table -->
     <p class="caption"><span class="sw-key" style="background:#B7D7EA"></span>best <span class="sw-key" style="background:#D9E8F2;margin-left:0.3cm"></span>second-best among the seven models below 400B. Scores in %. † <span class="nw">GLM-5.2:</span> publicly reported scores. <span class="nw">AREX-2-27B</span> and Kimi K3 appear in the paper.</p>
   </div>
   <div class="finding">
@@ -272,9 +270,13 @@
 <rect x="361.2" y="123.0" width="30.0" height="30.0" rx="5" fill="#2B5C9E"/>
 <rect x="397.2" y="123.0" width="30.0" height="30.0" rx="5" fill="#2B5C9E"/>
 <rect x="433.2" y="123.0" width="30.0" height="30.0" rx="5" fill="#2B5C9E"/>
-<rect x="469.2" y="123.0" width="30.0" height="30.0" rx="5" fill="#DCE3EC"/>
-<rect x="505.2" y="123.0" width="30.0" height="30.0" rx="5" fill="#DCE3EC"/>
-<text x="555.2" y="146.6" font-size="24" font-weight="600" fill="#1E2A3C" text-anchor="start" class="s">7 wins of 9</text></svg><!-- /GEN:chart-h2h --></div>
+<rect x="469.2" y="123.0" width="30.0" height="30.0" rx="5" fill="#2B5C9E"/>
+<rect x="505.2" y="123.0" width="30.0" height="30.0" rx="5" fill="#2B5C9E"/>
+<rect x="541.2" y="123.0" width="30.0" height="30.0" rx="5" fill="#DCE3EC"/>
+<rect x="577.2" y="123.0" width="30.0" height="30.0" rx="5" fill="#DCE3EC"/>
+<rect x="613.2" y="123.0" width="30.0" height="30.0" rx="5" fill="#DCE3EC"/>
+<rect x="649.2" y="123.0" width="30.0" height="30.0" rx="5" fill="#DCE3EC"/>
+<text x="699.2" y="146.6" font-size="24" font-weight="600" fill="#1E2A3C" text-anchor="start" class="s">9 wins of 13</text></svg><!-- /GEN:chart-h2h --></div>
   </div>
   <div class="finding lv-2">
     <div class="fl">Finding 4 · Capability-aligned generalization</div>
@@ -400,7 +402,7 @@
     <div class="sub-kicker">Efficiency</div>
     <div class="eff-tiles">
       <div class="tile"><div class="tv">3.23×</div><div><div class="tl">faster joint SFT</div><div class="tf">40 h 58 min → 12 h 41 min<br>on 64 GPUs</div></div></div>
-      <div class="tile"><div class="tv">4×</div><div><div class="tl">faster inference</div><div class="tf">native MXFP4 training<br>340 MXFP4 matrices<br>+ 61 in W8A16</div></div></div>
+      <div class="tile"><div class="tv"><!-- GEN:inference-speedup -->3.16×<!-- /GEN:inference-speedup --></div><div><div class="tl">faster inference</div><div class="tf">native MXFP4 training<br>340 MXFP4 matrices<br>+ 61 in W8A16</div></div></div>
     </div>
     <p class="fc">Optimized stage by stage by an AI agent (≈ projected)</p>
     <div class="chart-mount" data-chart="waterfall"><!-- GEN:chart-waterfall --><svg class="chart" viewBox="0 0 836.2 374.0" style="width:836.2pt;height:374.0pt" role="img" aria-label="SFT speedup waterfall" xmlns="http://www.w3.org/2000/svg"><line x1="365.5" y1="0.0" x2="365.5" y2="342.0" stroke="#DCE3EC" stroke-width="1.1"/>
@@ -476,5 +478,14 @@
 
 </div>
 </main>
+<script>
+  const poster = document.querySelector(".poster");
+  function fitPoster() {
+    const scale = Math.min(1, window.innerWidth / poster.offsetWidth, window.innerHeight / poster.offsetHeight);
+    document.body.style.setProperty("--poster-scale", scale);
+  }
+  fitPoster();
+  window.addEventListener("resize", fitPoster);
+</script>
 </body>
 </html>

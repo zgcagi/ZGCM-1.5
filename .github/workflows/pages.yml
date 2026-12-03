@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "promo/website/**"
+      - "promo/poster/**"
+      - "promo/shared/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -27,8 +29,12 @@ jobs:
       - uses: actions/checkout@v7
       - name: Collect the published files
         run: |
-          mkdir -p _site
+          mkdir -p _site/poster _site/shared
           cp -R promo/website/index.html promo/website/.nojekyll promo/website/assets _site/
+          cp promo/poster/poster.html _site/poster/index.html
+          cp -R promo/poster/poster.css promo/poster/build promo/poster/figures _site/poster/
+          cp promo/poster/out/ZGCM-1.5_NeurIPS2026_poster.pdf _site/poster/
+          cp -R promo/shared/{brand,fonts,logos,qr,tokens.css} _site/shared/
           du -sh _site
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

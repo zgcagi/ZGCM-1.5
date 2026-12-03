@@ -17,8 +17,9 @@ def main():
     stops = re.findall(r'<stop offset="([\d.]+)" stop-color="(#[0-9A-Fa-f]{6})"', svg)
     grad = re.search(r'<linearGradient id="zg" gradientUnits="userSpaceOnUse" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"', svg)
     sw = re.search(r'stroke-width="([\d.]+)" stroke-linecap', svg)
+    head = re.findall(r'<path d="[^"]+" fill="(#[0-9A-Fa-f]{6})"', svg)
     brand = {
-        "loop": paths[0], "arrow": paths[1], "stroke": float(sw.group(1)),
+        "loop": paths[0], "arrow": paths[1], "stroke": float(sw.group(1)), "head": head[0] if head else None,
         "grad": {"x1": grad.group(1), "y1": grad.group(2), "x2": grad.group(3), "y2": grad.group(4),
                  "stops": [{"o": o, "c": c} for o, c in stops]},
         "seals": {"zgca": "../../shared/logos/zgca-seal.png", "zgcai": "../../shared/logos/zgcai-seal.png"},

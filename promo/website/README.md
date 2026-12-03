@@ -21,6 +21,7 @@ website/
 └── tools/
     ├── build_data.py          regenerate assets/js/data.js from shared/data.json
     ├── make_icons.py          regenerate favicons + 1200×630 social card
+    ├── make_kangaroo_guides.py  rebuild the 11 animated section illustrations
     ├── sync_video.py          copy the intro video, captions and poster from ../video/out
     ├── qa.py                  Playwright QA (screenshots, interactions, number checks)
     ├── qa_interact.py / qa_numbers.py
@@ -61,8 +62,8 @@ All in `assets/js/site.config.js`:
 
 | Slot | File | Default aspect |
 |---|---|---|
-| Teaser (after the hero) | `assets/img/teaser.png` | 2.2 : 1 |
-| Training data composition (Method → Data mix) | `assets/img/data_mix.png` | 4 : 3 |
+| Teaser (after the hero) | `assets/img/teaser.png` | 1.855 : 1 |
+| Training data composition (Method → Data mix) | `assets/img/data_mix.png` | 2.52 : 1 |
 | Intro video | `assets/video/zgcm15_intro.mp4` | 16 : 9 |
 | Captions | `assets/video/zgcm15_intro.vtt` | |
 | Poster frame | `assets/video/zgcm15_intro_poster.jpg` | 16 : 9 |

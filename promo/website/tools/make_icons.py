@@ -25,19 +25,19 @@ def load_data():
 
 
 def mark_inner(svg_text):
-    """Return the drawable children of mark-white.svg (everything inside <svg>)."""
+    """Return the drawable children of mark.svg (everything inside <svg>)."""
     return re.search(r"<svg[^>]*>(.*)</svg>", svg_text, flags=re.S).group(1)
 
 
 def favicon_svg():
-    inner = mark_inner((IMG / "mark-white.svg").read_text(encoding="utf-8"))
+    inner = mark_inner((IMG / "mark.svg").read_text(encoding="utf-8"))
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
         '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
         '<stop offset="0" stop-color="#1B2945"/><stop offset="1" stop-color="#131D33"/>'
         "</linearGradient></defs>"
         '<rect width="100" height="100" rx="22" fill="url(#bg)"/>'
-        f'<g transform="translate(14 14) scale(.72)">{inner}</g>'
+        f'<g transform="translate(9 11) scale(.8)">{inner}</g>'
         "</svg>"
     )
 
@@ -50,7 +50,7 @@ def social_html(d):
     speed = d["sft_speedup"]["projected_final"]["speedup"]
     fonts = (SITE / "assets" / "fonts" / "fonts.css").resolve().as_uri()
     tokens = (SITE / "assets" / "css" / "tokens.css").resolve().as_uri()
-    mark = (IMG / "mark-white.svg").resolve().as_uri()
+    mark = (IMG / "mark.svg").resolve().as_uri()
     seal_a = (IMG / "zgca-seal-disc.png").resolve().as_uri()
     seal_b = (IMG / "zgcai-seal-disc.png").resolve().as_uri()
     stats = [
@@ -58,7 +58,7 @@ def social_html(d):
         (f'{deep["zgcm"]:.2f}', f'DeepSWE, from {deep["qwen"]:.2f}'),
         (f'{gdp["zgcm"]}<small> Elo</small>', f'GDPval-AA v2, from {gdp["qwen"]}'),
         (f"{speed:.2f}<small>×</small>", "faster joint SFT"),
-        ("4<small>×</small>", "faster inference, MXFP4"),
+        (f'{d["mxfp4"]["inference_speedup"]:.2f}<small>×</small>', "faster inference, MXFP4"),
     ]
     stat_html = "".join(f'<div class="s"><b>{v}</b><span>{k}</span></div>' for v, k in stats)
     return f"""<!doctype html><html><head><meta charset="utf-8">

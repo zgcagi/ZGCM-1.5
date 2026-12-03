@@ -13,8 +13,8 @@
     const g = E.svg("linearGradient", { id, gradientUnits: "userSpaceOnUse", x1: B.grad.x1, y1: B.grad.y1, x2: B.grad.x2, y2: B.grad.y2 }, defs);
     B.grad.stops.forEach((s) => E.svg("stop", { offset: s.o, "stop-color": s.c }, g));
     const loop = E.svg("path", { d: B.loop, fill: "none", stroke: `url(#${id})`, "stroke-width": B.stroke, "stroke-linecap": "round", "stroke-linejoin": "round" }, svg);
-    const arrow = E.svg("path", { d: B.arrow, fill: C.blue, stroke: C.blue, "stroke-width": 3.2, "stroke-linejoin": "round" }, svg);
-    arrow.style.transformBox = "fill-box"; arrow.style.transformOrigin = "35% 50%";
+    const arrow = E.svg("path", { d: B.arrow, fill: B.head || C.blue, stroke: B.head || C.blue, "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
+    arrow.style.transformBox = "fill-box"; arrow.style.transformOrigin = "50% 35%";
     return {
       svg,
       /** k: 0..1 overall draw progress */
@@ -43,6 +43,30 @@
     const im = E.el("img", { src: B.seals[which], cls: "abs", alt: "" }, parent);
     Object.assign(im.style, { left: x + "px", top: y + "px", width: size + "px", height: size + "px", objectFit: "contain" });
     return im;
+  };
+
+  /* The mascot lands on a fixed baseline. The shadow stays on that baseline as the feet lift. */
+  K.kangaroo = (parent, x, y, height) => {
+    const width = height * 269 / 395;
+    const el = E.box(parent, x, y, width, height, "kangaroo");
+    const shadow = E.el("span", { cls: "kangaroo-shadow" }, el);
+    const image = E.el("img", { src: "../../shared/brand/zhongguancun-kangaroo.png", alt: "Zhongguancun kangaroo mascot" }, el);
+    return {
+      el,
+      update(t, entryTime, gestureTime, gesture) {
+        const entry = E.prog(t, entryTime, 0.75);
+        const hopIn = Math.sin(Math.PI * entry);
+        const beat = E.prog(t, gestureTime, 0.8);
+        const accent = Math.sin(Math.PI * beat) ** 2;
+        const lift = 0.14 * hopIn + (gesture === "hop" ? 0.19 * accent : 0);
+        const tilt = -7 * hopIn + (gesture === "nod" ? 8 * accent : 0);
+        const landing = Math.sin(Math.PI * E.prog(t, entryTime + 0.75, 0.2));
+        E.show(el, E.tw(t, entryTime, 0.22), -0.35 * height * (1 - E.ease.outCubic(entry)));
+        E.set(image, "transform", `translateY(${(-height * lift).toFixed(2)}px) rotate(${tilt.toFixed(2)}deg) scale(${(1 + 0.045 * landing).toFixed(4)},${(1 - 0.045 * landing).toFixed(4)})`);
+        E.set(shadow, "transform", `scaleX(${(1 - 1.9 * lift).toFixed(4)})`);
+        E.set(shadow, "opacity", (1 - 2.8 * lift).toFixed(3));
+      },
+    };
   };
 
   /* ---------- agent trace card ----------

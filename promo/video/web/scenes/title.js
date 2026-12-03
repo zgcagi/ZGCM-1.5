@@ -21,8 +21,9 @@ E.scene({
     // affiliations with seals
     st.aff = E.box(root, 0, 770, 1920, 96, "");
     const a1 = (st.a1 = E.box(st.aff, 300, 0, 560, 96, ""));
-    K.seal(a1, "zgca", 0, 4, 88);
-    E.box(a1, 108, 26, 460, 40, "", `<span style="font:500 26px/40px var(--zg-sans);color:${C.ink2}">Zhongguancun Academy</span>`);
+    st.mascot = K.kangaroo(a1, 0, -29, 147);
+    K.seal(a1, "zgca", 125, 4, 88);
+    E.box(a1, 233, 26, 460, 40, "", `<span style="font:500 26px/40px var(--zg-sans);color:${C.ink2}">Zhongguancun Academy</span>`);
     const a2 = (st.a2 = E.box(st.aff, 830, 0, 820, 96, ""));
     K.seal(a2, "zgcai", 0, 4, 88);
     E.box(a2, 108, 26, 720, 40, "", `<span style="font:500 26px/40px var(--zg-sans);color:${C.ink2}">Zhongguancun Institute of Artificial Intelligence</span>`);
@@ -34,7 +35,7 @@ E.scene({
       st.laid = true;
       const ww = st.wm.offsetWidth, gw = 168 + 36 + ww, gx = Math.round((1920 - gw) / 2);
       st.mark.svg.style.left = gx + "px"; st.wm.style.left = gx + 204 + "px";
-      const w1 = 108 + st.a1.lastChild.firstChild.offsetWidth, w2 = 108 + st.a2.lastChild.firstChild.offsetWidth;
+      const w1 = st.a1.lastChild.offsetLeft + st.a1.lastChild.firstChild.offsetWidth, w2 = 108 + st.a2.lastChild.firstChild.offsetWidth;
       const gap = 90, ax = Math.round((1920 - (w1 + gap + w2)) / 2);
       st.a1.style.left = ax + "px"; st.a2.style.left = ax + w1 + gap + "px";
     }
@@ -57,5 +58,6 @@ E.scene({
     E.reveal(st.team, E.tw(t, to, 0.7), 14);
     E.reveal(st.a1, E.tw(t, to + 0.25, 0.8), 16);
     E.reveal(st.a2, E.tw(t, to + 0.45, 0.8), 16);
+    st.mascot.update(t, to + 0.30, M("title1.model") - 0.35, "nod");
   },
 });

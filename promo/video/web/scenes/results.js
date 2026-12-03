@@ -38,6 +38,7 @@ E.scene({
       `<span class="big" style="font-size:120px;color:${C.muted}">/ ${st.n}</span></div>` +
       `<div style="text-align:center;font:500 30px/40px var(--zg-sans);color:${C.ink2};margin-top:10px">targeted settings improve<br>over the Qwen3.8-27B base</div>`;
     st.rc = st.ctr.querySelector("#rc");
+    st.mascot = K.kangaroo(st.ctr, 335, 434, 174);
     /* tiles: the paper's three headline examples, named in the narration */
     const pick = ["DeepSWE v1.1", "Terminal-Bench 2.1", "GDPval-AA v2"];
     st.tiles = pick.map((name, i) => {
@@ -79,6 +80,7 @@ E.scene({
     const kc = E.tw(t, tb - 0.1, 0.6), kout = E.tw(t, M("g2.start") - 0.3, 0.5, E.ease.inOutSine);
     E.show(st.ctr, kc * (1 - kout), 0, (1 - kc) * 20 - kout * 30, 1 + 0.04 * E.env(t, ta - 0.05, 0.25, ta + 0.4, 0.5));
     E.text(st.rc, String(done));
+    st.mascot.update(t, tb + 0.50, ta, "hop");
     const tt = [M("g2.t1"), M("g2.t2"), M("g2.t3")];
     st.tiles.forEach((T, i) => {
       const s = tt[i] - 0.45;

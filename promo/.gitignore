@@ -5,6 +5,8 @@ video/build/*
 !video/build/.gitkeep
 poster/build/*
 !poster/build/.gitkeep
+!poster/build/teaser.svg
+!poster/build/data_mix.svg
 website/qa/
 website/tools/_social.html
 # audio stems are rebuilt by video/build.sh (narration clips restore from audio/lines/*.mp3)

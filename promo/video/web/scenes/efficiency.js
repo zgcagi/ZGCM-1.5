@@ -42,7 +42,7 @@ E.scene({
     const gx = 1130, gy = 420, cs = 21, gap = 4, n = 20;
     st.rlab = E.box(root, gx, 204, 700, 30, "label", "Native 4-bit training");
     st.four = E.box(root, gx - 6, 236, 700, 130, "");
-    st.four.innerHTML = `<span class="big" style="font-size:124px;line-height:130px;color:${C.blue}">4×</span>` +
+    st.four.innerHTML = `<span class="big" style="font-size:124px;line-height:130px;color:${C.blue}">${Q.inference_speedup.toFixed(2)}×</span>` +
       `<span style="font:500 30px/38px var(--zg-sans);color:${C.ink2};margin-left:20px;display:inline-block;vertical-align:30px">faster<br>inference</span>`;
     st.ctr4 = st.four.firstChild;
     // which of the 400 screened matrices stay in W8A16 (60): final two layers' projections + GDN output projections

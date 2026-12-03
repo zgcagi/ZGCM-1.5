@@ -25,16 +25,16 @@ Drop a file into `figures/` with one of these names and rebuild:
 
 | Slot | File name | Slot size | Aspect |
 |---|---|---|---|
-| Teaser (column 01, under the central question) | `figures/teaser.pdf` / `.svg` / `.png` / `.jpg` | **29.0 × 13.2 cm** | **2.2 : 1** |
-| Training data composition (column 02, beside the "Data mix" note) | `figures/data_mix.pdf` / `.svg` / `.png` / `.jpg` | **18.6 × 14.0 cm** | **4 : 3** |
+| Teaser (column 01, under the central question) | `figures/teaser.pdf` / `.svg` / `.png` / `.jpg` | **29.0 × 15.3 cm** | **1.9 : 1** |
+| Training data composition (column 02, beside the "Data mix" note) | `figures/data_mix.pdf` / `.svg` / `.png` / `.jpg` | **32.3 × 12.8 cm** | **2.52 : 1** |
 
 - If several formats exist the first match wins in the order pdf, svg, png, jpg, jpeg.
 - **PDF is preferred.** It is converted to SVG with PyMuPDF (text as outlines) and stays vector in the poster PDF. SVG also stays vector; text inside an SVG uses whatever fonts Chromium finds, so outline its text or use PDF for exact typography.
 - Raster images: export at 300 dpi or more, i.e. at least **3430 px** wide for the teaser and **2200 px** wide for the data-composition chart.
 - Any aspect ratio works: the figure is shown with `object-fit: contain`, centred in the slot. Tested with 2:1, 16:9, 1:1, 3:1 (teaser) and 16:9, 1:1, 4:3, 3:4 (data mix) in all four formats; the layout is unchanged.
 - To match the slot to a figure exactly, change the ratio in `poster.css`:
-  `.slot[data-slot="teaser"] { aspect-ratio: 2.2 / 1; }` and `.slot[data-slot="data_mix"] { aspect-ratio: 4 / 3; }`
-  (and the label in `SLOTS` in `render.py`). Column 01 has about 2.1 cm of spare height and column 02 about 2.4 cm, so the teaser slot can grow as tall as about 1.9 : 1 and the data-composition slot about 1.15 : 1 at the current widths; `render.py` reports the free height per column after each build and flags overflow.
+  `.slot[data-slot="teaser"] { aspect-ratio: 1.9 / 1; }` and `.slot[data-slot="data_mix"] { aspect-ratio: 2.52 / 1; }`
+  (and the label in `SLOTS` in `render.py`). The current figures use most of the available height; `render.py` reports the free height per column after each build and flags overflow.
 
 ## Editing
 
@@ -44,6 +44,7 @@ Drop a file into `figures/` with one of these names and rebuild:
   | Block in `poster.html` | Source |
   |---|---|
   | `GEN:qr`, `GEN:links` | `config.json` |
+  | `GEN:inference-speedup` | `render.py`, from `data.json → mxfp4.inference_speedup` |
   | `GEN:tiles`, `GEN:table`, `GEN:leaders` | `charts.py` (`gains_tiles`, `id_table`, `leaders_html`) |
   | `GEN:chart-*` (method, ff, toolathlon, h2h, ood, apex, toolcalls, waterfall) | `charts.py` |
   | `GEN:slot-teaser`, `GEN:slot-data_mix` | `figures/` |

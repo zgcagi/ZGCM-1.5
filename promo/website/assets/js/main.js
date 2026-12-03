@@ -710,7 +710,7 @@
       const card = h('article', 'card hcard reveal');
       card.appendChild(h('p', 'hcard__vs', m.reference ? 'vs public flagship reference' : 'vs model below 400B'));
       const opp = h('p', 'hcard__opp', m.name);
-      opp.appendChild(h('span', null, m.params));
+      opp.appendChild(h('span', null, ' ' + m.params));
       card.appendChild(opp);
       const score = h('p', 'hcard__score', String(x.wins));
       score.appendChild(h('small', null, '/' + x.compared));
