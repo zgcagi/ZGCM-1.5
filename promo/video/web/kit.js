@@ -70,12 +70,12 @@
   };
 
   /* ---------- agent trace card ----------
-     spec.lines: [{t, kind:'call'|'think', tool, arg, rep}]   t = appear time (s)
+     Tool entries carry tool and arg; illustrative reasoning entries carry kind:'think' and text.
      spec.fill(t) -> 0..1 context usage;  spec.full = text shown when the bar is full */
   K.trace = (parent, x, y, w, h, spec) => {
     const card = E.box(parent, x, y, w, h, "card trace");
     card.style.overflow = "hidden";
-    const head = E.box(card, 30, 24, w - 60, 30, "label", spec.header || "Agent trace");
+    E.box(card, 30, 24, w - 60, 30, "label", spec.header || "Agent trace");
     const tally = E.box(card, 250, 24, w - 280, 30, "");
     tally.style.textAlign = "right"; tally.style.lineHeight = "26px"; tally.style.whiteSpace = "nowrap"; tally.style.overflow = "hidden";
     const view = E.box(card, 24, 70, w - 48, h - 70 - 112, "");
@@ -88,10 +88,9 @@
       r.style.font = "500 21px/40px var(--zg-mono)";
       r.style.whiteSpace = "nowrap"; r.style.overflow = "hidden";
       if (L.kind === "think") {
-        r.innerHTML = `<span style="color:${C.lav};font-style:italic;font-family:var(--zg-serif);font-size:23px;padding-left:12px">reasoning</span>`;
-        const bar = E.box(r, 140, 14, 10, 12, "");
-        bar.style.borderRadius = "6px"; bar.style.background = C.lav300;
-        L._bar = bar;
+        r.classList.add("trace-thought");
+        E.el("i", {}, r).textContent = "Reasoning";
+        E.el("span", {}, r).textContent = L.text;
       } else {
         r.innerHTML = `<span style="color:${C.muted};display:inline-block;width:52px;text-align:right;margin-right:16px">${String(i + 1).padStart(2, "0")}</span>` +
           `<span style="color:${C.navy};font-weight:700">${L.tool}</span><span style="color:${C.ink2}">(${L.arg})</span>`;
@@ -121,19 +120,17 @@
     return {
       card,
       update(t) {
-        let shown = 0, calls = 0, scroll = 0;
+        let calls = 0, scroll = 0;
         spec.lines.forEach((L, i) => {
           const k = E.tw(t, L.t, 0.35, E.ease.outCubic);
-          if (t >= L.t) shown = i + 1;
           if (t >= L.t && L.kind !== "think") calls++;
           if (i >= cap) scroll += LH * E.tw(t, L.t - 0.05, 0.32, E.ease.inOutCubic);
           E.show(rows[i], k, (1 - k) * 24, 0);
-          const hot = L.rep ? E.tw(t, L.t + 0.15, 0.4) : 0;
-          E.set(rows[i], "background", hot > 0 ? E.mix(C.panel, C.amber100, hot) : "transparent");
-          if (L._tag) E.set(L._tag, "opacity", hot.toFixed(3));
-          if (L._bar) {
-            const kb = E.tw(t, L.t + 0.1, L.grow || 1.6, E.ease.outCubic);
-            E.set(L._bar, "width", (10 + kb * (w - 48 - 170)).toFixed(1) + "px");
+          if (L.rep) {
+            const hot = E.tw(t, L.t + 0.15, 0.4);
+            const base = L.kind === "think" ? C.lav100 : C.panel;
+            E.set(rows[i], "background", E.mix(base, C.amber100, hot));
+            if (L._tag) E.set(L._tag, "opacity", hot.toFixed(3));
           }
         });
         E.set(list, "transform", `translateY(${(-scroll).toFixed(2)}px)`);

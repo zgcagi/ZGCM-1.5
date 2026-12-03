@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the project page's six-frame gestures from the original Academy mascot."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import atan2, cos, degrees, hypot, pi, radians, sin, sqrt
 from pathlib import Path
 
@@ -215,12 +215,39 @@ def pointer(pen, t):
 
 
 def lens(pen, t):
-    pen.line([(0, 5), (-19, -59)], INK, 10)
-    pen.line([(-1, 2), (-19, -56)], "#ad814e", 5)
-    pen.oval((-55, -107, 8, -44), (161,222,220,58), INK, 6)
-    pen.oval((-52, -104, 5, -47), None, "#dcb877", 4)
-    pen.oval((-48, -100, 1, -51), None, "#547774", 2)
-    pen.line([(-43,-78),(-40,-86),(-34,-91)], "#effbfb", 2.5)
+    pen.line([(2, 18), (-7, -61)], INK, 10)
+    pen.line([(2, 16), (-7, -62)], "#ad814e", 5)
+    pen.oval((0, 13, 6, 19), "#ad814e", INK, 1.5)
+    pen.oval((-42, -113, 21, -50), (161, 222, 220, 58), INK, 6)
+    pen.oval((-39, -110, 18, -53), None, "#dcb877", 4)
+    pen.oval((-35, -106, 14, -57), None, "#547774", 2)
+    pen.line([(-30, -84), (-27, -92), (-21, -97)], "#effbfb", 2.5)
+
+
+def prepare_lens_character(character):
+    shirt, head, bulb, left, right = character
+    # The source paw rests on the belt. Keep only its fur when lifting it to the eyepiece.
+    fur = polygon_mask([(177, 278), (181, 269), (188, 262), (197, 256), (203, 252), (215, 248),
+                        (230, 252), (235, 263), (231, 279), (218, 291), (199, 298), (194, 301),
+                        (190, 305), (185, 307), (178, 307), (170, 304), (166, 301), (163, 299),
+                        (162, 294), (160, 291), (160, 286), (162, 282), (165, 280), (169, 278), (173, 277)])
+    right = replace(right, forearm=cut(right.forearm, fur), paw=cut(right.paw, fur))
+
+    # Finish the fabric and the belt indicator revealed by the raised arm.
+    shirt = shirt.copy()
+    pen = Brush(shirt)
+    pen.polygon([(163, 267), (175, 255), (178, 268), (181, 280), (185, 295),
+                 (169, 299), (154, 299), (152, 288)], "#f7f0f1", None)
+    pen.polygon([(174, 258), (177, 268), (181, 281), (185, 295), (179, 296), (176, 280)], "#ded8db", None)
+    pen.line([(175, 258), (178, 271), (181, 282), (185, 295)], "#493329", 2)
+    pen.line([(155, 299), (165, 298), (177, 296), (185, 295)], "#372d29", 2)
+    pen.polygon([(160, 299), (169, 298), (173, 299), (176, 302), (176, 309), (174, 313),
+                 (167, 315), (161, 315)], "#446052", None)
+    pen.line([(159, 299), (168, 298), (173, 298), (176, 301), (177, 305), (176, 311),
+              (174, 314), (168, 315)], "#25382e", 2)
+    pen.line([(158, 302), (169, 301), (172, 302), (174, 304), (174, 308), (172, 310)], "#b7834f", 1.5)
+    pen.oval((165, 303, 172, 310), "#2e3c2b", "#d39b4a", 2)
+    return shirt, head, bulb, left, right
 
 
 def stopwatch(pen, t):
@@ -295,7 +322,7 @@ POSES = {
     "overview": Pose(((52,310),(53,309)), ((169,232),(171,228)), (-5,-9)),
     "method": Pose(((-11,242),(-18,230)), REST_RIGHT, (4,7), pointer, left_bend=-1),
     "results": Pose(((-5,179),(-2,163)), ((246,179),(239,164)), (-3,3), left_bend=-1, right_bend=1),
-    "findings": Pose(REST_LEFT, ((189,231),(199,227)), (-3,-6), lens, "right", right_bend=1),
+    "findings": Pose(REST_LEFT, ((174,241),(171,232)), (-3,-6), lens, "right"),
     "efficiency": Pose(((-7,235),(-12,226)), ((202,267),(215,253)), (5,8), stopwatch, lean=(7,11), left_bend=-1),
     "release": Pose(((66,280),(60,275)), ((163,282),(160,276)), (-2,3), parcel),
     "cite": Pose(((54,290),(55,291)), ((134,251),(125,258)), (6,8), notebook),
@@ -337,6 +364,8 @@ def draw_pose(character, name, pose, t):
 
 
 def make_frames(character, name, pose):
+    if name == "findings":
+        character = prepare_lens_character(character)
     frames = [draw_pose(character, name, pose, (1-cos(pi*i/(FRAMES-1)))/2) for i in range(FRAMES)]
     boxes = [f.getchannel("A").point(lambda a: 255 if a > 18 else 0).getbbox() for f in frames]
     x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)

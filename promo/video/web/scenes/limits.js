@@ -36,28 +36,25 @@ E.scene({
     /* right: a held-out long-horizon trace */
     const M = E.M;
     const t0 = M("l2.trace") - 0.1, tr = M("l2.repeat"), tf = M("l2.fill"), td = M("l2.deliver");
-    const L = [];
-    let t = t0 + 0.2;
-    const push = (o, dt) => { L.push({ t, ...o }); t += dt; };
-    push({ tool: "open_file", arg: '"filing_2024.pdf"' }, 0.45);
-    push({ tool: "extract_table", arg: '"p. 41"' }, 0.45);
-    push({ kind: "think", grow: 0.9 }, 0.7);
-    push({ tool: "run_python", arg: '"reconcile.py"' }, 0.4);
-    t = Math.max(t, tr - 0.2);
-    push({ kind: "think", grow: 0.8 }, 0.5);
-    push({ tool: "extract_table", arg: '"p. 41"', rep: 1 }, 0.32);
-    push({ tool: "run_python", arg: '"reconcile.py"', rep: 1 }, 0.32);
-    push({ kind: "think", grow: 0.6 }, 0.38);
-    push({ tool: "open_file", arg: '"filing_2024.pdf"', rep: 1 }, 0.3);
-    push({ tool: "extract_table", arg: '"p. 41"', rep: 1 }, 0.3);
-    push({ kind: "think", grow: 0.5 }, 0.3);
-    push({ tool: "run_python", arg: '"reconcile.py"', rep: 1 }, 0.3);
+    const table = { tool: "extract_table", arg: '"p. 41"' };
+    const sum = { tool: "run_python", arg: '"reconcile.py"' };
+    const lines = [
+      { t: t0 + 0.20, tool: "open_file", arg: '"filing_2024.pdf"' },
+      { t: t0 + 0.60, ...table },
+      { t: t0 + 1.00, ...sum },
+      { t: t0 + 1.38, kind: "think", text: "The rows add up to the total." },
+      { t: tr, kind: "think", text: "Maybe I missed a row. Sum them again." },
+      { t: tr + 0.56, ...table, rep: true },
+      { t: tr + 0.95, ...sum, rep: true },
+      { t: tf, kind: "think", text: "Same total. Better check once more.", rep: true },
+      { t: tf + 0.47, ...sum, rep: true },
+    ];
     const fill = (x) => {
       if (x < t0) return 0;
       if (x < tf) return E.lerp(0.1, 0.9, E.ease.inOutSine(E.prog(x, t0, tf - t0)));
       return E.lerp(0.9, 1, E.tw(x, tf, 0.6, E.ease.outCubic));
     };
-    st.trace = K.trace(root, 1000, 214, 824, 650, { header: "Long-horizon task · illustrative", lines: L, fill, fullAt: td - 0.25, hotCalls: 4, lineH: 46 });
+    st.trace = K.trace(root, 1000, 214, 824, 650, { header: "Long-horizon task · illustrative", lines, fill, fullAt: td - 0.25, hotCalls: 3, lineH: 46 });
     return st;
   },
   update(t, st) {

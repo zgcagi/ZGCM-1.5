@@ -31,26 +31,25 @@ E.scene({
 
     /* right: agent trace that keeps going */
     const t3 = M("hook1.trace"), tc = M("hook2.calls"), tr = M("hook2.reasoning"), tf = M("hook2.fills"), td = M("hook2.done");
-    const calls = [
-      ["read_file", '"src/parser.py"'], ["grep", '"parse_header"'], ["run_tests", '"tests/"'],
-      ["read_file", '"src/parser.py"', 1], ["grep", '"parse_header"', 1], ["edit_file", '"src/parser.py"'],
-      ["run_tests", '"tests/"', 1], ["read_file", '"src/utils.py"'], ["grep", '"parse_header"', 1],
-      ["read_file", '"src/parser.py"', 1], ["run_tests", '"tests/"', 1], ["grep", '"parse_header"', 1],
+    const test = { tool: "run_tests", arg: '"test_header"' };
+    const lines = [
+      { t: t3 + 0.15, tool: "read_file", arg: '"src/parser.py"' },
+      { t: t3 + 0.77, tool: "grep", arg: '"parse_header"' },
+      { t: t3 + 1.39, ...test },
+      { t: tc, tool: "read_file", arg: '"src/parser.py"', rep: true },
+      { t: tc + 0.60, ...test, rep: true },
+      { t: tr, kind: "think", text: "The header test passes." },
+      { t: tr + 0.85, kind: "think", text: "Same input. Check it again?" },
+      { t: tr + 1.48, ...test, rep: true },
+      { t: tr + 2.18, kind: "think", text: "Still passes. One more run.", rep: true },
+      { t: tf + 0.48, ...test, rep: true },
     ];
-    const lines = [];
-    let t = t3 + 0.15;
-    calls.slice(0, 3).forEach((c) => { lines.push({ t, tool: c[0], arg: c[1], rep: c[2] }); t += 0.62; });
-    t = Math.max(t, tc - 0.05);
-    calls.slice(3, 6).forEach((c) => { lines.push({ t, tool: c[0], arg: c[1], rep: c[2] }); t += 0.36; });
-    lines.push({ t: tr, kind: "think", grow: 1.4 });
-    t = tr + 0.75;
-    calls.slice(6).forEach((c) => { lines.push({ t, tool: c[0], arg: c[1], rep: c[2] }); t += 0.3; });
     const fill = (x) => {
       if (x < t3) return 0;
       if (x < tf) return E.lerp(0.12, 0.86, E.ease.inOutSine(E.prog(x, t3, tf - t3)));
       return E.lerp(0.86, 1, E.tw(x, tf, 0.7, E.ease.outCubic));
     };
-    st.trace = K.trace(st.split, 1010, 236, 760, 560, { header: "Agent trace · illustrative", lines, fill, fullAt: td - 0.1, hotCalls: 6, lineH: 44 });
+    st.trace = K.trace(st.split, 1010, 236, 760, 560, { header: "Agent trace · illustrative", lines, fill, fullAt: td - 0.1, hotCalls: 3, lineH: 44 });
 
     /* the question */
     const q = (st.q = E.box(root, 160, 380, 1600, 400, ""));
