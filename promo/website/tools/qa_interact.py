@@ -209,6 +209,18 @@ def run(browser, report, new_page, settle, classify, out: Path):
         "orbit_animating": page.evaluate("document.querySelector('.orbit').classList.contains('is-drawing')"),
         "reveal_visible": page.evaluate("getComputedStyle(document.querySelector('#overview .sec-head')).opacity"),
     }
+    # A strip of six poses used to squeeze into one square when visitors had a cached stylesheet.
+    guide_sizes = page.locator("picture.kangaroo-guide").evaluate_all("""async pictures => {
+        const sources = pictures.flatMap(p => [p.querySelector('img').src, p.dataset.gesture]);
+        return Promise.all(sources.map(async src => {
+            const image = new Image();
+            image.src = src;
+            await image.decode();
+            return [image.naturalWidth, image.naturalHeight];
+        }));
+    }""")
+    assert guide_sizes and all(w > 0 and w == h for w, h in guide_sizes), guide_sizes
+    res["square_guide_assets"] = len(guide_sizes)
     res["reduced_errors"] = classify(log)
     ctx.close()
 

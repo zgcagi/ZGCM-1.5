@@ -244,6 +244,25 @@
   }
 
   /* ---------------- progressive reveal ---------------- */
+  function initGuideMotion() {
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const picture = entry.target;
+        observer.unobserve(picture);
+        const img = picture.querySelector('img');
+        const source = document.createElement('source');
+        source.type = 'image/webp';
+        source.media = 'screen and (prefers-reduced-motion: no-preference)';
+        source.srcset = picture.dataset.gesture;
+        img.addEventListener('error', () => source.remove(), {once: true});
+        img.before(source);
+      }
+    }, {threshold: 0.15});
+    $$('picture[data-gesture]').forEach(picture => observer.observe(picture));
+  }
+
   function initReveal() {
     const els = $$('.reveal');
     if (reduced || !('IntersectionObserver' in window)) {
@@ -1228,6 +1247,7 @@
     initContextBars();
     initLightbox();
     initReveal();
+    initGuideMotion();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => V.redrawAll());
     window.__ZGCM_QA = qa;
   }

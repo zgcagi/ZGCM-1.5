@@ -7,7 +7,7 @@ Modes
   video  : python tools/capture.py video OUT.mkv FPS [--from A --to B] [--jpeg]
            pipes frames into ffmpeg (lossless RGB x264 intermediate; --jpeg pipes JPEG frames for quick previews)
 """
-import asyncio, json, subprocess, sys, time, io
+import asyncio, subprocess, sys, time, io
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -104,19 +104,16 @@ async def video(outfile, fps, t_from=0.0, t_to=None, jpeg=False, log=None):
 
 
 async def poster(outjpg):
-    """Title card still without captions (for the web <video poster>)."""
+    """Capture the opening video frame for the web player's cover."""
     from playwright.async_api import async_playwright
     from PIL import Image
-    tl = json.loads((ROOT / "build" / "timeline.json").read_text())
-    sc = next(s for s in tl["scenes"] if s["id"] == "title")
-    t = sc["t1"] - 0.5
     async with async_playwright() as pw:
         b, pg, info, err = await open_page(pw)
         await pg.evaluate("window.HIDE_CAPS = true")
-        png = await shot(pg, t)
+        png = await shot(pg, 0.0)
         await b.close()
     Image.open(io.BytesIO(png)).convert("RGB").save(outjpg, quality=92, optimize=True, progressive=True)
-    print(f"poster -> {outjpg} (t={t:.2f}s)")
+    print(f"poster -> {outjpg} (first frame)")
 
 
 def main():

@@ -145,9 +145,18 @@
   }
 
   /* ---------- seek ---------- */
+  const titleCard = scenes.find(s => s.info.id === "title");
   window.seek = function (t) {
+    const coverOpacity = titleCard ? 1 - E.tw(t, 0.30, 0.22, E.ease.inOutSine) : 0;
+    const hookOpacity = titleCard ? E.tw(t, 0.52, 0.30, E.ease.inOutSine) : 1;
     drawBg(t);
     for (const S of scenes) {
+      if (S === titleCard && coverOpacity > 0) {
+        E.set(S.wrap, "display", "block");
+        E.show(S.wrap, coverOpacity);
+        S.def.update(S.info.t1 - 0.5, S.st, S.info);
+        continue;
+      }
       const { kin, kout, vis } = sceneK(S, t);
       if (!vis) {
         E.set(S.wrap, "display", "none");
@@ -167,7 +176,8 @@
         if (outMode === "zoom") sc *= 1 - kout * 0.03;
         if (outMode === "fade") blur = Math.max(blur, kout * 4);
       }
-      E.show(S.wrap, Math.min(kin, 1 - kout), dx, 0, sc, blur);
+      const opacity = Math.min(kin, 1 - kout) * (S.i === 0 ? hookOpacity : 1);
+      E.show(S.wrap, opacity, dx, 0, sc, blur);
       if (S.title) {
         E.set(S.title.row, "display", "flex");
         drawTitle(S, t, kin, kout);

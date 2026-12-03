@@ -336,7 +336,7 @@ def draw_pose(character, name, pose, t):
     return frame
 
 
-def make_strip(character, name, pose):
+def make_frames(character, name, pose):
     frames = [draw_pose(character, name, pose, (1-cos(pi*i/(FRAMES-1)))/2) for i in range(FRAMES)]
     boxes = [f.getchannel("A").point(lambda a: 255 if a > 18 else 0).getbbox() for f in frames]
     x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
@@ -345,20 +345,24 @@ def make_strip(character, name, pose):
     left = (x0+x1-side)//2
     bottom = y1+8*SCALE
     crop = (left, bottom-side, left+side, bottom)
-    strip = Image.new("RGBA", (FRAME*FRAMES, FRAME))
-    for i, f in enumerate(frames):
-        strip.alpha_composite(f.crop(crop).resize((FRAME, FRAME), Image.Resampling.LANCZOS), (i*FRAME,0))
-    return strip
+    return [frame.crop(crop).resize((FRAME, FRAME), Image.Resampling.LANCZOS) for frame in frames]
 
 
 def main():
-    DEST.mkdir(parents=True, exist_ok=True)
+    motion_dir = DEST / "gestures"
+    motion_dir.mkdir(parents=True, exist_ok=True)
     character = make_character()
     for name, pose in POSES.items():
-        strip = make_strip(character, name, pose)
-        output = DEST / f"{name}.webp"
-        strip.save(output, "WEBP", quality=83, method=5)
-        print(f"{name}: {output.stat().st_size//1024} KiB")
+        frames = make_frames(character, name, pose)
+        still = DEST / f"{name}.webp"
+        frames[0].save(still, "WEBP", quality=83, method=5)
+        # Play the gesture once and return to the resting pose.
+        sequence = frames + frames[-2::-1]
+        motion = motion_dir / still.name
+        sequence[0].save(motion, "WEBP", save_all=True, append_images=sequence[1:],
+                         duration=[240] + [120] * (len(sequence) - 2) + [180], loop=1,
+                         background=(0, 0, 0, 0), quality=83, method=5)
+        print(f"{name}: {still.stat().st_size//1024} KiB still, {motion.stat().st_size//1024} KiB gesture")
 
 
 if __name__ == "__main__":
