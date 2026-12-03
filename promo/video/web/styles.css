@@ -91,6 +91,7 @@ html, body { margin: 0; padding: 0; background: #080d1b; }
 .end-lessons li::before { content: ""; display: inline-block; width: 23px; height: 2px; margin: 0 17px 8px 0; background: var(--zg-blue); }
 .end-lessons li:last-child::before { background: var(--zg-amber); }
 .ascent-round { font: 500 25px/36px var(--zg-mono); letter-spacing: .055em; color: #e2d8f4; }
+.ascent-question { text-align: center; font: italic 500 39px/44px var(--zg-serif); color: var(--zg-amber); }
 .ascent-model {
   border: 2px solid #b6b1f4; border-radius: 50%; background: #151e37;
   box-shadow: 0 0 16px #aca4ec55, 0 0 34px #828bd733;

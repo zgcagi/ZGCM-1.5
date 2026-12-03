@@ -25,7 +25,7 @@ window.ZGCM_CONFIG = {
   /* Intro video. The player appears as soon as the MP4 exists;
      until then the frame shows a designed placeholder. */
   video: {
-    src: 'assets/video/zgcm15_intro.mp4?v=bcbf27b70906',
+    src: 'assets/video/zgcm15_intro.mp4?v=60a3c5abb940',
     captions: 'assets/video/zgcm15_intro.vtt?v=6e5d3de7cc53',
     poster: 'assets/video/zgcm15_intro_poster.jpg?v=e63ae9c08d1b'
   },

@@ -5,26 +5,36 @@
     const origin = { x: 1160, y: 791 };
     const angle = -54, cos = Math.cos(angle * Math.PI / 180), sin = Math.sin(angle * Math.PI / 180);
     const toStage = (x, y) => ({ x: origin.x + x * cos - y * sin, y: origin.y + x * sin + y * cos });
+    const roundLength = 212, roundDuration = 1.68;
+    const roundIndices = [0, 1, 2];
+    const lastStop = roundIndices.length * roundLength;
     const map = E.layer(root);
     const defs = E.svg("defs", {}, map);
-    const grad = E.svg("linearGradient", { id: "ascent-ink", gradientUnits: "userSpaceOnUse", x1: 0, x2: 636, y1: 0, y2: 0 }, defs);
+    const grad = E.svg("linearGradient", { id: "ascent-ink", gradientUnits: "userSpaceOnUse", x1: 0, x2: lastStop, y1: 0, y2: 0 }, defs);
     [[0, C.blue], [0.54, C.lav], [1, "#ffda91"]].forEach(([offset, color]) => E.svg("stop", { offset, "stop-color": color }, grad));
     const track = E.svg("g", { transform: `translate(${origin.x} ${origin.y}) rotate(${angle})` }, map);
-    const rounds = [0, 1, 2].map((index) => {
+    const rounds = roundIndices.map((index) => {
       // Each sweep crosses its own outbound path and leaves on the tangent of the next round.
-      const x = 212 * index;
+      const x = roundLength * index;
       const d = `M ${x} 0 c 31 0 69 4 111 -16 c 58 -27 54 -76 22 -78 c -44 -4 -64 58 -23 79 c 24 12 70 15 102 15`;
       E.svg("path", { d, fill: "none", stroke: C.lav, opacity: 0.36, "stroke-width": 2, "stroke-dasharray": "3 8", "stroke-linecap": "round" }, track);
       const line = E.svg("path", { d, fill: "none", stroke: "url(#ascent-ink)", "stroke-width": 4.5, "stroke-linecap": "round" }, track);
-      const stop = E.svg("circle", { cx: x + 212, cy: 0, r: 6, fill: C.paper, stroke: C.lav, "stroke-width": 2 }, track);
+      const stop = E.svg("circle", { cx: x + roundLength, cy: 0, r: 6, fill: C.paper, stroke: C.lav, "stroke-width": 2 }, track);
       const center = toStage(x + 163, 0);
       const label = E.box(root, center.x + 32, center.y + 5, 190, 36, "ascent-round", `RSI · 0${index + 1}`);
       return { line, stop, label, start: 1.12 + index * 2.02 };
     });
-    E.svg("line", { x1: 642, x2: 686, y1: 0, y2: 0, stroke: "#ffda91", "stroke-width": 2, "stroke-dasharray": "2 8", opacity: 0.55 }, track);
     E.svg("circle", { cx: 0, cy: 0, r: 8, fill: C.paper, stroke: C.blue, "stroke-width": 3 }, track);
 
-    const goal = toStage(751, 0);
+    // Leave clear space at both ends of the unresolved stretch, outside the two emblems.
+    const goalDistance = lastStop + 170;
+    const dashStart = lastStop + 42, dashEnd = goalDistance - 70;
+    const gap = E.svg("line", { x1: dashStart, x2: dashEnd, y1: 0, y2: 0, stroke: C.amber,
+      "stroke-width": 3.2, "stroke-dasharray": "8 8", "stroke-linecap": "round" }, track);
+    const questionAt = toStage((dashStart + dashEnd) / 2, 27);
+    const question = E.box(root, questionAt.x - 18, questionAt.y - 22, 36, 44, "ascent-question", "?");
+    const settledAt = rounds[rounds.length - 1].start + roundDuration;
+    const goal = toStage(goalDistance, 0);
     const star = E.box(root, goal.x - 130, goal.y - 130, 260, 260, "astra-star");
     const halo = E.el("span", { cls: "astra-halo" }, star);
     E.el("span", { cls: "astra-ring" }, star);
@@ -46,7 +56,7 @@
       E.show(star, E.tw(elapsed, 0.12, 0.7));
       let point = { x: 0, y: 0 };
       rounds.forEach(({ line, label, stop, start }) => {
-        const progress = E.tw(elapsed, start, 1.68, E.ease.inOutSine);
+        const progress = E.tw(elapsed, start, roundDuration, E.ease.inOutSine);
         E.draw(line, progress);
         if (progress > 0) point = line.getPointAtLength(progress * line.__len);
         E.attr(stop, "fill", progress === 1 ? C.lav : C.paper);
@@ -54,6 +64,8 @@
       });
       const position = toStage(point.x, point.y);
       E.show(traveler, E.tw(elapsed, 0.06, 0.4), position.x - origin.x, position.y - origin.y);
+      E.attr(gap, "opacity", E.tw(elapsed, settledAt, 0.32).toFixed(3));
+      E.reveal(question, E.tw(elapsed, settledAt + 0.10, 0.36), 4);
       E.set(halo, "opacity", (0.54 + 0.26 * E.tw(elapsed, 5.5, 1.4) + 0.06 * Math.sin(elapsed * 2)).toFixed(3));
     };
   }
