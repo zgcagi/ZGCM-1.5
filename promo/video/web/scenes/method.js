@@ -58,8 +58,8 @@ E.scene({
     st.nodes = nodes.map(([a, b], i) => {
       const [x, y] = pt(th(i));
       const n = E.box(A, x - 170, y - 47, 340, 94, "card");
-      n.style.borderRadius = "16px"; n.style.background = "rgba(255,255,255,0.96)";
-      n.innerHTML = `<div style="position:absolute;left:18px;top:28px;width:38px;height:38px;border-radius:50%;background:${C.navy};color:#fff;font:700 20px/38px var(--zg-sans);text-align:center">${i + 1}</div>` +
+      n.style.borderRadius = "16px";
+      n.innerHTML = `<div style="position:absolute;left:18px;top:28px;width:38px;height:38px;border-radius:50%;background:${C.navy};color:${C.paper};font:700 20px/38px var(--zg-sans);text-align:center">${i + 1}</div>` +
         `<div style="position:absolute;left:72px;top:17px;font:600 25px/32px var(--zg-sans);color:${C.ink}">${a}</div>` +
         `<div style="position:absolute;left:72px;top:50px;font:500 19px/26px var(--zg-sans);color:${C.muted};white-space:nowrap">${b}</div>`;
       return n;
@@ -83,13 +83,13 @@ E.scene({
     });
     const gyy = y0 + 4 * (ch + gy) + 18;
     st.gen = E.box(Bl, x0, gyy, 3 * cw + 2 * gx, 70, "");
-    st.gen.style.cssText += `;border-radius:14px;background:rgba(255,255,255,0.7);border:1.5px dashed ${C.base};text-align:center;font:600 22px/67px var(--zg-sans);color:${C.ink2}`;
+    st.gen.style.cssText += `;border-radius:14px;background:${C.panel};border:1.5px dashed ${C.base};text-align:center;font:600 22px/67px var(--zg-sans);color:${C.ink2}`;
     st.gen.innerHTML = `General data <span style="font-weight:500;color:${C.muted}">· math · search · coding · chat</span>`;
     st.gen.__cx = x0 + 3 * cw + 2 * gx; st.gen.__cy = gyy + 35;
     // joint SFT block
     const bx = 1090, by = 444, bw = 270, bh = 250;
     st.sft = E.box(Bl, bx, by, bw, bh, "");
-    st.sft.style.cssText += `;border-radius:22px;background:${C.navy};box-shadow:0 18px 40px rgba(36,78,120,0.25);text-align:center;color:#fff`;
+    st.sft.style.cssText += `;border-radius:22px;background:${C.blueStrong};box-shadow:0 18px 40px rgba(4,12,28,0.3);text-align:center;color:#fff`;
     st.sft.innerHTML = `<div style="font:400 52px/60px var(--zg-serif);margin-top:62px">Joint SFT</div>` +
       `<div style="font:500 21px/30px var(--zg-sans);color:#C9D8EA;margin-top:12px">from Qwen3.8-27B</div>` +
       `<div style="font:500 21px/30px var(--zg-sans);color:#C9D8EA">${D.training_setup.epochs} epochs · ${D.training_setup.gpus} GPUs</div>`;
@@ -146,8 +146,8 @@ E.scene({
     // node flashes on the second pass: failures (amber), build (blue)
     const flash = (n, t0, col) => {
       const k = E.env(t, t0 - 0.1, 0.25, t0 + 0.9, 0.6);
-      E.set(n, "border-color", k > 0 ? E.mix(C.line, col, k) : C.line);
-      E.set(n, "box-shadow", k > 0 ? `0 0 0 ${(6 * k).toFixed(1)}px ${col}22, 0 10px 30px rgba(30,42,60,0.06)` : "0 1px 2px rgba(30,42,60,0.04), 0 10px 30px rgba(30,42,60,0.06)");
+      E.set(n, "border-color", k > 0 ? E.mix(C.line2, col, k) : C.line2);
+      E.set(n, "box-shadow", k > 0 ? `0 0 0 ${(6 * k).toFixed(1)}px ${col}22, 0 10px 30px rgba(3,7,17,0.24)` : "0 1px 2px rgba(30,42,60,0.04), 0 10px 30px rgba(3,7,17,0.24)");
     };
     flash(st.nodes[1], tl + 0.95, C.amber500);
     flash(st.nodes[3], tx - 0.05, C.blue);

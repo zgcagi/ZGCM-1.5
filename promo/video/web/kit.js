@@ -110,7 +110,7 @@
     const fr = E.box(foot, w - 60 - 520, 0, 520, 28, "");
     fr.style.textAlign = "right"; fr.style.font = "600 20px/28px var(--zg-sans)";
     const track = E.box(foot, 0, 40, w - 60, 22, "");
-    track.style.borderRadius = "11px"; track.style.background = "#E4EAF1";
+    track.style.borderRadius = "11px"; track.style.background = C.line2;
     const fill = E.box(track, 0, 0, w - 60, 22, "");
     fill.style.borderRadius = "11px";
     fill.style.background = `linear-gradient(90deg, ${C.blue} 0px, ${C.blue} ${0.6 * (w - 60)}px, ${C.amber500} ${0.88 * (w - 60)}px, ${C.amber500} ${w - 60}px)`;
@@ -129,7 +129,7 @@
           if (i >= cap) scroll += LH * E.tw(t, L.t - 0.05, 0.32, E.ease.inOutCubic);
           E.show(rows[i], k, (1 - k) * 24, 0);
           const hot = L.rep ? E.tw(t, L.t + 0.15, 0.4) : 0;
-          E.set(rows[i], "background", hot > 0 ? `rgba(247,234,223,${(0.85 * hot).toFixed(3)})` : "transparent");
+          E.set(rows[i], "background", hot > 0 ? E.mix(C.panel, C.amber100, hot) : "transparent");
           if (L._tag) E.set(L._tag, "opacity", hot.toFixed(3));
           if (L._bar) {
             const kb = E.tw(t, L.t + 0.1, L.grow || 1.6, E.ease.outCubic);

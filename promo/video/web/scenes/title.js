@@ -14,7 +14,7 @@ E.scene({
     st.g = sub.querySelector(".g"); st.l = sub.querySelector(".l");
     [st.g, st.l].forEach((n) => (n.style.display = "inline-block"));
     st.rule = E.box(root, 760, 668, 400, 1.5, "");
-    st.rule.style.background = "#C9D3E0";
+    st.rule.style.background = C.line2;
     st.team = E.box(root, 160, 700, 1600, 40, "");
     st.team.style.cssText += `;text-align:center;font:600 28px/40px var(--zg-sans);color:${C.ink};letter-spacing:0.01em`;
     st.team.textContent = "ZGCM Team";

@@ -17,7 +17,7 @@ E.scene({
       { v: get("Qwen3.8-27B (base)", false), l1: "Qwen3.8-27B", l2: "base", fill: C.base, col: C.ink2 },
       { v: get("Direct teacher distillation", false), l1: "Direct", l2: "distillation", fill: C.blue300, col: C.navy },
       { v: get("Skill-assisted distillation", false), l1: "Skill-assisted", l2: "distillation", fill: C.blue, col: C.blue, hero: true },
-      { v: get("Qwen3.8-Flash (teacher)", false), l1: "Qwen3.8-Flash", l2: "teacher", fill: "rgba(196,204,216,0.45)", col: C.muted, dashed: true },
+      { v: get("Qwen3.8-Flash (teacher)", false), l1: "Qwen3.8-Flash", l2: "teacher", fill: C.other, col: C.muted, dashed: true },
     ];
     E.svg("line", { x1: 120, y1: base, x2: 960, y2: base, stroke: C.line2, "stroke-width": 2 }, sv);
     st.ff = bars.map((b, i) => {
@@ -45,7 +45,7 @@ E.scene({
       `<div style="font:500 21px/30px var(--zg-sans);color:${C.muted}">self-distillation · 6 pooled skill versions</div>`;
     st.raxis = E.svg("line", { x1: 1110, y1: base, x2: 1810, y2: base, stroke: C.line2, "stroke-width": 2 }, sv);
     const tbars = [
-      { v: tb, l1: "Qwen3.8-27B", l2: "base, skill-free", fill: C.base, col: C.ink, x: 1170 },
+      { v: tb, l1: "Qwen3.8-27B", l2: "base, skill-free", fill: C.base, col: C.paper, x: 1170 },
       { v: ts, l1: "After SFT", l2: "skill-free", fill: C.blue, col: C.blue, x: 1420, hero: true },
     ];
     st.tl = tbars.map((b) => {

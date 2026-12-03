@@ -120,6 +120,22 @@ h2 {
   padding-bottom: 0.38cm; border-bottom: var(--hair) solid var(--zg-line-strong);
 }
 h2 em { font-style: italic; font-weight: 400; color: var(--zg-blue); }
+.rsi-heading {
+  display: grid; grid-template-columns: max-content 1fr; column-gap: 0.55cm;
+  padding-bottom: 0.38cm; border-bottom: var(--hair) solid var(--zg-line-strong);
+}
+.rsi-heading .kicker, .rsi-heading h2 { grid-column: 1; }
+.rsi-heading h2 { padding-bottom: 0; border-bottom: 0; }
+.rsi-epigraph {
+  grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end;
+  position: relative; padding: 1pt 18pt 1pt 12pt; border-left: 1.5pt solid #c9b486;
+  color: var(--zg-ink-2); white-space: nowrap;
+}
+.rsi-epigraph i { display: block; font: italic 400 30pt/1.07 var(--serif); font-variation-settings: "opsz" 72; }
+.rsi-epigraph > [lang="zh-Hans"] { display: block; margin-top: 3pt; font: 500 22pt/1.2 "Noto Serif SC", serif; letter-spacing: .075em; }
+.rsi-epigraph .aspera { color: #705989; }
+.rsi-epigraph .astra { color: #8a6021; }
+.rsi-epigraph svg { position: absolute; right: 0; top: 0; width: 17pt; height: 24pt; }
 .lede { font-size: 30pt; line-height: 1.3; color: var(--zg-ink-2); }
 .sub-kicker { font: 700 23pt/1.15 var(--sans); letter-spacing: 0.07em; text-transform: uppercase; color: var(--zg-navy); }
 

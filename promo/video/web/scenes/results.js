@@ -24,7 +24,7 @@ E.scene({
       R.len = elo ? maxPct * ppu : Math.max(3, r.delta_vs_base * ppu);
       R.rect = E.svg("rect", { x: bx, y: y + 6, height: RH - 20, rx: 5, fill: elo ? C.blue300 : C.blue }, sv);
       if (elo) { // scale break: a different unit
-        R.brk = E.svg("path", { d: `M ${bx + R.len * 0.62} ${y + 2} l -9 ${RH - 12} M ${bx + R.len * 0.62 + 9} ${y + 2} l -9 ${RH - 12}`, stroke: "#fff", "stroke-width": 4 }, sv);
+        R.brk = E.svg("path", { d: `M ${bx + R.len * 0.62} ${y + 2} l -9 ${RH - 12} M ${bx + R.len * 0.62 + 9} ${y + 2} l -9 ${RH - 12}`, stroke: C.paper, "stroke-width": 4 }, sv);
       }
       R.val = E.box(root, bx + R.len + 12, y, 200, RH - 8, "");
       R.val.style.cssText += `;font:600 20px/${RH - 8}px var(--zg-sans);color:${C.blue};white-space:nowrap`;

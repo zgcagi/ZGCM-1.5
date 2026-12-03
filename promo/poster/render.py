@@ -14,6 +14,7 @@ Steps
   4. PyMuPDF rasterizes out/poster_preview.png (~5600 px) and out/poster_thumb.png (~1400 px).
   5. Checks: page size/count, embedded fonts, column overflow, numbers traceable to data.json.
 """
+import hashlib
 import json
 import re
 import sys
@@ -325,6 +326,8 @@ def main():
     figs = {stem: prepare_figure(stem) for stem in SLOTS}
 
     html = HTML.read_text()
+    css_version = hashlib.sha256((HERE / "poster.css").read_bytes()).hexdigest()[:12]
+    html = re.sub(r'href="poster\.css(?:\?v=[0-9a-f]+)?"', f'href="poster.css?v={css_version}"', html)
     html = set_block(html, "qr", qr_html())
     html = set_block(html, "links", links_html())
     html = set_block(html, "tiles", charts.gains_tiles())
@@ -371,7 +374,7 @@ def main():
     print("fonts:", ", ".join(f"{n.split('+')[-1]} ({t})" for n, t in fonts))
     if bad_fonts:
         print("WARNING: Type 3 / unembedded fonts:", bad_fonts)
-    fallback = [n for n, t in fonts if not re.search(r"Inter|Newsreader|JetBrains", n)]
+    fallback = [n for n, t in fonts if not re.search(r"Inter|Newsreader|JetBrains|NotoSerifSC", n)]
     if fallback:
         print("WARNING: fallback system fonts in use:", fallback)
     imgs = p0.get_images(full=True)

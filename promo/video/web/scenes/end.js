@@ -1,60 +1,94 @@
-/* Scene 13 · End card: mark + wordmark, tagline, three lessons, team and seals. */
-E.scene({
-  id: "end",
-  enter: "fade",
-  build(root) {
-    const C = E.C, D = window.DATA, st = {};
-    st.mark = K.mark(root, 0, 196, 150);
-    st.wm = K.wordmark(root, 0, 212, 112, true);
-    st.wm.style.lineHeight = "112px";
-    st.mascot = K.kangaroo(root, 0, 155, 181);
-    st.tag = E.box(root, 160, 372, 1600, 80, "serif");
-    st.tag.style.cssText += `;text-align:center;font-size:60px;line-height:76px;color:${C.ink};letter-spacing:-0.01em`;
-    st.tag.innerHTML = `The <em style="color:${C.blue}">gains</em>, and the <em style="color:${C.amber}">limits</em>, of benchmaxxing.`;
-    const lessons = [
-      ["1", "Skills belong at rollout time", C.blue],
-      ["2", "Transfer follows capabilities", C.blue],
-      ["3", "Higher scores can cost user experience", C.amber],
-    ];
-    st.lk = E.box(root, 160, 500, 1600, 28, "label", "Three lessons");
-    st.lk.style.textAlign = "center";
-    st.lessons = lessons.map(([n, s, c], i) => {
-      const b = E.box(root, 136 + i * 560, 546, 528, 110, "");
-      b.style.cssText += `;border-top:2px solid ${c};padding-top:16px;text-align:center`;
-      b.innerHTML = `<span class="big" style="font-size:40px;color:${c};margin-right:14px;vertical-align:-3px">${n}</span>` +
-        `<span style="font:600 25px/34px var(--zg-sans);color:${C.ink}">${s}</span>`;
-      return b;
+/* Closing illustration: the same ZGCM mark follows three RSI loops toward the Astra star. */
+(function () {
+  function buildAscent(root) {
+    const C = E.C;
+    const origin = { x: 1160, y: 791 };
+    const angle = -54, cos = Math.cos(angle * Math.PI / 180), sin = Math.sin(angle * Math.PI / 180);
+    const toStage = (x, y) => ({ x: origin.x + x * cos - y * sin, y: origin.y + x * sin + y * cos });
+    const map = E.layer(root);
+    const defs = E.svg("defs", {}, map);
+    const grad = E.svg("linearGradient", { id: "ascent-ink", gradientUnits: "userSpaceOnUse", x1: 0, x2: 636, y1: 0, y2: 0 }, defs);
+    [[0, C.blue], [0.54, C.lav], [1, "#ffda91"]].forEach(([offset, color]) => E.svg("stop", { offset, "stop-color": color }, grad));
+    const track = E.svg("g", { transform: `translate(${origin.x} ${origin.y}) rotate(${angle})` }, map);
+    const rounds = [0, 1, 2].map((index) => {
+      // Each sweep crosses its own outbound path and leaves on the tangent of the next round.
+      const x = 212 * index;
+      const d = `M ${x} 0 c 31 0 69 4 111 -16 c 58 -27 54 -76 22 -78 c -44 -4 -64 58 -23 79 c 24 12 70 15 102 15`;
+      E.svg("path", { d, fill: "none", stroke: C.lav, opacity: 0.36, "stroke-width": 2, "stroke-dasharray": "3 8", "stroke-linecap": "round" }, track);
+      const line = E.svg("path", { d, fill: "none", stroke: "url(#ascent-ink)", "stroke-width": 4.5, "stroke-linecap": "round" }, track);
+      const stop = E.svg("circle", { cx: x + 212, cy: 0, r: 6, fill: C.paper, stroke: C.lav, "stroke-width": 2 }, track);
+      const center = toStage(x + 163, 0);
+      const label = E.box(root, center.x + 32, center.y + 5, 190, 36, "ascent-round", `RSI · 0${index + 1}`);
+      return { line, stop, label, start: 1.12 + index * 2.02 };
     });
-    st.team = E.box(root, 0, 720, 1920, 90, "");
-    st.team.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;gap:22px">` +
-      `<img src="${window.BRAND.seals.zgca}" style="width:72px;height:72px" alt="">` +
-      `<img src="${window.BRAND.seals.zgcai}" style="width:72px;height:72px" alt="">` +
-      `<div style="text-align:left;margin-left:8px"><div style="font:600 24px/32px var(--zg-sans);color:${C.ink}">ZGCM Team</div>` +
-      `<div style="font:500 21px/30px var(--zg-sans);color:${C.ink2}">${D.meta.affiliations.join(" · ")}</div></div></div>`;
-    st.url = E.box(root, 0, 838, 1920, 34, "");
-    st.url.style.cssText += `;text-align:center;font:500 21px/34px var(--zg-mono);color:${C.blue}`;
-    st.url.textContent = [D.meta.links.code, D.meta.links.model].map((u) => u.replace("https://", "")).join("   ·   ");
-    return st;
-  },
-  update(t, st, info) {
-    const M = E.M, t0 = info.t0;
-    if (!st.laid) {
-      st.laid = true;
-      const logoWidth = 150 + 30 + st.wm.offsetWidth, mascotGap = 38;
-      const gx = Math.round((1920 - logoWidth - mascotGap - st.mascot.el.offsetWidth) / 2);
-      st.mark.svg.style.left = gx + "px"; st.wm.style.left = gx + 180 + "px";
-      st.mascot.el.style.left = gx + logoWidth + mascotGap + "px";
-    }
-    st.mark.update(E.prog(t, t0 + 0.05, 1.4));
-    const kw = E.tw(t, t0 + 0.55, 0.9, E.ease.outQuart);
-    st.mascot.update(t, t0 + 0.80, M("z1.bm") + 0.65, "nod");
-    E.set(st.wm, "clip-path", `inset(-20px ${((1 - kw) * 100).toFixed(2)}% -20px 0)`);
-    E.show(st.wm, kw > 0 ? 1 : 0, (1 - kw) * -24, 0);
-    E.reveal(st.tag, E.tw(t, M("z1.gains") - 0.6, 0.9, E.ease.outQuart), 18, 5);
-    const tl = M("z1.limits") + 0.25;
-    E.reveal(st.lk, E.tw(t, tl, 0.6), 8);
-    st.lessons.forEach((b, i) => E.reveal(b, E.tw(t, tl + 0.15 + i * 0.22, 0.7, E.ease.outQuart), 16));
-    E.reveal(st.team, E.tw(t, M("z1.bm") + 0.55, 0.8), 12);
-    E.reveal(st.url, E.tw(t, M("z1.bm") + 0.85, 0.8), 8);
-  },
-});
+    E.svg("line", { x1: 642, x2: 686, y1: 0, y2: 0, stroke: "#ffda91", "stroke-width": 2, "stroke-dasharray": "2 8", opacity: 0.55 }, track);
+    E.svg("circle", { cx: 0, cy: 0, r: 8, fill: C.paper, stroke: C.blue, "stroke-width": 3 }, track);
+
+    const goal = toStage(751, 0);
+    const star = E.box(root, goal.x - 130, goal.y - 130, 260, 260, "astra-star");
+    const halo = E.el("span", { cls: "astra-halo" }, star);
+    E.el("span", { cls: "astra-ring" }, star);
+    const rays = E.svg("svg", { width: 172, height: 172, viewBox: "-86 -86 172 172", fill: "#ffe7ac" }, star);
+    [0, 90, 180, 270].forEach((a) => E.svg("path", { d: "M0 -86 L2 -70 L0 -64 L-2 -70 Z", transform: `rotate(${a})` }, rays));
+    E.el("img", { src: "assets/openai-blossom-white.svg", alt: "OpenAI" }, star);
+    const astra = E.box(root, goal.x + 91, goal.y - 44, 199, 110, "astra-name", "GPT <i>Astra</i>");
+
+    const model = K.wordmark(root, 1140, 838, 48, true);
+    const mascot = K.kangaroo(root, 1033, 691, 142);
+    const traveler = E.box(root, origin.x - 33, origin.y - 33, 66, 66, "ascent-model");
+    K.mark(traveler, 5, 5, 52).update(1);
+
+    return function drawAscent(t, t0) {
+      const elapsed = t - t0;
+      E.reveal(model, E.tw(elapsed, 0.12, 0.55), 10);
+      mascot.update(t, t0 + 0.6, E.M("z1.bm") + 0.65, "nod");
+      E.reveal(astra, E.tw(elapsed, 0.22, 0.75), 9);
+      E.show(star, E.tw(elapsed, 0.12, 0.7));
+      let point = { x: 0, y: 0 };
+      rounds.forEach(({ line, label, stop, start }) => {
+        const progress = E.tw(elapsed, start, 1.68, E.ease.inOutSine);
+        E.draw(line, progress);
+        if (progress > 0) point = line.getPointAtLength(progress * line.__len);
+        E.attr(stop, "fill", progress === 1 ? C.lav : C.paper);
+        E.set(label, "opacity", (0.46 + 0.54 * progress).toFixed(3));
+      });
+      const position = toStage(point.x, point.y);
+      E.show(traveler, E.tw(elapsed, 0.06, 0.4), position.x - origin.x, position.y - origin.y);
+      E.set(halo, "opacity", (0.54 + 0.26 * E.tw(elapsed, 5.5, 1.4) + 0.06 * Math.sin(elapsed * 2)).toFixed(3));
+    };
+  }
+
+  E.scene({
+    id: "end",
+    enter: "fade",
+    build(root) {
+      const st = {}, D = window.DATA;
+      st.ascent = buildAscent(root);
+      st.verse = E.box(root, 140, 131, 850, 249, "end-verse");
+      st.verse.innerHTML = '<div lang="la">Per <em>Aspera</em><br><span>Ad <em>Astra</em><i class="verse-star"></i><i class="verse-star"></i></span></div>';
+      st.translation = E.box(root, 148, 388, 800, 80, "end-translation");
+      st.translation.lang = "zh-Hans";
+      st.translation.innerHTML = '循此<em>苦旅</em>，以达<em>繁星</em>';
+      st.tag = E.box(root, 144, 514, 850, 84, "end-tag");
+      st.tag.innerHTML = 'The <em class="blue">gains</em>, and the <em class="amber">limits</em>, of benchmaxxing.';
+      st.lessons = E.box(root, 147, 604, 835, 205, "end-lessons");
+      st.lessons.innerHTML = '<div class="label">Three lessons</div><ol><li>Skills belong at rollout time</li><li>Transfer follows capabilities</li><li>Higher scores can cost user experience</li></ol>';
+      st.credits = E.box(root, 144, 925, 1632, 100, "end-credits");
+      K.seal(st.credits, "zgca", 0, 22, 56);
+      K.seal(st.credits, "zgcai", 69, 22, 56);
+      E.el("div", { cls: "end-team" }, st.credits, `<strong>${D.meta.team}</strong><br>${D.meta.affiliations.join(" · ")}`);
+      const links = E.el("div", { cls: "end-links" }, st.credits);
+      [D.meta.links.code, D.meta.links.model].forEach((url) => E.el("div", {}, links).textContent = url.replace("https://", ""));
+      return st;
+    },
+    update(t, st, info) {
+      const elapsed = t - info.t0;
+      st.ascent(t, info.t0);
+      E.reveal(st.verse, E.tw(elapsed, 0.06, 0.8), 16);
+      E.reveal(st.translation, E.tw(elapsed, 0.42, 0.8), 12);
+      E.reveal(st.tag, E.tw(t, E.M("z1.gains") - 0.55, 0.7), 10);
+      E.reveal(st.lessons, E.tw(t, E.M("z1.limits") - 0.2, 0.65), 10);
+      E.reveal(st.credits, E.tw(t, E.M("z1.bm") - 0.1, 0.7), 7);
+    },
+  });
+})();

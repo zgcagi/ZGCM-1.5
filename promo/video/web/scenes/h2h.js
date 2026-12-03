@@ -38,7 +38,7 @@ E.scene({
       R.sq = out.map((r, j) => {
         const s = E.box(R.g, 820 + j * 42, 70, 34, 34, "");
         s.style.borderRadius = "7px";
-        s.style.background = r === "w" ? C.blue : r === "t" ? "#fff" : "#E3E8EF";
+        s.style.background = r === "w" ? C.blue : r === "t" ? C.inset : C.other;
         s.style.border = r === "t" ? `3px solid ${C.blue}` : "none";
         return s;
       });
@@ -51,7 +51,7 @@ E.scene({
     st.size = E.box(root, 96, 856, 600, 30, "");
     st.size.innerHTML = `<span style="display:inline-flex;align-items:center;font:500 19px/30px var(--zg-sans);color:${C.muted}"><span style="width:16px;height:16px;border-radius:50%;background:${C.blue};margin-right:9px"></span>27B<span style="width:22px;height:22px;border-radius:50%;background:${C.other};margin:0 9px 0 22px"></span>opponent · circle area scales with parameters</span>`;
     st.legend = E.box(root, 820, 856, 1000, 30, "");
-    st.legend.innerHTML = [["win", C.blue, "none"], ["tie", "#fff", `3px solid ${C.blue}`], ["opponent ahead", "#E3E8EF", "none"]]
+    st.legend.innerHTML = [["win", C.blue, "none"], ["tie", C.inset, `3px solid ${C.blue}`], ["opponent ahead", C.other, "none"]]
       .map(([l, bg, bd]) => `<span style="display:inline-flex;align-items:center;margin-right:28px;font:500 19px/30px var(--zg-sans);color:${C.muted}"><span style="width:20px;height:20px;border-radius:5px;background:${bg};border:${bd};box-sizing:border-box;margin-right:9px"></span>${l}</span>`).join("");
     return st;
   },

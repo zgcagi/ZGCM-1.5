@@ -8,7 +8,7 @@ Every frame is rendered from HTML/SVG by a deterministic engine, so the whole vi
 | File | What |
 |---|---|
 | `ZGCM-1.5_intro.mp4` | 1920×1080, 30 fps, H.264 High (CRF 18, yuv420p, BT.709, faststart), AAC 48 kHz stereo 192 kb/s |
-| `ZGCM-1.5_intro_720p.mp4` | 1280×720 web version (CRF 24, preset veryslow, AAC 128 kb/s, 14.8 MB) for the project page |
+| `ZGCM-1.5_intro_720p.mp4` | 1280×720 web version (CRF 24, preset veryslow, AAC 128 kb/s) for the project page |
 | `ZGCM-1.5_intro.srt` / `.vtt` | captions, one cue per caption chunk, timed from the narration |
 | `poster.jpg` | 1920×1080 title card without captions, for `<video poster>` |
 | `storyboard.png` | contact sheet of the final MP4, one frame every 3 s |
@@ -68,13 +68,17 @@ the target length is 2:00–2:30.
 
 ## Visuals
 
-`web/index.html` loads `shared/fonts/fonts.css` and `shared/tokens.css`, then:
+`web/index.html` loads `shared/fonts/fonts.css` and the dark palette in `website/assets/css/tokens.css`, then:
 
 - `web/engine.js`: easing, tween helpers, DOM/SVG helpers, number count-ups, palette, seeded PRNG.
 - `web/kit.js`: brand mark draw-on, wordmark, seals, the agent-trace card.
-- `web/stage.js`: background drift + dither grain, scene containers and transitions, kicker/title/rule chrome, captions,
+- `web/stage.js`: seeded star field, galactic dust and twinkling stars, scene containers and transitions, kicker/title/rule chrome, captions,
   `window.seek(t)` and `window.READY` (fonts and images decoded before any capture).
 - `web/scenes/*.js`: one module per scene (`build()` once, `update(t)` per frame). Scene order comes from `script.json`.
+
+The closing scene draws three RSI loops toward GPT Astra alongside the Latin and Chinese verse.
+The white Blossom comes from the [OpenAI brand assets](https://cdn.openai.com/brand/openai-logos.zip).
+The nine Chinese glyphs are embedded in `shared/fonts/noto-serif-sc-poem.woff2` with the Noto Serif SC OFL license alongside.
 
 Every property is a pure function of `t`: no CSS transitions, no timers, no `Date.now()`. To scrub in a browser, open
 `web/index.html?dev` (served as a file URL) and use the slider or the space bar.

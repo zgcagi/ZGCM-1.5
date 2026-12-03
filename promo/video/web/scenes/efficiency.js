@@ -26,9 +26,9 @@ E.scene({
       R.name = E.box(root, 160, y, 390, RH - 6, "");
       R.name.style.cssText += `;font:500 19px/${RH - 6}px var(--zg-sans);color:${s.projected ? C.muted : C.ink2};white-space:nowrap`;
       R.name.textContent = s.label;
-      const col = i === 0 ? "#A9BCCF" : s.projected ? "#9FB2CA" : C.navy2;
+      const col = i === 0 ? C.base : s.projected ? C.blue300 : C.blue;
       R.rect = E.svg("rect", { y: y + 4, height: RH - 14, rx: 3, fill: col }, sv);
-      if (i > 0) R.link = E.svg("line", { x1: bx + R.a * ppx, y1: y - RH + 4, x2: bx + R.a * ppx, y2: y + 4, stroke: "#9FB2CA", "stroke-width": 1.5 }, sv);
+      if (i > 0) R.link = E.svg("line", { x1: bx + R.a * ppx, y1: y - RH + 4, x2: bx + R.a * ppx, y2: y + 4, stroke: C.base, "stroke-width": 1.5 }, sv);
       R.val = E.box(root, 0, y, 140, RH - 6, "");
       R.val.style.cssText += `;font:${i === 7 || i === 11 ? 700 : 500} 19px/${RH - 6}px var(--zg-sans);color:${s.projected ? C.muted : C.ink};white-space:nowrap`;
       R.val.textContent = (s.projected ? "≈" : "") + s.speedup.toFixed(2) + "×";
@@ -100,7 +100,7 @@ E.scene({
     E.reveal(st.rlab, E.tw(t, tg - 0.2, 0.6), 8);
     st.cells.forEach((c) => {
       const k = E.tw(t, tg + c.d * 1.1, 0.35);
-      E.attr(c.q, "fill", k <= 0 ? "#E6EBF1" : E.mix("#E6EBF1", c.w8 ? C.lav500 : C.blue, k));
+      E.attr(c.q, "fill", k <= 0 ? C.line : E.mix(C.line, c.w8 ? C.lav500 : C.blue, k));
       E.attr(c.q, "opacity", E.tw(t, tg - 0.3 + c.d * 0.5, 0.3).toFixed(3));
     });
     E.reveal(st.leg, E.tw(t, tg + 1.0, 0.6), 10);

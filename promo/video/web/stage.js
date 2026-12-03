@@ -4,35 +4,64 @@
   const stage = document.getElementById("stage");
   const XF = TL.xfade;
 
-  /* ---------- background: soft drifting light + static dither grain ---------- */
-  const bg = E.el("div", { id: "bg" }, stage);
-  const grain = E.el("canvas", { id: "grain", width: 512, height: 512 }, stage);
-  (function makeGrain() {
-    const ctx = grain.getContext("2d"), img = ctx.createImageData(512, 512), r = E.rng(7);
-    for (let i = 0; i < img.data.length; i += 4) {
-      const v = r() < 0.5 ? 0 : 255;
-      img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
-      img.data[i + 3] = Math.round(r() * 9); // alpha 0..9 of 255: about +-2 levels of dither
-    }
-    ctx.putImageData(img, 0, 0);
-    grain.style.backgroundImage = `url(${grain.toDataURL()})`;
-  })();
-  const grainLayer = E.el("div", { id: "grainlayer" }, stage);
-  grainLayer.style.backgroundImage = grain.style.backgroundImage;
-  grain.remove();
+  /* ---------- night sky: paint the dust and stars once; only a few stars twinkle ---------- */
+  const bg = E.el("div", { id: "bg", "aria-hidden": "true" }, stage);
+  const sky = E.el("canvas", { width: E.W, height: E.H }, bg).getContext("2d");
+  const random = E.rng(1547);
+  const bandY = (x) => 1.12 - 1.05 * x + 0.065 * Math.sin(7 * x);
 
+  // Smooth, seeded density variations give the diagonal band irregular edges and dark lanes.
+  const lattice = Array.from({ length: 64 * 64 }, random);
+  function noise(x, y) {
+    const ix = Math.floor(x), iy = Math.floor(y);
+    const at = (a, b) => lattice[(a & 63) + (b & 63) * 64];
+    const smooth = (u) => u * u * (3 - 2 * u);
+    const u = smooth(x - ix), v = smooth(y - iy);
+    return E.lerp(E.lerp(at(ix, iy), at(ix + 1, iy), u), E.lerp(at(ix, iy + 1), at(ix + 1, iy + 1), u), v);
+  }
+  const dust = E.el("canvas", { width: 480, height: 270 });
+  const dustCtx = dust.getContext("2d");
+  const cloud = dustCtx.createImageData(dust.width, dust.height);
+  for (let y = 0; y < dust.height; y++) {
+    for (let x = 0; x < dust.width; x++) {
+      const u = x / dust.width, v = y / dust.height;
+      const broad = noise(u * 8, v * 5), fine = noise(u * 28 + 13, v * 16);
+      const offset = v - bandY(u) + 0.20 * (broad - 0.5);
+      const band = Math.exp(-28 * offset * offset);
+      const dustLane = 1 - 0.76 * Math.exp(-340 * (offset - 0.07 * fine) ** 2);
+      const density = band * dustLane * (0.23 + 0.51 * broad + 0.26 * fine);
+      const i = 4 * (y * dust.width + x);
+      cloud.data[i] = 64 + 26 * u;
+      cloud.data[i + 1] = 78 - 12 * u;
+      cloud.data[i + 2] = 129;
+      cloud.data[i + 3] = 155 * density;
+    }
+  }
+  dustCtx.putImageData(cloud, 0, 0);
+  sky.drawImage(dust, 0, 0, E.W, E.H);
+  const starColors = ["#e4edff", "#adcafa", "#d4c5f8", "#ffe2ad"];
+  for (let i = 0; i < 840; i++) {
+    const x = random();
+    const y = i < 360 ? random() : bandY(x) + (random() + random() + random() - 1.5) * 0.29;
+    const radius = 0.55 + 1.5 * random() ** 3;
+    sky.globalAlpha = 0.32 + 0.59 * random();
+    sky.fillStyle = starColors[Math.floor(random() * starColors.length)];
+    sky.beginPath();
+    sky.arc(x * E.W, y * E.H, radius, 0, 2 * Math.PI);
+    sky.fill();
+  }
+  const glints = [[106, 316, 14], [318, 813, 12], [514, 147, 8], [939, 885, 8],
+    [1278, 274, 10], [1508, 81, 16], [1748, 584, 9], [1832, 343, 12]].map(([x, y, size], i) => {
+    const star = E.box(bg, x, y, size, size * 1.4, "sky-glint");
+    star.style.color = starColors[i % starColors.length];
+    return star;
+  });
+  const titleTiming = E.sceneInfo("title"), endTiming = E.sceneInfo("end");
   function drawBg(t) {
-    const s = (p, a) => Math.sin((t / p) * Math.PI * 2 + a);
-    const x1 = 18 + 6 * s(47, 0.3), y1 = 12 + 5 * s(61, 1.1);
-    const x2 = 84 + 5 * s(53, 2.0), y2 = 88 + 4 * s(67, 0.5);
-    const x3 = 88 + 4 * s(71, 2.7), y3 = 14 + 4 * s(43, 1.9);
-    const x4 = 40 + 8 * s(83, 4.1), y4 = 70 + 6 * s(59, 3.3);
-    E.set(bg, "background",
-      `radial-gradient(ellipse 62% 70% at ${x1}% ${y1}%, rgba(182,212,230,0.55), rgba(182,212,230,0) 70%),` +
-      `radial-gradient(ellipse 58% 64% at ${x2}% ${y2}%, rgba(205,199,218,0.42), rgba(205,199,218,0) 70%),` +
-      `radial-gradient(ellipse 50% 56% at ${x3}% ${y3}%, rgba(250,244,234,0.85), rgba(250,244,234,0) 72%),` +
-      `radial-gradient(ellipse 46% 50% at ${x4}% ${y4}%, rgba(234,241,246,0.6), rgba(234,241,246,0) 70%),` +
-      `linear-gradient(${128 + 4 * s(97, 0)}deg, #EAF1F6 0%, #F1F0F7 48%, #F8F6F1 100%)`);
+    const titleLight = E.env(t, titleTiming.t0 - XF, XF, titleTiming.t1 - XF, XF);
+    const light = Math.max(1 - E.tw(t, 0.3, 0.5), titleLight, E.tw(t, endTiming.t0 - XF, XF));
+    E.set(bg, "opacity", (0.47 + 0.53 * light).toFixed(3));
+    glints.forEach((star, i) => E.set(star, "opacity", (0.52 + 0.24 * Math.sin(t * (0.62 + i * 0.07) + i * 2)).toFixed(3)));
   }
 
   /* ---------- scene containers ---------- */

@@ -110,12 +110,18 @@
   };
 
   /* ---------- color helpers ---------- */
+  // Numeric color interpolation and SVG fills use the same dark tokens as the page.
+  const styles = getComputedStyle(document.documentElement);
+  const color = (name) => styles.getPropertyValue("--zg-" + name).trim();
   E.C = {
-    ink: "#1E2A3C", ink2: "#3D4A63", muted: "#6A7489", line: "#DCE3EC", line2: "#C3CEDC",
-    navy: "#244E78", navy2: "#3C547E", blue: "#2B5C9E", blue300: "#B6D4E6", blue200: "#D8E4EA", blue100: "#EAF1F6",
-    lav: "#6F6A9E", lav500: "#8F86BE", lav300: "#CDC7DA", lav100: "#EEEBF4",
-    amber: "#A65B24", amber500: "#C9803F", amber300: "#E9C39F", amber100: "#F7EADF",
-    base: "#9AA6B8", other: "#C4CCD8", paper: "#F6F8FB", white: "#FFFFFF",
+    ink: color("ink"), ink2: color("ink-2"), muted: color("muted"),
+    paper: color("paper"), panel: color("panel"), inset: color("inset"),
+    line: color("line"), line2: color("line-strong"),
+    navy: color("navy"), navy2: color("navy-2"), blue: color("blue"), blueStrong: color("blue-strong"),
+    blue300: color("blue-300"), blue200: color("blue-200"), blue100: color("blue-100"),
+    lav: color("lav"), lav500: color("lav-500"), lav300: color("lav-300"), lav100: color("lav-100"),
+    amber: color("amber"), amber500: color("amber-500"), amber100: color("amber-100"),
+    base: color("base"), other: color("other"),
   };
   E.mix = (c1, c2, k) => {
     const a = parseInt(c1.slice(1), 16), b = parseInt(c2.slice(1), 16);

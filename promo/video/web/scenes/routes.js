@@ -56,10 +56,10 @@ E.scene({
     [st.tBefore, st.tAfter].forEach((n) => (n.style.textAlign = "center"));
     st.tBefore.style.left = "42px"; st.tAfter.style.left = "152px";
     st.tick = E.box(st.chk, 322, 84, 60, 60, "");
-    st.tick.innerHTML = `<svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="${C.blue}"/><path d="M17 31l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    st.tick.innerHTML = `<svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="${C.blue}"/><path d="M17 31l9 9 17-19" fill="none" stroke="${C.paper}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     // skill-free chip
     st.free = E.box(st.sft, 36, 356, sw - 72, 100, "");
-    st.free.style.cssText += `;border-radius:14px;border:1.5px solid ${C.blue};background:#fff;`;
+    st.free.style.cssText += `;border-radius:14px;border:1.5px solid ${C.blue};background:${C.inset};`;
     st.free.innerHTML = `<div style="position:absolute;left:24px;top:16px;font:600 25px/32px var(--zg-sans);color:${C.blue}">Trains and runs skill-free</div>` +
       `<div style="position:absolute;left:24px;top:54px;font:500 19px/28px var(--zg-sans);color:${C.muted}">skill text stripped from training prompts</div>`;
     // converging flows
@@ -81,8 +81,8 @@ E.scene({
       E.show(L.card, k, (1 - k) * -40, 0);
       const nxt = i < 2 ? tl[i + 1] - 0.15 : M("r2.start") - 0.2;
       const hl = E.env(t, tl[i] - 0.2, 0.3, nxt, 0.35);
-      E.set(L.card, "border-color", hl > 0 ? E.mix(C.line, L.dot, hl) : C.line);
-      E.set(L.card, "box-shadow", hl > 0 ? `0 0 0 ${(5 * hl).toFixed(1)}px ${L.dot}1f, 0 10px 30px rgba(30,42,60,0.06)` : "0 1px 2px rgba(30,42,60,0.04), 0 10px 30px rgba(30,42,60,0.06)");
+      E.set(L.card, "border-color", hl > 0 ? E.mix(C.line2, L.dot, hl) : C.line2);
+      E.set(L.card, "box-shadow", hl > 0 ? `0 0 0 ${(5 * hl).toFixed(1)}px ${L.dot}1f, 0 10px 30px rgba(3,7,17,0.24)` : "0 1px 2px rgba(30,42,60,0.04), 0 10px 30px rgba(3,7,17,0.24)");
       E.attr(L.trackLine, "opacity", k.toFixed(3));
       E.draw(st.flows[i], E.tw(t, tl[i] + 0.2, 0.8, E.ease.inOutSine));
       // trajectory capsules move along the track (pure function of t)
