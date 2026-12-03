@@ -419,17 +419,27 @@
       "lines": [
         {
           "id": "z1",
-          "caption": "ZGCM-1.5: the gains, and the limits, of benchmaxxing.",
-          "tts": "Z-G-C-M one point five: the gains, and the limits, of bench-maxing.",
-          "highlight": [
-            "the gains",
-            "!the limits"
-          ],
+          "caption": "Our team first pretrained ZGCM-1 from scratch.",
+          "tts": "Our team first pretrained Z-G-C-M one from scratch.",
+          "nocap": true
+        },
+        {
+          "id": "z2",
+          "caption": "With ZGCM-1.5, we turned to post-training.",
+          "tts": "With Z-G-C-M one point five, we turned to post-training.",
           "marks": {
             "name": "Z-G-C-M",
-            "gains": "the gains",
-            "limits": "the limits",
-            "bm": "bench-maxing"
+            "post": "post-training"
+          },
+          "nocap": true
+        },
+        {
+          "id": "z3",
+          "caption": "Three rounds of self-improvement raised benchmark scores.|How far can the next round take us?",
+          "tts": "Three rounds of self-improvement raised benchmark scores. | How far can the next round take us?",
+          "marks": {
+            "gains": "raised",
+            "limit": "How far"
           },
           "nocap": true
         }

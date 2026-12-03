@@ -96,6 +96,26 @@ html, body { margin: 0; padding: 0; background: #080d1b; }
 .end-lessons li { font: 500 28px/1.7 var(--zg-sans); color: var(--zg-ink-2); }
 .end-lessons li::before { content: ""; display: inline-block; width: 23px; height: 2px; margin: 0 17px 8px 0; background: var(--zg-blue); }
 .end-lessons li:last-child::before { background: var(--zg-amber); }
+.ascent-portraits { transform-origin: top left; }
+.ascent-portrait { text-align: center; }
+.first-model > img {
+  position: absolute; left: 43px; top: 33px; width: 152px; height: 169px;
+  object-fit: contain; filter: drop-shadow(0 5px 12px #080b1470);
+}
+.ascent-caption {
+  position: absolute; top: 210px; width: 100%; white-space: nowrap;
+  font: 700 38px/1.04 var(--zg-sans); letter-spacing: -.035em; color: var(--zg-ink);
+}
+.ascent-caption span { color: var(--zg-navy); font-weight: 500; }
+.first-model .ascent-caption span { color: #e9cfa7; }
+.ascent-caption small {
+  display: block; margin-top: 8px; font: 500 21px/1.1 var(--zg-sans); letter-spacing: .025em; color: var(--zg-ink-2);
+}
+.ascent-version-arrow { background: #adb8ce; }
+.ascent-version-arrow::after {
+  content: ""; position: absolute; right: 0; top: -4px; width: 8px; height: 8px;
+  border-top: 2px solid #adb8ce; border-right: 2px solid #adb8ce; transform: rotate(45deg);
+}
 .ascent-round { font: 500 25px/36px var(--zg-mono); letter-spacing: .055em; color: #e2d8f4; }
 .ascent-question { text-align: center; font: italic 500 39px/44px var(--zg-serif); color: var(--zg-amber); }
 .ascent-model {

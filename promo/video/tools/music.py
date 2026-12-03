@@ -133,8 +133,8 @@ def main():
     # mallet accents: logo moments + scene starts (soft) + sparse texture
     pent = [hz(x) for x in ("D5", "E5", "F#5", "A5", "B5", "D6")]
     hits = [(TL["marks"]["title1.name"] - 0.05, hz("A5"), 0.55), (TL["marks"]["title1.name"] + 0.32, hz("D6"), 0.4),
-            (TL["marks"]["z1.gains"] - 0.05, hz("F#5"), 0.45), (TL["marks"]["z1.limits"], hz("A5"), 0.38),
-            (TL["marks"]["z1.name"] - 0.3, hz("D5"), 0.42)]
+            (TL["marks"]["z1.start"], hz("D5"), 0.42), (TL["marks"]["z2.name"], hz("E5"), 0.40),
+            (TL["marks"]["z3.gains"] - 0.05, hz("F#5"), 0.45), (TL["marks"]["z3.limit"], hz("A5"), 0.38)]
     for sc in TL["scenes"][2:-1]:
         hits.append((sc["t0"] + 0.25, pent[RNG.integers(0, 4)], 0.22))
     t = 3.0

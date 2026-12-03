@@ -123,5 +123,17 @@ native 4-bit training makes inference 3.16× faster.
 Weights, data, environments and code are all open.
 
 32
-00:02:22,510 --> 00:02:27,965
-ZGCM-1.5: the gains, and the limits, of benchmaxxing.
+00:02:22,510 --> 00:02:26,925
+Our team first pretrained ZGCM-1 from scratch.
+
+33
+00:02:26,965 --> 00:02:30,580
+With ZGCM-1.5, we turned to post-training.
+
+34
+00:02:30,620 --> 00:02:34,285
+Three rounds of self-improvement raised benchmark scores.
+
+35
+00:02:34,325 --> 00:02:36,615
+How far can the next round take us?

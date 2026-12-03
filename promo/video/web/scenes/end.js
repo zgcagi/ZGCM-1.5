@@ -1,12 +1,40 @@
-/* Closing illustration: the same ZGCM mark follows three RSI loops toward the Astra star. */
+/* Closing illustration: the team's two models, then ZGCM-1.5's three RSI rounds. */
 (function () {
+  function buildPortraits(root) {
+    const pair = E.box(root, 735, 621, 451, 279, "ascent-portraits");
+    const first = E.box(pair, 0, 0, 238, 279, "ascent-portrait first-model");
+    E.el("img", { src: "assets/zgcm-1-kangaroo.png", alt: "ZGCM-1 mascot with a paw under its chin" }, first);
+    E.el("div", { cls: "ascent-caption" }, first, "ZGCM<span>-1</span><small>7B · Pretraining</small>");
+
+    const arrow = E.box(pair, 204, 228, 39, 2, "ascent-version-arrow");
+    const current = E.box(pair, 213, 0, 238, 279, "ascent-portrait");
+    const mascot = K.kangaroo(current, 50, -4, 204);
+    E.el("div", { cls: "ascent-caption" }, current, "ZGCM<span>-1.5</span><small>27B · Post-training</small>");
+
+    const currentAt = E.M("z2.name");
+    return function drawPortraits(t, t0) {
+      // The opening close-up pulls back to the foot of the constellation.
+      const closeUp = 1 - E.tw(t, E.M("z2.post") - 0.28, 1.25, E.ease.inOutSine);
+      E.show(pair, 1, 247 * closeUp, -410 * closeUp, 1 + 0.8 * closeUp);
+      const entrance = E.tw(t, t0 + 0.08, 0.7);
+      const makeRoom = E.tw(t, currentAt - 0.55, 0.95, E.ease.inOutSine);
+      E.show(first, entrance, 106 * (1 - makeRoom), 10 * (1 - entrance));
+      E.show(arrow, E.tw(t, currentAt - 0.21, 0.55));
+      E.show(current, E.tw(t, currentAt - 0.10, 0.50));
+      mascot.update(t, currentAt - 0.12, E.M("z2.post") - 0.62, "nod");
+    };
+  }
+
   function buildAscent(root) {
     const C = E.C;
     const origin = { x: 1160, y: 791 };
     const angle = -54, cos = Math.cos(angle * Math.PI / 180), sin = Math.sin(angle * Math.PI / 180);
     const toStage = (x, y) => ({ x: origin.x + x * cos - y * sin, y: origin.y + x * sin + y * cos });
-    const roundLength = 212, roundDuration = 1.68;
+    const roundLength = 212;
     const roundIndices = [0, 1, 2];
+    const launchAt = E.M("z3.start"), limitAt = E.M("z3.limit");
+    const roundStep = (limitAt - launchAt) / roundIndices.length;
+    const roundDuration = roundStep * 0.93;
     const lastStop = roundIndices.length * roundLength;
     const map = E.layer(root);
     const defs = E.svg("defs", {}, map);
@@ -22,7 +50,7 @@
       const stop = E.svg("circle", { cx: x + roundLength, cy: 0, r: 6, fill: C.paper, stroke: C.lav, "stroke-width": 2 }, track);
       const center = toStage(x + 163, 0);
       const label = E.box(root, center.x + 32, center.y + 5, 190, 36, "ascent-round", `RSI · 0${index + 1}`);
-      return { line, stop, label, start: 1.12 + index * 2.02 };
+      return { line, stop, label, start: launchAt + index * roundStep };
     });
     E.svg("circle", { cx: 0, cy: 0, r: 8, fill: C.paper, stroke: C.blue, "stroke-width": 3 }, track);
 
@@ -43,30 +71,27 @@
     E.el("img", { src: "assets/openai-blossom-white.svg", alt: "OpenAI" }, star);
     const astra = E.box(root, goal.x + 91, goal.y - 44, 199, 110, "astra-name", "GPT <i>Astra</i>");
 
-    const model = K.wordmark(root, 1140, 838, 48, true);
-    const mascot = K.kangaroo(root, 1033, 691, 142);
     const traveler = E.box(root, origin.x - 33, origin.y - 33, 66, 66, "ascent-model");
     K.mark(traveler, 5, 5, 52).update(1);
 
-    return function drawAscent(t, t0) {
-      const elapsed = t - t0;
-      E.reveal(model, E.tw(elapsed, 0.12, 0.55), 10);
-      mascot.update(t, t0 + 0.6, E.M("z1.bm") + 0.65, "nod");
-      E.reveal(astra, E.tw(elapsed, 0.22, 0.75), 9);
-      E.show(star, E.tw(elapsed, 0.12, 0.7));
+    return function drawAscent(t) {
+      const revealAt = launchAt - 0.18;
+      E.show(root, E.tw(t, revealAt, 0.60));
+      E.reveal(astra, E.tw(t, revealAt, 0.95), 9);
+      E.show(star, E.tw(t, revealAt, 0.7));
       let point = { x: 0, y: 0 };
       rounds.forEach(({ line, label, stop, start }) => {
-        const progress = E.tw(elapsed, start, roundDuration, E.ease.inOutSine);
+        const progress = E.tw(t, start, roundDuration, E.ease.inOutSine);
         E.draw(line, progress);
         if (progress > 0) point = line.getPointAtLength(progress * line.__len);
         E.attr(stop, "fill", progress === 1 ? C.lav : C.paper);
         E.set(label, "opacity", (0.46 + 0.54 * progress).toFixed(3));
       });
       const position = toStage(point.x, point.y);
-      E.show(traveler, E.tw(elapsed, 0.06, 0.4), position.x - origin.x, position.y - origin.y);
-      E.attr(gap, "opacity", E.tw(elapsed, settledAt, 0.32).toFixed(3));
-      E.reveal(question, E.tw(elapsed, settledAt + 0.10, 0.36), 4);
-      E.set(halo, "opacity", (0.54 + 0.26 * E.tw(elapsed, 5.5, 1.4) + 0.06 * Math.sin(elapsed * 2)).toFixed(3));
+      E.show(traveler, E.tw(t, launchAt - 0.40, 0.40), position.x - origin.x, position.y - origin.y);
+      E.attr(gap, "opacity", E.tw(t, settledAt, 0.32).toFixed(3));
+      E.reveal(question, E.tw(t, limitAt, 0.36), 4);
+      E.set(halo, "opacity", (0.54 + 0.26 * E.tw(t, settledAt - 0.8, 1.4) + 0.06 * Math.sin((t - launchAt) * 2)).toFixed(3));
     };
   }
 
@@ -75,7 +100,8 @@
     enter: "fade",
     build(root) {
       const st = {}, D = window.DATA;
-      st.ascent = buildAscent(root);
+      st.ascent = buildAscent(E.box(root, 0, 0, E.W, E.H, "ascent-map"));
+      st.portraits = buildPortraits(root);
       st.verse = E.box(root, 140, 131, 850, 249, "end-verse");
       st.verse.innerHTML = '<div lang="la">Per <em>Aspera</em><br><span>Ad <em>Astra</em><i class="verse-star"></i><i class="verse-star"></i></span></div>';
       st.translation = E.box(root, 148, 388, 800, 80, "end-translation");
@@ -95,12 +121,13 @@
     },
     update(t, st, info) {
       const elapsed = t - info.t0;
-      st.ascent(t, info.t0);
+      st.portraits(t, info.t0);
+      st.ascent(t);
       E.reveal(st.verse, E.tw(elapsed, 0.06, 0.8), 16);
       E.reveal(st.translation, E.tw(elapsed, 0.42, 0.8), 12);
-      E.reveal(st.tag, E.tw(t, E.M("z1.gains") - 0.55, 0.7), 10);
-      E.reveal(st.lessons, E.tw(t, E.M("z1.limits") - 0.2, 0.65), 10);
-      E.reveal(st.credits, E.tw(t, E.M("z1.bm") - 0.1, 0.7), 7);
+      E.reveal(st.tag, E.tw(t, E.M("z3.gains") - 0.55, 0.7), 10);
+      E.reveal(st.lessons, E.tw(t, E.M("z3.limit") - 0.6, 0.65), 10);
+      E.reveal(st.credits, E.tw(t, E.M("z3.limit"), 0.7), 7);
     },
   });
 })();

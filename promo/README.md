@@ -7,7 +7,7 @@ All three read their numbers from `shared/data.json`, transcribed from the paper
 | | Files | Details |
 |---|---|---|
 | **Project page** (live at https://zgcagi.github.io/ZGCM-1.5/) | `website/` | `website/README.md` |
-| **Intro video** (2:30, narrated, burned-in captions) | `video/out/ZGCM-1.5_intro.mp4` (1080p), `video/out/ZGCM-1.5_intro_720p.mp4` (web), `.srt` / `.vtt` captions | `video/README.md` |
+| **Intro video** (2:39, narrated, burned-in captions) | `video/out/ZGCM-1.5_intro.mp4` (1080p), `video/out/ZGCM-1.5_intro_720p.mp4` (web), `.srt` / `.vtt` captions | `video/README.md` |
 | **Poster** (140 × 90 cm, NeurIPS 2026 main conference) | `poster/out/ZGCM-1.5_NeurIPS2026_poster.pdf`, `poster/out/poster_preview.png` | `poster/README.md` |
 
 ## Teaser and training-data-composition figures

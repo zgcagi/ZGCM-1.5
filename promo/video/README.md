@@ -1,6 +1,6 @@
 # ZGCM-1.5 intro video
 
-Narrated 2:30 intro for *ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training*.
+Narrated 2:39 intro for *ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training*.
 Every frame is rendered from HTML/SVG by a deterministic engine, so the whole video rebuilds from source with one command.
 
 ## Outputs (`out/`)
@@ -76,7 +76,7 @@ the target length is 2:00–2:30.
   `window.seek(t)` and `window.READY` (fonts and images decoded before any capture).
 - `web/scenes/*.js`: one module per scene (`build()` once, `update(t)` per frame). Scene order comes from `script.json`.
 
-The closing scene draws three RSI loops toward GPT Astra alongside the Latin and Chinese verse.
+The closing scene follows the team from pretraining ZGCM-1 to post-training ZGCM-1.5. The two mascots appear in that order before the three RSI loops lead toward GPT Astra. The first portrait is cropped from the [official ZGCM-1 artwork](https://github.com/zgcagi/ZGCM-1/blob/9733fc2f8b401ff4a7241e875eaf064b0ae6f25f/assets/zgcm1-logo.png).
 The white Blossom comes from the [OpenAI brand assets](https://cdn.openai.com/brand/openai-logos.zip).
 The nine Chinese glyphs are embedded in `shared/fonts/noto-serif-sc-poem.woff2` with the Noto Serif SC OFL license alongside.
 
