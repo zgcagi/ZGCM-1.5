@@ -6,7 +6,7 @@ window.ZGCM_CONFIG = {
      The hero "Paper" button, the footer link and the BibTeX entry
      (eprint / archivePrefix / url) all update from this one value.
      While it is empty, the Paper button shows a "soon" badge. */
-  PAPER_URL: '',
+  PAPER_URL: 'https://github.com/zgcagi/ZGCM-1.5/blob/main/docs/ZGCM-1.5_Technical_Report.pdf',
 
   links: {
     code: 'https://github.com/zgcagi/ZGCM-1.5',

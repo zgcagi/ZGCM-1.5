@@ -242,7 +242,7 @@ print(processor.decode(output_ids, skip_special_tokens=True))
 
 | Resource | Location |
 | --- | --- |
-| Technical report | [`docs/ZGCM-1.5_Technical_Report.pdf`](docs/ZGCM-1.5_Technical_Report.pdf) *(coming soon)* |
+| Technical report | [`docs/ZGCM-1.5_Technical_Report.pdf`](docs/ZGCM-1.5_Technical_Report.pdf) |
 | Model weights | [`zgcagi/ZGCM-1.5-27B`](https://huggingface.co/zgcagi/ZGCM-1.5-27B) |
 | Post-training dataset | [`zgcagi/ZGCM-1.5-Data`](https://huggingface.co/datasets/zgcagi/ZGCM-1.5-Data) |
 | Project page & intro video | [zgcagi.github.io/ZGCM-1.5](https://zgcagi.github.io/ZGCM-1.5/) · [Intro Video](https://zgcagi.github.io/ZGCM-1.5/#video) |
@@ -256,7 +256,7 @@ Each top-level directory in this repository is self-contained with its own setup
 | --- | --- | --- |
 | [`fp8-training/`](fp8-training/) | Zero-patch Megatron-LM 262K FP8 SFT framework (`CP=8`, Megatron-FSDP v1, L² THD packing, FA3 replay cache) | [`fp8-training/README.md`](fp8-training/README.md) · [中文说明](fp8-training/README_zh.md) |
 | [`promo/`](promo/) | Source and build pipelines for the project website, narrated intro video, and poster | [`promo/README.md`](promo/README.md) |
-| [`docs/`](docs/) | Technical report and documentation | `docs/ZGCM-1.5_Technical_Report.pdf` *(placeholder)* |
+| [`docs/`](docs/) | Technical report and documentation | [`docs/ZGCM-1.5_Technical_Report.pdf`](docs/ZGCM-1.5_Technical_Report.pdf) |
 
 To reproduce 262K FP8 SFT with [`fp8-training/`](fp8-training/):
 1. Build the pinned environment via `fp8-training/environment/setup_env.sh`.
