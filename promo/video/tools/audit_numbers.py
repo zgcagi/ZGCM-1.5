@@ -22,6 +22,7 @@ def data_numbers(d):
                 out.add(f"{abs(x):.{dec}f}")
             if isinstance(x, int) or float(x).is_integer():
                 out.add(str(int(abs(x))))
+                out.add(f"{int(abs(x)):,}")
         elif isinstance(x, str):
             for m in NUM.findall(x):
                 out.add(m.lstrip("+−-"))
@@ -39,6 +40,8 @@ async def main():
     from playwright.async_api import async_playwright
     D = load_data()
     known = data_numbers(D)
+    # The released FP8 stack uses the decimal "262K" label for its 262,144-token context.
+    known.add(str(round(D["training_setup"]["max_seq_len"] / 1000)))
     TL = json.loads((ROOT / "build" / "timeline.json").read_text())
     report, flagged = [], set()
     async with async_playwright() as pw:

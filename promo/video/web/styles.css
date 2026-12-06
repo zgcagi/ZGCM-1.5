@@ -74,6 +74,12 @@ html, body { margin: 0; padding: 0; background: #080d1b; }
 }
 .blue { color: var(--zg-blue); } .amber { color: var(--zg-amber); } .muted { color: var(--zg-muted); }
 .lavtext { color: var(--zg-lav); } .ink2 { color: var(--zg-ink-2); }
+.serving-ratio { font-size: 124px; line-height: 130px; color: var(--zg-blue); }
+.serving-title { font: 500 31px/1.22 var(--zg-sans); color: var(--zg-ink-2); }
+.serving-row, .serving-value { font: 500 25px/36px var(--zg-sans); }
+.serving-value, .serving-row b { font-weight: 650; color: var(--zg-navy); text-align: right; }
+.serving-row b { float: right; }
+.serving-bar { border-radius: 5px; transform-origin: left; }
 
 /* Closing verse and celestial map */
 .end-verse {

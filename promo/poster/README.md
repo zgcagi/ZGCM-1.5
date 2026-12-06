@@ -49,7 +49,7 @@ Drop a file into `figures/` with one of these names and rebuild:
   | `GEN:chart-*` (method, ff, toolathlon, h2h, ood, apex, toolcalls, waterfall) | `charts.py` |
   | `GEN:slot-teaser`, `GEN:slot-data_mix` | `figures/` |
 
-- **Links / QR codes**: edit `config.json`. The QR codes come from `../shared/qr/` while a URL matches `data.json`; a changed URL gets a fresh QR code (segno). Setting `"paper"` to the arXiv URL adds a fourth QR code ("Paper") to the header and a line to the release panel.
+- Edit `config.json` to update resource links. The report QR code is generated from `links.paper`. The header and release panel link to the same four resources in both the web poster and the print PDF.
 - **Venue tag**: `<span class="venue">NeurIPS 2026</span>` in the header of `poster.html`.
 - **Table columns**: `TABLE_COLS` in `charts.py` (column widths: `.idt col.c-*` in `poster.css`). Best and second-best shading is computed among the seven models below 400B, as in the paper.
 - **Layout**: column widths are CSS variables at the top of `poster.css` (`--col-why`, `--col-how`, `--col-gains`, `--col-limits`).

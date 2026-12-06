@@ -16,7 +16,7 @@ E.scene({
       ["w", "Model weights", D.meta.short],
       ["d", "Training data", "verified trajectories"],
       ["e", "Environments", "executable tasks"],
-      ["i", "Infrastructure code", "training + evaluation"],
+      ["i", "FP8 training code", `${Math.round(D.training_setup.max_seq_len / 1000)}K context · Megatron-LM`],
     ];
     const cw = (1728 - 3 * 32) / 4;
     st.cards = cards.map(([k, a, b], i) => {
@@ -27,14 +27,16 @@ E.scene({
       return n;
     });
     const L = D.meta.links;
-    const links = [["Code", L.code, "qr-code"], ["Model", L.model, "qr-model"], ["Data", L.data, "qr-data"]];
-    st.links = links.map(([lab, url, qr], i) => {
-      const n = E.box(root, 96 + i * 592, 530, 544, 380, "");
+    const links = [["code", "Code", "GitHub · fp8-training/"], ["model", "Model", "Hugging Face · weights"],
+      ["data", "Data", "Hugging Face · trajectories"], ["paper", "Technical report", "GitHub · PDF"]].filter(([key]) => L[key]);
+    const column = 1728 / links.length;
+    st.links = links.map(([key, label, detail], i) => {
+      const n = E.box(root, 96 + i * column, 512, column, 390, "");
       n.style.textAlign = "center";
-      const im = E.el("img", { src: `../../shared/qr/${qr}.svg`, alt: "" }, n);
-      Object.assign(im.style, { width: "196px", height: "196px", display: "block", margin: "0 auto", background: "#fff", padding: "14px", borderRadius: "14px", boxShadow: "0 8px 24px rgba(30,42,60,0.08)" });
-      E.el("div", {}, n, `<span style="font:600 24px/34px var(--zg-sans);color:${C.ink}">${lab}</span>`).style.marginTop = "22px";
-      E.el("div", {}, n, `<span style="font:500 19px/28px var(--zg-mono);color:${C.blue}">${url.replace("https://", "")}</span>`);
+      const im = E.el("img", { src: window.BRAND.releaseQrs[key], alt: label + " QR code" }, n);
+      Object.assign(im.style, { width: "246px", height: "246px", display: "block", margin: "0 auto", background: "#fff", borderRadius: "10px" });
+      E.el("div", {}, n, `<span style="font:600 28px/36px var(--zg-sans);color:${C.ink}">${label}</span>`).style.marginTop = "18px";
+      E.el("div", {}, n, `<span style="font:500 21px/28px var(--zg-sans);color:${C.navy}">${detail}</span>`);
       return n;
     });
     return st;

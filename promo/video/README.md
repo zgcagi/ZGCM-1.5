@@ -1,6 +1,6 @@
 # ZGCM-1.5 intro video
 
-Narrated 2:39 intro for *ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training*.
+Narrated 2:47 intro for *ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training*.
 Every frame is rendered from HTML/SVG by a deterministic engine, so the whole video rebuilds from source with one command.
 
 ## Outputs (`out/`)

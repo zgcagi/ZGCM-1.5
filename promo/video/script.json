@@ -375,17 +375,16 @@
       "lines": [
         {
           "id": "e1",
-          "caption": "An AI agent made joint SFT 3.23× faster;|native 4-bit training makes inference 3.16× faster.",
-          "tts": "An A-I agent made joint S-F-T three point two three times faster; | native four-bit training makes inference three point one six times faster.",
+          "caption": "Eleven upgrades made joint SFT 3.23× faster.|With quantization-aware post-training, W4A8 delivered 3.16× the BF16 output throughput on two GPUs.",
+          "tts": "Eleven upgrades made joint S-F-T three point two three times faster. | With quantization-aware post-training, four-bit weights delivered three point one six times the B-F sixteen output throughput on two G-P-Us.",
           "highlight": [
             "3.23× faster",
-            "3.16× faster"
+            "3.16×"
           ],
           "marks": {
-            "agent": "agent",
-            "x": "three point two three",
-            "grid": "native",
-            "x4": "three point one six times"
+            "training": "Eleven",
+            "serving": "With quantization-aware",
+            "throughput": "three point one six"
           },
           "pause_after": 0.3
         }
@@ -398,17 +397,18 @@
       "lines": [
         {
           "id": "c1",
-          "caption": "Weights, data, environments and code are all open.",
-          "tts": "Weights, data, environments, and code are all open.",
+          "caption": "The weights, rollout data and executable environments are open.|GitHub hosts the FP8 training code and our technical report.",
+          "tts": "The weights, rollout data, and executable environments are open. | GitHub hosts the F-P eight training code and our technical report.",
           "highlight": [
-            "all open"
+            "FP8 training code",
+            "technical report"
           ],
           "marks": {
-            "w": "Weights",
+            "w": "weights",
             "d": "data",
             "e": "environments",
-            "i": "code",
-            "open": "all open"
+            "i": "training code",
+            "open": "GitHub"
           },
           "pause_after": 0.55
         }

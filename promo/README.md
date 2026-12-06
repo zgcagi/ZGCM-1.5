@@ -7,7 +7,7 @@ All three read their numbers from `shared/data.json`, transcribed from the paper
 | | Files | Details |
 |---|---|---|
 | **Project page** (live at https://zgcagi.github.io/ZGCM-1.5/) | `website/` | `website/README.md` |
-| **Intro video** (2:39, narrated, burned-in captions) | `video/out/ZGCM-1.5_intro.mp4` (1080p), `video/out/ZGCM-1.5_intro_720p.mp4` (web), `.srt` / `.vtt` captions | `video/README.md` |
+| **Intro video** (2:47, narrated, burned-in captions) | `video/out/ZGCM-1.5_intro.mp4` (1080p), `video/out/ZGCM-1.5_intro_720p.mp4` (web), `.srt` / `.vtt` captions | `video/README.md` |
 | **Poster** (140 × 90 cm, NeurIPS 2026 main conference) | `poster/out/ZGCM-1.5_NeurIPS2026_poster.pdf`, `poster/out/poster_preview.png` | `poster/README.md` |
 
 ## Teaser and training-data-composition figures
@@ -19,8 +19,9 @@ All three read their numbers from `shared/data.json`, transcribed from the paper
 
 ## Paper link
 
-Once the arXiv listing is live: `PAPER_URL` in `website/assets/js/site.config.js` (Paper button, footer, BibTeX) and
-`"paper"` in `poster/config.json` (adds a fourth QR code; re-render the poster).
+The website, poster and video link to the repository's technical report PDF. To change its destination,
+update `PAPER_URL` in `website/assets/js/site.config.js`, `meta.links.paper` in `shared/data.json` and
+`links.paper` in `poster/config.json`, then rebuild the media.
 
 ## Rebuilding
 

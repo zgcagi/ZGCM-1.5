@@ -1,10 +1,10 @@
-/* Scene 11 · Efficiency: the SFT speedup waterfall (B0..B11) and the 400-matrix MXFP4 precision grid. */
+/* Scene 11 · Efficiency: the SFT speedup waterfall (B0..B11) and measured W4A8 serving performance. */
 E.scene({
   id: "efficiency",
   build(root) {
     const C = E.C, D = window.DATA, st = {};
-    const S = D.sft_speedup, Q = D.mxfp4, TS = D.training_setup;
-    st.stages = S.stages;
+    const S = D.sft_speedup, TS = D.training_setup;
+    const one = D.mxfp4.serving.single_gpu, two = D.mxfp4.serving.two_gpus;
     const fmtT = (s) => s.replace(/(\d+)h(\d+)m/, "$1 h $2 min");
     /* left: readout + waterfall */
     st.lab = E.box(root, 96, 204, 900, 30, "label", `Joint SFT · ${TS.epochs} epochs · ${TS.gpus} GPUs`);
@@ -14,67 +14,62 @@ E.scene({
     st.time.innerHTML = `<div style="font:500 22px/30px var(--zg-sans);color:${C.muted}">training time</div>` +
       `<div style="font:600 30px/40px var(--zg-sans);color:${C.ink2}"><span style="color:${C.muted};font-weight:500">${fmtT(S.baseline_time)}</span> → <span style="color:${C.blue}">${fmtT(S.projected_final.time)}</span></div>`;
     const y0 = 396, RH = 40, bx = 560, ppx = 106;
-    const sv = (st.sv = E.layer(root));
+    const sv = E.layer(root);
     E.svg("line", { x1: bx, y1: y0 - 8, x2: bx, y2: y0 + 12 * RH, stroke: C.line2, "stroke-width": 2 }, sv);
     let prev = 0;
     st.rows = S.stages.map((s, i) => {
       const y = y0 + i * RH, R = { s, y, a: i === 0 ? 0 : prev, b: s.speedup };
       prev = s.speedup;
       R.id = E.box(root, 96, y, 60, RH - 6, "");
-      R.id.style.cssText += `;font:700 19px/${RH - 6}px var(--zg-sans);color:${s.projected ? C.muted : C.ink}`;
+      R.id.style.cssText += `;font:700 19px/${RH - 6}px var(--zg-sans);color:${C.ink}`;
       R.id.textContent = s.id;
       R.name = E.box(root, 160, y, 390, RH - 6, "");
-      R.name.style.cssText += `;font:500 19px/${RH - 6}px var(--zg-sans);color:${s.projected ? C.muted : C.ink2};white-space:nowrap`;
+      R.name.style.cssText += `;font:500 19px/${RH - 6}px var(--zg-sans);color:${C.ink2};white-space:nowrap`;
       R.name.textContent = s.label;
-      const col = i === 0 ? C.base : s.projected ? C.blue300 : C.blue;
+      const col = i === 0 ? C.base : C.blue;
       R.rect = E.svg("rect", { y: y + 4, height: RH - 14, rx: 3, fill: col }, sv);
       if (i > 0) R.link = E.svg("line", { x1: bx + R.a * ppx, y1: y - RH + 4, x2: bx + R.a * ppx, y2: y + 4, stroke: C.base, "stroke-width": 1.5 }, sv);
       R.val = E.box(root, 0, y, 140, RH - 6, "");
-      R.val.style.cssText += `;font:${i === 11 ? 700 : 500} 19px/${RH - 6}px var(--zg-sans);color:${s.projected ? C.muted : C.ink};white-space:nowrap`;
-      R.val.textContent = (s.projected ? "≈" : "") + s.speedup.toFixed(2) + "×";
+      R.val.style.cssText += `;font:${i === S.stages.length - 1 ? 700 : 500} 19px/${RH - 6}px var(--zg-sans);color:${C.ink};white-space:nowrap`;
+      R.val.textContent = s.speedup.toFixed(2) + "×";
       R.vx = bx + Math.max(R.b, 1) * ppx + 10;
       return R;
     });
     st.bx = bx; st.ppx = ppx;
-    st.proj = E.box(root, 160, y0 + 12 * RH + 4, 700, 30, "");
-    st.proj.innerHTML = "";
-    /* right: MXFP4 precision grid */
-    const gx = 1130, gy = 420, cs = 21, gap = 4, n = 20;
-    st.rlab = E.box(root, gx, 204, 700, 30, "label", "MXFP4 quantization-aware SFT");
-    st.four = E.box(root, gx - 6, 236, 700, 130, "");
-    st.four.innerHTML = `<span class="big" style="font-size:124px;line-height:130px;color:${C.blue}">${Q.inference_speedup.toFixed(2)}×</span>` +
-      `<span style="font:500 30px/38px var(--zg-sans);color:${C.ink2};margin-left:20px;display:inline-block;vertical-align:30px">faster<br>inference</span>`;
-    st.ctr4 = st.four.firstChild;
-    // which of the 400 screened matrices stay in W8A16 (60): final two layers' projections + GDN output projections
-    const w8 = new Set();
-    for (let k = 360; k < 400; k++) w8.add(k);                 // final two layers (40)
-    for (let r = 0; r < 18 && w8.size < Q.w8a16_matrices - 1; r++) w8.add(r * n + 3 + ((r * 7) % 14));
-    for (let k = 300; w8.size < Q.w8a16_matrices - 1; k += 7) w8.add(k);
-    if (Q.screened_decoder_matrices - w8.size !== Q.mxfp4_matrices) throw new Error("grid counts mismatch");
-    st.cells = [];
-    const grid = E.svg("svg", { width: n * (cs + gap), height: n * (cs + gap), viewBox: `0 0 ${n * (cs + gap)} ${n * (cs + gap)}`, class: "svglayer" }, root);
-    grid.style.left = gx + "px"; grid.style.top = gy + "px";
-    for (let k = 0; k < Q.screened_decoder_matrices; k++) {
-      const r = Math.floor(k / n), c = k % n;
-      const q = E.svg("rect", { x: c * (cs + gap), y: r * (cs + gap), width: cs, height: cs, rx: 4, fill: C.line }, grid);
-      st.cells.push({ q, w8: w8.has(k), d: (r + c) / (2 * n - 2) });
-    }
-    // LM head (the 61st W8A16 matrix)
-    st.head = E.box(root, gx + n * (cs + gap) + 30, gy + n * (cs + gap) - 68, 200, 60, "");
-    st.head.innerHTML = `<span style="display:inline-block;width:${cs}px;height:${cs}px;border-radius:4px;background:${C.lav500};vertical-align:middle;margin-right:10px"></span>` +
-      `<span style="font:600 20px/28px var(--zg-sans);color:${C.lav};vertical-align:middle">+ LM head</span>`;
-    st.gnote = E.box(root, gx, gy + n * (cs + gap) + 8, 520, 30, "");
-    st.gnote.innerHTML = `<span style="font:italic 400 21px/30px var(--zg-serif);color:${C.muted}">one square per screened decoder matrix</span>`;
-    st.leg = E.box(root, gx + n * (cs + gap) + 30, gy + 6, 210, 200, "");
-    st.leg.innerHTML = [[C.blue, Q.mxfp4_matrices, "MXFP4"], [C.lav500, Q.w8a16_matrices - 1, "W8A16"]].map(([c, v, l]) =>
-      `<div style="margin-bottom:22px"><div class="big" style="font-size:54px;line-height:58px;color:${c}">${v}</div>` +
-      `<div style="font:600 20px/26px var(--zg-sans);color:${C.ink2}">${l}</div></div>`).join("") +
-      `<div style="font:500 18px/24px var(--zg-sans);color:${C.muted}">of ${Q.screened_decoder_matrices} screened<br>decoder matrices</div>`;
+    /* right: measured output throughput, followed by the single-GPU comparison */
+    const gx = 1042;
+    st.serving = E.box(root, gx, 204, 790, 710, "");
+    E.box(st.serving, 0, 0, 780, 32, "label", "MXFP4 quantization-aware post-training");
+    st.ratio = E.box(st.serving, -5, 32, 364, 130, "big serving-ratio", two.throughput_ratio.toFixed(2) + "×");
+    E.box(st.serving, 320, 67, 475, 78, "serving-title", "Output throughput<br>on two GPUs");
+
+    const chart = E.box(st.serving, 0, 186, 782, 258, "card serving-chart");
+    E.box(chart, 25, 22, 730, 32, "label", "Output tokens per second");
+    st.bars = [["One sharded BF16 replica", two.bf16_tok_s, C.base],
+               ["Two W4A8 replicas", two.w4a8_tok_s, C.blue]].map(([label, value, color], i) => {
+      const y = 70 + i * 72;
+      E.box(chart, 25, y - 9, 436, 35, "serving-row", label);
+      E.box(chart, 535, y - 10, 220, 35, "serving-value", value.toLocaleString("en-US"));
+      const bar = E.box(chart, 26, y + 30, 728 * value / two.w4a8_tok_s, 13, "serving-bar");
+      bar.style.background = color;
+      return bar;
+    });
+    E.box(chart, 25, 215, 742, 30, "small",
+      `${two.concurrent_requests} concurrent requests · ${two.input_tokens} input / ${two.output_tokens} output tokens`);
+
+    st.single = E.box(st.serving, 0, 476, 782, 215, "card");
+    E.box(st.single, 25, 21, 730, 30, "label", `One ${one.gpu_mem_gb} GB GPU · BF16 → W4A8`);
+    E.box(st.single, 25, 65, 738, 38, "serving-row",
+      `Weight memory <b>${one.bf16_footprint_gib} → ${one.w4a8_footprint_gib} GiB</b>`);
+    E.box(st.single, 25, 115, 738, 38, "serving-row",
+      `P95 time to first token <b>${one.bf16_p95_ttft_s} → ${one.w4a8_p95_ttft_s} s</b>`);
+    E.box(st.single, 25, 169, 738, 31, "small",
+      `Latency at ${one.concurrent_4k} concurrent requests · ${one.prompt_tokens_4k.toLocaleString("en-US")}-token prompts`);
     return st;
   },
   update(t, st) {
-    const M = E.M, C = E.C;
-    const ta = M("e1.agent") - 0.3, tg = M("e1.grid") - 0.35, t4 = M("e1.x4");
+    const ta = E.M("e1.training") - 0.3;
+    const servingAt = E.M("e1.serving") - 0.20;
     E.reveal(st.lab, E.tw(t, ta - 0.2, 0.6), 8);
     let cur = 1.0;
     st.rows.forEach((R, i) => {
@@ -91,22 +86,15 @@ E.scene({
       E.reveal(R.val, E.tw(t, s + 0.2, 0.35), 0);
       if (t >= s + 0.2) cur = R.b;
     });
-    const last = st.rows[st.rows.length - 1];
-    E.text(st.ctr, (t >= ta + 0.25 + 11 * 0.2 + 0.2 ? "" : "") + cur.toFixed(2) + "×");
+    E.text(st.ctr, cur.toFixed(2) + "×");
     E.reveal(st.ctr, E.tw(t, ta, 0.5), 10);
-    E.reveal(st.time, E.tw(t, ta + 0.25 + 11 * 0.2 + 0.3, 0.6), 10);
-    E.reveal(st.proj, E.tw(t, ta + 0.25 + 8 * 0.2, 0.6), 6);
-    // grid
-    E.reveal(st.rlab, E.tw(t, tg - 0.2, 0.6), 8);
-    st.cells.forEach((c) => {
-      const k = E.tw(t, tg + c.d * 1.1, 0.35);
-      E.attr(c.q, "fill", k <= 0 ? C.line : E.mix(C.line, c.w8 ? C.lav500 : C.blue, k));
-      E.attr(c.q, "opacity", E.tw(t, tg - 0.3 + c.d * 0.5, 0.3).toFixed(3));
+    E.reveal(st.time, E.tw(t, ta + 0.55 + (st.rows.length - 1) * 0.2, 0.6), 10);
+    E.reveal(st.serving, E.tw(t, servingAt, 0.65), 12);
+    st.bars.forEach((bar, i) => {
+      const k = E.tw(t, servingAt + 0.3 + i * 0.36, 0.8);
+      E.set(bar, "transform", `scaleX(${k.toFixed(3)})`);
     });
-    E.reveal(st.leg, E.tw(t, tg + 1.0, 0.6), 10);
-    E.reveal(st.gnote, E.tw(t, tg + 1.2, 0.6), 6);
-    E.reveal(st.head, E.tw(t, tg + 1.3, 0.6), 10);
-    const k4 = E.tw(t, t4 - 0.25, 0.7, E.ease.outBack);
-    E.show(st.four, E.clamp(k4), 0, (1 - E.clamp(k4)) * 16, 0.9 + 0.1 * k4);
+    E.reveal(st.ratio, E.tw(t, E.M("e1.throughput") - 0.45, 0.55), 9);
+    E.reveal(st.single, E.tw(t, servingAt + 1.2, 0.65), 10);
   },
 });

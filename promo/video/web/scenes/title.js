@@ -1,10 +1,11 @@
-/* Scene 2 · Title card: mark draws on, wordmark, full title, team + seals. */
+/* Scene 2 · Title card: official model badge, wordmark, paper title, team and seals. */
 E.scene({
   id: "title",
   enter: "fade",
   build(root, info) {
     const C = E.C, st = {};
-    st.mark = K.mark(root, 408, 268, 168);
+    st.mark = E.el("img", { cls: "abs", src: "../../shared/brand/zgcm-1.5-badge.png", alt: "ZGCM-1.5 model badge",
+      style: { top: "262px", width: "174px", height: "174px", objectFit: "contain" } }, root);
     st.wm = K.wordmark(root, 612, 290, 128, true);
     st.wm.style.lineHeight = "128px";
     const sub = (st.sub = E.box(root, 160, 470, 1600, 150, "serif"));
@@ -33,13 +34,13 @@ E.scene({
     const M = E.M, t0 = info.t0;
     if (!st.laid) {
       st.laid = true;
-      const ww = st.wm.offsetWidth, gw = 168 + 36 + ww, gx = Math.round((1920 - gw) / 2);
-      st.mark.svg.style.left = gx + "px"; st.wm.style.left = gx + 204 + "px";
+      const ww = st.wm.offsetWidth, gw = 174 + 36 + ww, gx = Math.round((1920 - gw) / 2);
+      st.mark.style.left = gx + "px"; st.wm.style.left = gx + 210 + "px";
       const w1 = st.a1.lastChild.offsetLeft + st.a1.lastChild.firstChild.offsetWidth, w2 = 108 + st.a2.lastChild.firstChild.offsetWidth;
       const gap = 90, ax = Math.round((1920 - (w1 + gap + w2)) / 2);
       st.a1.style.left = ax + "px"; st.a2.style.left = ax + w1 + gap + "px";
     }
-    st.mark.update(E.prog(t, t0 + 0.05, 1.25));
+    E.reveal(st.mark, E.tw(t, t0 + 0.05, 0.75), 12);
     const tn = M("title1.name") - 0.2;
     const kw = E.tw(t, tn, 1.0, E.ease.outQuart);
     E.set(st.wm, "clip-path", `inset(-20px ${((1 - kw) * 100).toFixed(2)}% -20px 0)`);

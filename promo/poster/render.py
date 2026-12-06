@@ -147,14 +147,16 @@ def slot_html(stem, size_cm, fig):
 
 # ------------------------------------------------------------------ QR codes and links
 QR_META = {"code": ("Code", "GitHub"), "model": ("Model", "Hugging Face"), "data": ("Data", "Hugging Face"),
-           "paper": ("Paper", "arXiv")}
+           "paper": ("Report", "PDF")}
 
 
 def qr_src(key, url):
+    import segno
+    if key == "paper":
+        return segno.make(url, error="m", micro=False).svg_data_uri(border=0, dark="#17233f")
     shared = SHARED / "qr" / f"qr-{key}.svg"
     if shared.exists() and DATA["meta"]["links"].get(key) == url:
         return "../shared/qr/" + shared.name
-    import segno
     BUILD.mkdir(exist_ok=True)
     out = BUILD / f"qr-{key}.svg"
     segno.make(url, error="q").save(out, kind="svg", border=0, scale=10, dark="#17233f")
@@ -168,8 +170,8 @@ def qr_html():
         if not url:
             continue
         lab, sub = QR_META[key]
-        parts.append(f'<div class="qr"><div class="tile-qr"><img src="{qr_src(key, url)}" alt="QR code: {url}"></div>'
-                     f'<div class="ql">{lab}</div><div class="qs">{sub}</div></div>')
+        parts.append(f'<a class="qr" href="{charts.esc(url)}"><div class="tile-qr"><img src="{qr_src(key, url)}" alt=""></div>'
+                     f'<div class="ql">{lab}</div><div class="qs">{sub}</div></a>')
     return "".join(parts)
 
 
@@ -178,7 +180,8 @@ def links_html():
     for key in ("code", "model", "data", "paper"):
         url = CONFIG["links"].get(key)
         if url:
-            rows.append(f"<dt>{QR_META[key][0]}</dt><dd>{charts.esc(re.sub(r'^https?://', '', url))}</dd>")
+            label = "Read the technical report (PDF)" if key == "paper" else re.sub(r"^https?://", "", url)
+            rows.append(f'<dt>{QR_META[key][0]}</dt><dd><a href="{charts.esc(url)}">{charts.esc(label)}</a></dd>')
     contact = CONFIG.get("contact")
     c = f'<p class="rel-contact">Contact: {charts.esc(contact)}</p>' if contact else ""
     return f'<dl class="rel-links">{"".join(rows)}</dl>{c}'
@@ -228,7 +231,8 @@ CHECK_JS = """() => {
     let bottom = cb.top;
     for (const ch of col.children) bottom = Math.max(bottom, ch.getBoundingClientRect().bottom);
     let used = 0; const kids = [...col.children]; kids.forEach(ch => used += ch.getBoundingClientRect().height);
-    res.cols.push({col: col.classList[1], slack_cm: +((cb.height - used - 0.8 * cm * (kids.length - 1)) / cm).toFixed(2),
+    const gap = parseFloat(getComputedStyle(col).rowGap);
+    res.cols.push({col: col.classList[1], slack_cm: +((cb.height - used - gap * (kids.length - 1)) / cm).toFixed(2),
                    width_cm: +(cb.width / cm).toFixed(2), blocks: kids.map(ch => (ch.classList[0] || ch.tagName) + ' ' + (ch.getBoundingClientRect().height / cm).toFixed(1)).join(' | ')});
   });
   // anything sticking out of its column horizontally
@@ -309,6 +313,11 @@ def exact_size_pdf(raw, dst_path):
     dst = pymupdf.open()
     pg = dst.new_page(width=W, height=H)
     pg.show_pdf_page(pg.rect, src, 0, keep_proportion=False)
+    # show_pdf_page scales the artwork but omits the clickable resource links.
+    scale = src[0].rect.torect(pg.rect)
+    for link in src[0].get_links():
+        if link["kind"] == pymupdf.LINK_URI:
+            pg.insert_link({"kind": pymupdf.LINK_URI, "from": link["from"] * scale, "uri": link["uri"]})
     dst.set_metadata({
         "title": DATA["meta"]["title"],
         "author": DATA["meta"]["team"] + " · " + " · ".join(DATA["meta"]["affiliations"]),
@@ -333,7 +342,14 @@ def main():
     html = set_block(html, "tiles", charts.gains_tiles())
     html = set_block(html, "table", charts.id_table())
     html = set_block(html, "leaders", charts.leaders_html())
-    html = set_block(html, "inference-speedup", f'{DATA["mxfp4"]["inference_speedup"]:.2f}×')
+    serving = DATA["mxfp4"]["serving"]
+    two, one = serving["two_gpus"], serving["single_gpu"]
+    html = set_block(html, "inference-speedup", f'{two["throughput_ratio"]:.2f}×')
+    html = set_block(html, "serving-throughput",
+                     f'{two["bf16_tok_s"]:,} → {two["w4a8_tok_s"]:,} tok/s<br>BF16 → W4A8<br>2 GPUs · {two["concurrent_requests"]} requests')
+    html = set_block(html, "serving-memory",
+                     f'On one {one["gpu_mem_gb"]} GB GPU, W4A8 reduces weight memory by {one["footprint_reduction_pct"]:.1f}% '
+                     f'({one["bf16_footprint_gib"]:.2f} → {one["w4a8_footprint_gib"]:.2f} GiB).')
     for stem, fig in figs.items():  # slot state classes before measuring
         html = re.sub(r'(<div class="slot)( empty| filled)?(" data-slot="%s")' % stem,
                       lambda m: m.group(1) + (" filled" if fig[0] else " empty") + m.group(3), html)

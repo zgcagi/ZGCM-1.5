@@ -112,28 +112,32 @@ On long held-out tasks, repeated deliberation can fill the context before the ag
 
 29
 00:02:06,190 --> 00:02:11,738
-An AI agent made joint SFT 3.23× faster;
+Eleven upgrades made joint SFT 3.23× faster.
 
 30
-00:02:11,778 --> 00:02:17,055
-native 4-bit training makes inference 3.16× faster.
+00:02:11,778 --> 00:02:20,765
+With quantization-aware post-training, W4A8 delivered 3.16× the BF16 output throughput on two GPUs.
 
 31
-00:02:17,305 --> 00:02:22,010
-Weights, data, environments and code are all open.
+00:02:21,015 --> 00:02:25,216
+The weights, rollout data and executable environments are open.
 
 32
-00:02:22,510 --> 00:02:26,925
-Our team first pretrained ZGCM-1 from scratch.
+00:02:25,256 --> 00:02:29,940
+GitHub hosts the FP8 training code and our technical report.
 
 33
-00:02:26,965 --> 00:02:30,580
-With ZGCM-1.5, we turned to post-training.
+00:02:30,440 --> 00:02:34,855
+Our team first pretrained ZGCM-1 from scratch.
 
 34
-00:02:30,620 --> 00:02:34,285
-Three rounds of self-improvement raised benchmark scores.
+00:02:34,895 --> 00:02:38,510
+With ZGCM-1.5, we turned to post-training.
 
 35
-00:02:34,325 --> 00:02:36,615
+00:02:38,550 --> 00:02:42,215
+Three rounds of self-improvement raised benchmark scores.
+
+36
+00:02:42,255 --> 00:02:44,545
 How far can the next round take us?
