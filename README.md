@@ -42,9 +42,8 @@ Spanning software engineering, terminal operation, financial research, office/wo
 Scan the QR code to join the ZGCM-1.5 community group. Click the image to open it at full size. If the code has expired, open an Issue and ask the maintainers for the latest one.
 
 <p align="center">
-  <!-- Replace assets/zgcm-1.5-wechat-group.png with the official WeChat group QR code image -->
-  <a href="assets/zgcm-1.5-wechat-group.png">
-    <img src="assets/zgcm-1.5-wechat-group.png" width="320" alt="ZGCM-1.5 WeChat Group QR code">
+  <a href="assets/zgcm-1.5-wechat-group-5.jpg">
+    <img src="assets/zgcm-1.5-wechat-group-5.jpg" width="320" alt="ZGCM-1.5 WeChat Group 5 QR code">
   </a>
 </p>
 
