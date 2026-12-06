@@ -1,5 +1,5 @@
 {
- "_source": "ZGCM-1.5-27B paper, revision e10ad51 (2026-12-02). All numbers transcribed from the LaTeX tables; derived fields (deltas, ranks, head-to-head counts, AI4AI means) computed and cross-checked against the paper text.",
+ "_source": "ZGCM-1.5-27B paper, revision 77ecefe (2026-12-06). All numbers transcribed from the LaTeX tables; derived fields (deltas, ranks, head-to-head counts, AI4AI means) computed and cross-checked against the paper text.",
  "meta": {
   "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
   "short": "ZGCM-1.5-27B",
@@ -44,12 +44,12 @@
     "Minghang Zhu"
    ],
    "contributors": [
+    "Kai Chen",
     "Yitong Duan",
     "Weiyang Jin",
     "Tie-Yan Liu",
     "Duyu Tang",
     "Yu Shi",
-    "Shizhao Sun",
     "Zihan Zhang",
     "Shuxin Zheng"
    ]
@@ -955,8 +955,7 @@
   "projected_final": {
    "stage": "B11",
    "time": "12h41m",
-   "speedup": 3.23,
-   "projected": true
+   "speedup": 3.23
   },
   "stages": [
    {
@@ -1002,26 +1001,22 @@
    {
     "id": "B8",
     "label": "FP8 projections",
-    "speedup": 2.98,
-    "projected": true
+    "speedup": 2.98
    },
    {
     "id": "B9",
     "label": "Document prefetch",
-    "speedup": 3.06,
-    "projected": true
+    "speedup": 3.06
    },
    {
     "id": "B10",
     "label": "Overlap activation offload",
-    "speedup": 3.14,
-    "projected": true
+    "speedup": 3.14
    },
    {
     "id": "B11",
     "label": "Selective recomputation",
-    "speedup": 3.23,
-    "projected": true
+    "speedup": 3.23
    }
   ],
   "milestones": {
@@ -1032,7 +1027,7 @@
    "B7": "15h01m",
    "B11": "12h41m"
   },
-  "note": "The agent profiled, implemented and benchmarked each change; B8-B11 values are marked with ≈ (illustrative projection) in the paper."
+  "note": "The agent profiled, implemented and benchmarked each change across eleven cumulative stages (B1-B11), reducing three-epoch joint SFT time on 64 GPUs from 40h58m to 12h41m (3.23x speedup)."
  },
  "mxfp4": {
   "screened_decoder_matrices": 400,
@@ -1049,16 +1044,47 @@
    "restore_final_two_layers_ppl": 8.5425,
    "restore_gdn_out_proj_nll": 1.1439
   },
-  "headline": "Native 4-bit training: 3.16x faster inference (paper abstract and introduction)",
-  "inference_speedup": 3.16
+  "headline": "Quantization-aware post-training: 3.16x faster MXFP4 inference (paper abstract and introduction)",
+  "inference_speedup": 3.16,
+  "serving": {
+   "engine": "vLLM 0.31.0 (W4A8: MXFP4 weights + per-token E4M3 FP8 activations; W8A16 protected projections & LM head)",
+   "single_gpu": {
+    "gpu_mem_gb": 80,
+    "bf16_footprint_gib": 50.22,
+    "w4a8_footprint_gib": 17.23,
+    "footprint_reduction_pct": 65.7,
+    "concurrent_4k": 96,
+    "prompt_tokens_4k": 4096,
+    "output_tokens": 1024,
+    "throughput_ratio_4k": 2.16,
+    "throughput_ratio_8k": 2.24,
+    "concurrent_8k": 48,
+    "throughput_ratio_16k": 2.14,
+    "concurrent_16k": 32,
+    "bf16_p95_ttft_s": 92.3,
+    "w4a8_p95_ttft_s": 22.7,
+    "ttft_reduction_pct": 75.4,
+    "kv_cache_tokens_bf16_M": 0.80,
+    "kv_cache_tokens_fp8_M": 1.58
+   },
+   "two_gpus": {
+    "budget_per_gpu_gib": 32,
+    "concurrent_requests": 96,
+    "input_tokens": 128,
+    "output_tokens": 256,
+    "w4a8_tok_s": 5302,
+    "bf16_tok_s": 1678,
+    "throughput_ratio": 3.16
+   }
+  }
  },
  "training_setup": {
   "epochs": 3,
   "global_batch": 64,
   "max_seq_len": 262144,
   "gpus": 64,
-  "layout": "8 nodes x 8 GPUs; FSDP2 sharding + 8-way sequence parallelism",
-  "precision": "BF16 compute, FP32 params",
+  "layout": "8 nodes x 8 GPUs; Fully Sharded Data Parallelism (FSDP) + 8-way context parallelism",
+  "precision": "FP8 mixed precision",
   "frozen": "vision encoder and merger",
   "teachers": {
    "direct": [

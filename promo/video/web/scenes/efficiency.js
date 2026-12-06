@@ -30,17 +30,17 @@ E.scene({
       R.rect = E.svg("rect", { y: y + 4, height: RH - 14, rx: 3, fill: col }, sv);
       if (i > 0) R.link = E.svg("line", { x1: bx + R.a * ppx, y1: y - RH + 4, x2: bx + R.a * ppx, y2: y + 4, stroke: C.base, "stroke-width": 1.5 }, sv);
       R.val = E.box(root, 0, y, 140, RH - 6, "");
-      R.val.style.cssText += `;font:${i === 7 || i === 11 ? 700 : 500} 19px/${RH - 6}px var(--zg-sans);color:${s.projected ? C.muted : C.ink};white-space:nowrap`;
+      R.val.style.cssText += `;font:${i === 11 ? 700 : 500} 19px/${RH - 6}px var(--zg-sans);color:${s.projected ? C.muted : C.ink};white-space:nowrap`;
       R.val.textContent = (s.projected ? "≈" : "") + s.speedup.toFixed(2) + "×";
       R.vx = bx + Math.max(R.b, 1) * ppx + 10;
       return R;
     });
     st.bx = bx; st.ppx = ppx;
     st.proj = E.box(root, 160, y0 + 12 * RH + 4, 700, 30, "");
-    st.proj.innerHTML = `<span style="font:italic 400 21px/30px var(--zg-serif);color:${C.muted}">B8–B11 marked ≈ · projected stages</span>`;
+    st.proj.innerHTML = "";
     /* right: MXFP4 precision grid */
     const gx = 1130, gy = 420, cs = 21, gap = 4, n = 20;
-    st.rlab = E.box(root, gx, 204, 700, 30, "label", "Native 4-bit training");
+    st.rlab = E.box(root, gx, 204, 700, 30, "label", "MXFP4 quantization-aware SFT");
     st.four = E.box(root, gx - 6, 236, 700, 130, "");
     st.four.innerHTML = `<span class="big" style="font-size:124px;line-height:130px;color:${C.blue}">${Q.inference_speedup.toFixed(2)}×</span>` +
       `<span style="font:500 30px/38px var(--zg-sans);color:${C.ink2};margin-left:20px;display:inline-block;vertical-align:30px">faster<br>inference</span>`;

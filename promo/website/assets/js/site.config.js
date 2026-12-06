@@ -33,7 +33,7 @@ window.ZGCM_CONFIG = {
   /* Figure slots. Drop the files in place (same names) and they replace the
      placeholders automatically; change a path here to use another file. */
   figures: {
-    teaser: 'assets/img/teaser.png',
-    dataMix: 'assets/img/data_mix.png'
+    teaser: 'assets/img/teaser.png?v=20261206a',
+    dataMix: 'assets/img/data_mix.png?v=20261206a'
   }
 };

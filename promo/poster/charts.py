@@ -159,7 +159,7 @@ def method_diagram(W):
         ("Reference-task analysis", "c"), ("Atomic capability decomposition", "c"),
         ("Component variant generation", "c"), ("Task composition", "c"),
         ("Task-quality validation", "v"), ("Decontamination", "v"),
-        ("Real agent rollouts", "r"), ("Data delivery", "r"),
+        ("Agentic rollouts", "r"), ("Training data delivery", "r"),
     ]
     rowh, head_h = 41, 54
     ph = head_h + len(steps) * rowh + 50
@@ -491,7 +491,7 @@ def waterfall_chart(W):
     out = []
     id_w = tw("B11", SM, 700) + 14
     lab_w = max(tw(s["label"], SM) for s in st) + 18
-    val_w = tw("≈3.23×", SM, 700) + 12
+    val_w = tw("3.23×", SM, 700) + 12
     x0, x1 = id_w + lab_w, W - val_w
     vmax = 3.5
     xo = lambda v: x0 + (x1 - x0) * v / vmax
@@ -505,7 +505,7 @@ def waterfall_chart(W):
     for i, s in enumerate(st):
         yc = top + i * row_h + row_h / 2
         proj = s.get("projected", False)
-        key = s["id"] in ("B7", "B11")
+        key = s["id"] == "B11"
         out.append(T(0, yc + cap(SM), s["id"], SM, 700, C["ink"]))
         out.append(T(id_w, yc + cap(SM), s["label"], SM, 400, C["ink2"]))
         a, b = (0.0, s["speedup"]) if i == 0 else (prev, s["speedup"])
@@ -516,6 +516,4 @@ def waterfall_chart(W):
         lab = ("≈" if proj else "") + f"{s['speedup']:.2f}×"
         out.append(T(xo(b) + 8, yc + cap(SM), lab, SM, 700 if key else 500, C["ink"], tnum=True))
         prev = s["speedup"]
-    yb7 = top + 8 * row_h
-    out.append(line(0, yb7, W, yb7, C["line2"], 1.4, ' stroke-dasharray="6 5"'))
     return svg(W, pb + 34, "\n".join(grid + out), "SFT speedup waterfall")

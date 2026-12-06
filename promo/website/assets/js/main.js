@@ -967,7 +967,7 @@
       const s = (k) => [apexRow(k).v10_delta[i], apexRow(k).v11_delta[i]];
       V.slope(el, w, {
         series: [
-          { name: 'Domain Expert', color: C.amber500, values: s('expert'), note: 'Trained only on APEX-Agents 1.0 data.' },
+          { name: 'Domain Expert', color: C.amber500, values: s('expert'), note: 'Trained exclusively on synthetic tasks constructed from APEX-Agents 1.0 references and scored following the 1.0 specification.' },
           { name: 'DomainMix', color: C.lav500, values: s('mix') },
           { name: 'ZGCM-1.5', color: C.blue, values: s('zgcm'), strong: true }
         ],
@@ -1052,7 +1052,7 @@
     B4: 'Full-attention layers move from FlashAttention-2 to FlashAttention-3.',
     B5: 'TF32 for FP32 matrix multiplications speeds up the backward pass of the fused LM-head loss.',
     B6: 'Activation checkpointing keeps selected FlashAttention-3 forward outputs.',
-    B7: 'A higher per-GPU execution budget: the final measured configuration.',
+    B7: 'A higher per-GPU execution budget while keeping the sampler target at 49,152.',
     B8: 'Tensorwise FP8 for selected linear projections.',
     B9: 'The next document is prefetched on the host.',
     B10: 'Device-to-host activation transfers overlap with computation at checkpoint boundaries.',
@@ -1072,7 +1072,7 @@
       return out;
     });
     V.register($('[data-viz="waterfall"]'), (el, w) => V.waterfall(el, w, {
-      stages: stages, measuredId: S.measured_final.stage, projectedId: S.projected_final.stage
+      stages: stages, measuredId: null, projectedId: S.projected_final.stage
     }));
     const M = D.mxfp4;
     V.register($('[data-viz="mxgrid"]'), (el, w) => V.mxgrid(el, w, {
@@ -1119,9 +1119,16 @@
     const paper = (CFG.PAPER_URL || '').trim();
     const m = paper.match(/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})/i);
     const title = D.meta.title.replace(/^ZGCM-1\.5-27B:/, '{ZGCM-1.5-27B}:');
+    const T = D.meta.contributors;
+    const all = [].concat(T.project_lead, T.core, T.contributors);
+    const lines = [];
+    for (let i = 0; i < all.length; i += 6) lines.push(all.slice(i, i + 6).join(' and '));
+    const padKey = m ? 13 : 6;
+    const indent = ' '.repeat(2 + padKey + 4);
+    const authors = lines.join(' and\n' + indent);
     const f = [
       ['title', '{' + title + '}'],
-      ['author', '{{' + D.meta.team + '}}'],
+      ['author', '{' + authors + '}'],
       ['year', '{2026}']
     ];
     if (m) {

@@ -41,14 +41,14 @@
   </script>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/site.css?v=559957892c">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261206a">
 
   <script>document.documentElement.className = 'js';</script>
-  <script src="assets/js/site.config.js?v=c139b85cdc44" defer></script>
-  <script src="assets/js/data.js" defer></script>
-  <script src="assets/js/viz.js" defer></script>
-  <script src="assets/js/main.js?v=eae4640f26" defer></script>
-  <script src="assets/js/bg.js" defer></script>
+  <script src="assets/js/site.config.js?v=20261206a" defer></script>
+  <script src="assets/js/data.js?v=20261206a" defer></script>
+  <script src="assets/js/viz.js?v=20261206a" defer></script>
+  <script src="assets/js/main.js?v=20261206a" defer></script>
+  <script src="assets/js/bg.js?v=20261206a" defer></script>
 </head>
 <body>
 
@@ -204,7 +204,7 @@
         </li>
         <li class="stat">
           <p class="stat__num"><span data-v="p:mxfp4.inference_speedup" data-fmt="2">3.16</span><span class="stat__x">×</span></p>
-          <p class="stat__label">faster inference from native MXFP4 training</p>
+          <p class="stat__label">faster MXFP4 inference via quantization-aware post-training</p>
         </li>
         <li class="stat">
           <p class="stat__num stat__num--word">Open</p>
@@ -286,7 +286,7 @@
         <h3 class="abstract__title">Abstract</h3>
         <div class="abstract__body prose">
           <p>Public benchmarks are a natural guide for post-training: a failed run can pinpoint a missing step, such as an overlooked file or an unverified deliverable. We study <em>benchmaxxing</em> in this sense. Benchmark failures diagnose capability gaps, and the model trains on newly constructed tasks screened for contamination. ZGCM-1.5-27B is a fully open agentic model post-trained from Qwen3.8-27B through <strong>Environment–Task RSI</strong>, which iteratively converts failures into executable tasks and environments and collects verified successful trajectories.</p>
-          <p>ZGCM-1.5-27B improves over its base on all <span data-v="p:in_distribution.derived.settings">16</span> targeted settings, spanning software engineering, terminal operation, professional and workspace workflows, tool use and biological data analysis. It outperforms Nex-N2.5-Pro (397B) on <span data-v="h2h:nex:wins">15</span> settings with <span data-v="h2h:nex:ties">1</span> tie and Ornith-1.5-122B on <span data-v="h2h:ornith:wins">13</span>, and exceeds publicly reported GLM-5.2 scores on <span data-v="h2h:glm:wins">9</span> of <span data-v="h2h:glm:compared">13</span>. On held-out benchmarks it gains on OfficeQA-Pro V2, SWE-bench Pro, HLE w/ tools and ALE. An AI agent made joint SFT <span data-v="p:sft_speedup.projected_final.speedup" data-fmt="2">3.23</span>× faster, and native 4-bit training delivers <span data-v="p:mxfp4.inference_speedup" data-fmt="2">3.16</span>× faster inference.</p>
+          <p>ZGCM-1.5-27B improves over its base on all <span data-v="p:in_distribution.derived.settings">16</span> targeted settings, spanning software engineering, terminal operation, professional and workspace workflows, tool use and biological data analysis. It outperforms Nex-N2.5-Pro (397B) on <span data-v="h2h:nex:wins">15</span> settings with <span data-v="h2h:nex:ties">1</span> tie and Ornith-1.5-122B on <span data-v="h2h:ornith:wins">13</span>, and exceeds publicly reported GLM-5.2 scores on <span data-v="h2h:glm:wins">9</span> of <span data-v="h2h:glm:compared">13</span>. On held-out benchmarks it gains on OfficeQA-Pro V2, SWE-bench Pro, HLE w/ tools and ALE. AI4AI infrastructure optimization and quantization-aware post-training further deliver <span data-v="p:sft_speedup.projected_final.speedup" data-fmt="2">3.23</span>× faster training and <span data-v="p:mxfp4.inference_speedup" data-fmt="2">3.16</span>× faster MXFP4 inference.</p>
           <p>Seven findings distill three lessons: skills belong at rollout time; complementary tasks transfer when capabilities align; and higher benchmark scores can cost user experience. We release the <strong>model weights, training data, environments and infrastructure code</strong>.</p>
         </div>
       </div>
@@ -367,10 +367,10 @@
           </div>
           <div class="fig-card__media">
             <div class="fig-scroll">
-              <img src="assets/img/pipeline.svg" alt="Pipeline diagram: task construction feeds three rollout routes (teacher distillation with DeepSeek-V4.1-Flash or Qwen3.8-Max, skill-assisted teacher distillation with Qwen3.8-Flash, skill-assisted self-distillation with Qwen3.8-27B) into a loop of training a domain expert, evaluation, and filtering and accumulating traces, followed by a mixture-ratio ablation and joint SFT of ZGCM 1.5-27B." width="1725" height="375" loading="lazy" decoding="async">
+              <img src="assets/img/pipeline.svg?v=20261206a" alt="Overview of the ZGCM-1.5-27B post-training pipeline across three stages (01 Construct Tasks, 02 Generate and Refine, 03 Joint SFT): benchmark-specific task and environment construction feeds teacher distillation (DeepSeek-V4.1-Flash or Qwen3.8-Max), skill-assisted teacher distillation (Qwen3.8-Flash), and skill-assisted self-distillation (Qwen3.8-27B) into accumulated trajectories, domain-expert SFT, evaluation, and failure feedback, before merging benchmark and general data for joint SFT of ZGCM-1.5-27B." width="1200" height="412" loading="lazy" decoding="async">
             </div>
           </div>
-          <figcaption class="fig-cap"><span>Skills guide rollout generation and are stripped from student training inputs; evaluation runs skill-free.</span><button class="fig-zoom" type="button" data-zoom="assets/img/pipeline.svg" data-zoom-alt="Post-training pipeline diagram"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge figure</button></figcaption>
+          <figcaption class="fig-cap"><span>Skills guide rollout generation and are stripped from student training inputs; evaluation runs skill-free.</span><button class="fig-zoom" type="button" data-zoom="assets/img/pipeline.svg?v=20261206a" data-zoom-alt="Post-training pipeline diagram"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge figure</button></figcaption>
         </figure>
 
         <figure class="card fig-card reveal">
@@ -382,12 +382,12 @@
           <div class="fig-card__media">
             <div class="fig-scroll">
               <picture>
-                <source srcset="assets/img/task_construction.webp" type="image/webp">
-                <img src="assets/img/task_construction.png" alt="Eight-step task construction pipeline: 1 reference task analysis, 2 atomic capability decomposition, 3 component variant generation, 4 task composition, then 5 task quality validation and 6 decontamination (both must pass), 7 real agent rollouts and 8 data delivery; issues found in rollouts feed back to task composition." width="2400" height="671" loading="lazy" decoding="async">
+                <source srcset="assets/img/task_construction.webp?v=20261206a" type="image/webp">
+                <img src="assets/img/task_construction.png?v=20261206a" alt="Eight-step capability-driven task construction pipeline across 01 Capability-Driven Task Construction (1 reference task analysis, 2 atomic capability decomposition, 3 component variant generation, 4 task composition), 02 Validation (5 task quality validation and 6 decontamination, where both must pass), and 03 Rollout and Delivery (7 agentic rollouts and 8 training data delivery, with rollout issues returning to revise the task)." width="2400" height="740" loading="lazy" decoding="async">
               </picture>
             </div>
           </div>
-          <figcaption class="fig-cap"><span>Difficulty is calibrated through teacher trial runs; revised tasks are validated again as new versions.</span><button class="fig-zoom" type="button" data-zoom="assets/img/task_construction.png" data-zoom-alt="Task construction pipeline diagram"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge figure</button></figcaption>
+          <figcaption class="fig-cap"><span>Difficulty is calibrated through teacher trial runs; revised tasks are validated again as new versions.</span><button class="fig-zoom" type="button" data-zoom="assets/img/task_construction.png?v=20261206a" data-zoom-alt="Task construction pipeline diagram"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge figure</button></figcaption>
         </figure>
       </div>
 
@@ -401,7 +401,7 @@
             <p class="route__num">Route 1</p>
             <h4 class="route__title">Teacher distillation</h4>
             <p class="route__who"><span>Teacher</span>DeepSeek-V4.1-Flash or Qwen3.8-Max</p>
-            <p class="route__body">Executions are sampled directly from a stronger teacher. A one-epoch in-sample check confirms the student improves on the very tasks it trains on before the teacher is adopted.</p>
+            <p class="route__body">Executions are sampled directly from a stronger teacher. A one-epoch in-sample check confirms the student improves on those constructed training task instances before the teacher is adopted.</p>
           </li>
           <li class="route route--skillteacher reveal">
             <p class="route__num">Route 2</p>
@@ -432,23 +432,23 @@
         <div class="datamix__text reveal">
           <p class="kicker kicker--plain">Data mix</p>
           <h3 class="block-title">Benchmark data plus general data, merged into one joint SFT</h3>
-          <p class="block-lede">General data rounds out the mixture: queries from public datasets and earlier collections covering math, search, coding and chat, each re-rolled by Qwen3.8-27B. Per-benchmark datasets merge, smaller ones are upsampled to comparable exposure, and a single joint SFT from the original checkpoint produces ZGCM-1.5-27B.</p>
+          <p class="block-lede">General data rounds out the mixture: queries from public datasets and earlier collections covering math, search, coding and chat, each re-rolled by Qwen3.8-27B. Merging per-benchmark datasets (with smaller ones upsampled) yields <strong><span data-v="p:data_mix.totals.examples" data-fmt="int">23,996</span> training windows</strong>, <strong><span data-v="p:data_mix.totals.supervised_tokens_M" data-fmt="2">481.98</span>M supervised tokens</strong>, and <strong><span data-v="p:data_mix.totals.all_tokens_B" data-fmt="2">1.08</span>B total tokens</strong> (general data: 64.0% of windows, 27.2% of supervised tokens).</p>
           <ul class="tags" aria-label="General data domains">
             <li>Math</li><li>Search</li><li>Coding</li><li>Chat</li>
           </ul>
         </div>
-        <figure class="slot slot--datamix reveal" data-slot="dataMix" style="--slot-ratio: 2.52">
+        <figure class="slot slot--datamix reveal" data-slot="dataMix" style="--slot-ratio: 2.91">
           <div class="slot__frame">
-            <img class="slot__img" src="assets/img/data_mix.png" alt="Composition of the full ZGCM-1.5 training set" loading="lazy" decoding="async"
+            <img class="slot__img" src="assets/img/data_mix.png?v=20261206a" alt="Composition of the full ZGCM-1.5 training set" loading="lazy" decoding="async"
                  onload="this.closest('.slot').classList.add('is-loaded')"
                  onerror="this.closest('.slot').classList.add('is-missing')">
             <div class="slot__ph" aria-hidden="true">
               <svg class="slot__ph-icon"><use href="#i-pie"/></svg>
               <p class="slot__ph-title">Training data composition</p>
-              <p class="slot__ph-meta">Aspect ratio 2.52 : 1 <span>·</span> <code>assets/img/data_mix.png</code></p>
+              <p class="slot__ph-meta">Aspect ratio 2.91 : 1 <span>·</span> <code>assets/img/data_mix.png</code></p>
             </div>
           </div>
-          <figcaption class="fig-cap"><span>Composition of the full training set.</span><button class="fig-zoom" type="button" data-zoom="assets/img/data_mix.png" data-zoom-alt="Training data composition: examples, supervised tokens and all tokens"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge figure</button></figcaption>
+          <figcaption class="fig-cap"><span>Composition of the full training set.</span><button class="fig-zoom" type="button" data-zoom="assets/img/data_mix.png?v=20261206a" data-zoom-alt="Training data composition: examples, supervised tokens and all tokens"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge figure</button></figcaption>
         </figure>
       </div>
 
@@ -461,8 +461,8 @@
           <div><dt>Global batch</dt><dd data-v="p:training_setup.global_batch">64</dd></div>
           <div><dt>Max sequence</dt><dd><span data-v="p:training_setup.max_seq_len" data-fmt="int">262,144</span> tokens</dd></div>
           <div><dt>Hardware</dt><dd><span data-v="p:training_setup.gpus">64</span> GPUs, 8 nodes × 8</dd></div>
-          <div><dt>Parallelism</dt><dd>FSDP2 sharding + 8-way sequence parallelism</dd></div>
-          <div><dt>Precision</dt><dd>BF16 compute, FP32 parameters</dd></div>
+          <div><dt>Parallelism</dt><dd>Fully Sharded Data Parallelism (FSDP) + 8-way context parallelism</dd></div>
+          <div><dt>Precision</dt><dd>FP8 mixed-precision training</dd></div>
         </dl>
       </div>
     </div>
@@ -587,13 +587,13 @@
         </div>
         <div class="fgrid">
           <article class="card finding reveal" aria-labelledby="f1-title">
-            <p class="finding__tag"><b>Finding 1</b>Teacher selection</p>
+            <p class="finding__tag"><b>Finding 1</b>Teacher–student compatibility</p>
             <h4 class="finding__title" id="f1-title">Choose teachers by what the student learns</h4>
-            <p class="finding__body">Solving the task is the prerequisite; the student's response is the deciding test. In pilots on some datasets, fine-tuning on successful DeepSeek-V4.1-Flash trajectories lowered the student's score even on its training tasks, so each candidate teacher now gets a one-epoch in-sample check.</p>
+            <p class="finding__body">Solving the task is the prerequisite; the student's response is the deciding test. In pilots on some synthetic datasets, fine-tuning on successful DeepSeek-V4.1-Flash trajectories lowered the student's score even on the constructed training task instances, so each candidate teacher gets a one-epoch in-sample check.</p>
             <div class="tflow" aria-label="Teacher selection check">
               <div class="tflow__step"><span class="tflow__n">1</span>Successful teacher trajectories</div>
               <div class="tflow__step"><span class="tflow__n">2</span>One-epoch SFT from Qwen3.8-27B</div>
-              <div class="tflow__step"><span class="tflow__n">3</span>Re-score the same task instances</div>
+              <div class="tflow__step"><span class="tflow__n">3</span>Re-score those constructed task instances</div>
               <div class="tflow__split">
                 <div class="tflow__out tflow__out--keep"><b>Score rises</b>Adopt the teacher</div>
                 <div class="tflow__out tflow__out--swap"><b>Score drops</b><span>Try <span class="nw">Qwen3.8-Flash</span> or <span class="nw">Qwen3.8-Max</span></span></div>
@@ -607,7 +607,7 @@
           </article>
 
           <article class="card finding reveal" aria-labelledby="f2-title">
-            <p class="finding__tag"><b>Finding 2</b>Skill-assisted distillation</p>
+            <p class="finding__tag"><b>Finding 2</b>Internalizing rollout-time skills</p>
             <h4 class="finding__title" id="f2-title">Skill-guided trajectories bring the student close to its teacher</h4>
             <p class="finding__body">Qwen3.8-Flash generated <span data-v="p:frontierfinance_skill_distillation.rollouts_generated">425</span> skill-guided rollouts on synthetic financial tasks; <span data-v="p:frontierfinance_skill_distillation.trajectories_retained">407</span> passed validation and the R<sub>all</sub> &gt; 40% filter. Trained on them, Qwen3.8-27B gains <span data-v="p:frontierfinance_skill_distillation.gain_r_all_pp" data-fmt="s2">+9.78</span> points on R<sub>all</sub>, evaluated skill-free.</p>
             <div class="finding__tools">
@@ -626,7 +626,7 @@
           <article class="card finding finding--wide reveal" aria-labelledby="f3-title">
             <div class="finding__split">
               <div>
-                <p class="finding__tag"><b>Finding 3</b>Skill-assisted self-distillation</p>
+                <p class="finding__tag"><b>Finding 3</b>Multi-skill self-distillation</p>
                 <h4 class="finding__title" id="f3-title">Self-distillation with skills matches the skill-prompted base, skill-free</h4>
                 <p class="finding__body">On Toolathlon, six skill versions are pooled. Successful skill-free rollouts on tasks the base already solved combine with skill-guided rollouts on tasks it failed. With the expanded pool of 300+ trajectories, the student reaches <span data-v="tool:expanded" data-fmt="1">70.3</span> skill-free, equal to the base prompted with its best skill.</p>
                 <p class="finding__body">A Workspace-Bench-Lite pilot tells the same story: <span data-v="p:workspace_self_distillation.trajectories">117</span> self-generated trajectories from <span data-v="p:workspace_self_distillation.new_tasks">36</span> new tasks (<span data-v="p:workspace_self_distillation.with_skill">103</span> with a skill, <span data-v="p:workspace_self_distillation.without_skill">14</span> without) lift the rubric score from <span data-v="ws:base:rubric" data-fmt="2">55.77</span> to <span data-v="ws:sft:rubric" data-fmt="2">60.28</span>, skill-free.</p>
@@ -673,7 +673,7 @@
           <article class="card finding finding--wide reveal" aria-labelledby="f5-title">
             <div class="finding__split finding__split--table">
               <div>
-                <p class="finding__tag"><b>Finding 5</b>Complementary-task synergy</p>
+                <p class="finding__tag"><b>Finding 5</b>Synergy &amp; specialization trade-offs</p>
                 <h4 class="finding__title" id="f5-title">Mixed training wins on shared skills; experts win on specialized deliverables</h4>
                 <p class="finding__body">The joint model leads the ablation on all four SWE and terminal benchmarks, AutomationBench and FrontierFinance. Per-benchmark Domain Experts lead on GDPval-AA, APEX-Agents, Toolathlon and Workspace-Bench, where tools and deliverables are specialized.</p>
                 <dl class="abl-legend" id="abl-legend"></dl>
@@ -734,7 +734,7 @@
         <article class="card finding finding--wide reveal" aria-labelledby="f6-title">
           <div class="finding__split">
             <div>
-              <p class="finding__tag"><b>Finding 6</b>Agentic over-reasoning</p>
+              <p class="finding__tag"><b>Finding 6</b>Over-reasoning &amp; user-experience cost</p>
               <h4 class="finding__title" id="f6-title">Longer executions can exhaust the context before delivery</h4>
               <p class="finding__body">On some long-horizon held-out tasks, DomainMix revisits the same hypotheses and repeats tool calls until the context window runs out before it delivers. The traces point to stopping decisions and context management as part of the skill of finishing long tasks.</p>
               <ul class="factrow">
@@ -792,7 +792,7 @@
         <div class="sec-head__copy">
           <p class="kicker"><span class="kicker__num">05</span>Efficiency &amp; AI4AI</p>
           <h2 class="sec-title" id="efficiency-title"><em><span data-v="p:sft_speedup.projected_final.speedup" data-fmt="2">3.23</span>×</em> faster training, <em><span data-v="p:mxfp4.inference_speedup" data-fmt="2">3.16</span>×</em> faster inference</h2>
-          <p class="lede">An AI agent optimized the joint SFT stack stage by stage, and native 4-bit training makes the released model fast to serve. A survey of the team maps where agents already lead data construction.</p>
+          <p class="lede">An AI agent optimized the joint SFT stack stage by stage, and quantization-aware MXFP4 post-training makes the released model fast to serve. A survey of the team maps where agents already lead data construction.</p>
         </div>
         <picture class="kangaroo-guide" data-gesture="assets/img/kangaroo/gestures/efficiency.webp"><img src="assets/img/kangaroo/efficiency.webp?v=2" width="144" height="144" alt="" decoding="async" loading="lazy"></picture>
       </header>
@@ -804,16 +804,15 @@
             <h3 class="card__title">From <span data-v="p:sft_speedup.baseline_time" data-fmt="time">40&nbsp;h&nbsp;58&nbsp;min</span> to <span data-v="p:sft_speedup.projected_final.time" data-fmt="time">12&nbsp;h&nbsp;41&nbsp;min</span> on <span data-v="p:training_setup.gpus">64</span> GPUs</h3>
             <p class="card__body">With the data mixture, supervision masks, global batch and hardware fixed, an agent profiled each configuration, implemented and benchmarked candidate optimizations, and carried forward the changes that cut training time.</p>
             <dl class="kv">
-              <div><dt>Measured, B0–B7</dt><dd><b><span data-v="p:sft_speedup.measured_final.speedup" data-fmt="2">2.73</span>×</b><span data-v="p:sft_speedup.measured_final.time" data-fmt="time">15&nbsp;h&nbsp;01&nbsp;min</span></dd></div>
-              <div><dt>With B8–B11 (≈ projection)</dt><dd><b>≈<span data-v="p:sft_speedup.projected_final.speedup" data-fmt="2">3.23</span>×</b><span data-v="p:sft_speedup.projected_final.time" data-fmt="time">12&nbsp;h&nbsp;41&nbsp;min</span></dd></div>
+              <div><dt>Through stage B7</dt><dd><b><span data-v="p:sft_speedup.measured_final.speedup" data-fmt="2">2.73</span>×</b><span data-v="p:sft_speedup.measured_final.time" data-fmt="time">15&nbsp;h&nbsp;01&nbsp;min</span></dd></div>
+              <div><dt>All 11 stages (B0–B11)</dt><dd><b><span data-v="p:sft_speedup.projected_final.speedup" data-fmt="2">3.23</span>×</b><span data-v="p:sft_speedup.projected_final.time" data-fmt="time">12&nbsp;h&nbsp;41&nbsp;min</span></dd></div>
               <div><dt>Largest single saving</dt><dd><b>B2</b><span><span data-v="p:sft_speedup.milestones.B1" data-fmt="time">40&nbsp;h&nbsp;32&nbsp;min</span> → <span data-v="p:sft_speedup.milestones.B2" data-fmt="time">29&nbsp;h&nbsp;50&nbsp;min</span></span></dd></div>
             </dl>
           </div>
           <div class="waterfall__chart">
             <div class="legend legend--tight">
               <span class="legend__item"><i class="sw sw--bar sw--b0"></i>Baseline</span>
-              <span class="legend__item"><i class="sw sw--bar sw--ours"></i>Measured stage</span>
-              <span class="legend__item"><i class="sw sw--bar sw--proj"></i>≈ Projected stage</span>
+              <span class="legend__item"><i class="sw sw--bar sw--ours"></i>Optimization stage</span>
             </div>
             <div class="viz" data-viz="waterfall" role="group" aria-label="Cumulative speedup of joint SFT by optimization stage"></div>
           </div>
@@ -826,7 +825,7 @@
             <div class="viz" data-viz="mxgrid" role="img" aria-label="400 screened decoder matrices: 340 in MXFP4 and 60 in W8A16, plus the LM head in W8A16"></div>
           </div>
           <div class="mx__text">
-            <p class="card__kicker">Native 4-bit post-training</p>
+            <p class="card__kicker">MXFP4 quantization-aware post-training</p>
             <h3 class="card__title"><span data-v="p:mxfp4.mxfp4_matrices">340</span> of <span data-v="p:mxfp4.screened_decoder_matrices">400</span> decoder matrices train in MXFP4</h3>
             <p class="card__body">A sensitivity screen on the frozen checkpoint chose which matrices keep 8-bit weights. Restoring the large projections of the final two layers lowered WikiText-2 perplexity from <span data-v="p:mxfp4.screen.baseline_wikitext2_ppl" data-fmt="4">8.6709</span> to <span data-v="p:mxfp4.screen.restore_final_two_layers_ppl" data-fmt="4">8.5425</span>; restoring the Gated DeltaNet output projections lowered ARC-Easy choice NLL from <span data-v="p:mxfp4.screen.baseline_arc_easy_nll" data-fmt="4">1.2099</span> to <span data-v="p:mxfp4.screen.restore_gdn_out_proj_nll" data-fmt="4">1.1439</span>. Their union, 60 matrices, plus the LM head trains in W8A16.</p>
             <dl class="specs">
@@ -836,9 +835,28 @@
             </dl>
             <div class="callout4">
               <p class="callout4__num"><span data-v="p:mxfp4.inference_speedup" data-fmt="2">3.16</span><span>×</span></p>
-              <p class="callout4__label">faster inference with native 4-bit training</p>
+              <p class="callout4__label">faster MXFP4 inference (W4A8 serving)</p>
             </div>
           </div>
+        </div>
+        <div class="mx__serving">
+          <div class="mx__serving-copy">
+            <p class="card__kicker">W4A8 serving efficiency · vLLM 0.31.0</p>
+            <h4 class="mx__serving-title">Packed MXFP4 weights cut memory by 65.7% and scale two-GPU throughput to 3.16×</h4>
+            <p class="card__body">Our vLLM adapter loads packed 4-bit MXFP4 weights directly from the checkpoint and quantizes activations per token to FP8 (E4M3) on Tensor Cores, keeping the 61 protected matrices in 8-bit weights with BF16 activations.</p>
+            <dl class="kv">
+              <div><dt>Single 80&nbsp;GB GPU · weight footprint</dt><dd><b>−<span data-v="p:mxfp4.serving.single_gpu.footprint_reduction_pct" data-fmt="1">65.7</span>%</b><span><span data-v="p:mxfp4.serving.single_gpu.bf16_footprint_gib" data-fmt="2">50.22</span> → <span data-v="p:mxfp4.serving.single_gpu.w4a8_footprint_gib" data-fmt="2">17.23</span>&nbsp;GiB</span></dd></div>
+              <div><dt>Single GPU · P95 TTFT (96 × 4K)</dt><dd><b>−<span data-v="p:mxfp4.serving.single_gpu.ttft_reduction_pct" data-fmt="1">75.4</span>%</b><span><span data-v="p:mxfp4.serving.single_gpu.bf16_p95_ttft_s" data-fmt="1">92.3</span> → <span data-v="p:mxfp4.serving.single_gpu.w4a8_p95_ttft_s" data-fmt="1">22.7</span>&nbsp;s · <span data-v="p:mxfp4.serving.single_gpu.throughput_ratio_4k" data-fmt="2">2.16</span>× tok/s</span></dd></div>
+              <div><dt>Single GPU · FP8 KV cache capacity</dt><dd><b><span data-v="p:mxfp4.serving.single_gpu.kv_cache_tokens_fp8_M" data-fmt="2">1.58</span>M</b><span>up from <span data-v="p:mxfp4.serving.single_gpu.kv_cache_tokens_bf16_M" data-fmt="2">0.80</span>M tokens</span></dd></div>
+              <div><dt>Two GPUs (~32&nbsp;GiB/GPU, 96 req)</dt><dd><b><span data-v="p:mxfp4.serving.two_gpus.throughput_ratio" data-fmt="2">3.16</span>×</b><span><span data-v="p:mxfp4.serving.two_gpus.w4a8_tok_s" data-fmt="int">5,302</span> vs <span data-v="p:mxfp4.serving.two_gpus.bf16_tok_s" data-fmt="int">1,678</span>&nbsp;tokens/s</span></dd></div>
+            </dl>
+          </div>
+          <figure class="mx__serving-fig">
+            <div class="fig-scroll fig-scroll--pad">
+              <img src="assets/img/mxfp4_serving.svg?v=20261206a" alt="ZGCM-1.5-27B inference in vLLM: (A) One 80 GB GPU P95 time to first token across 16 to 96 concurrent 4K-input, 1,024-output requests, dropping 75.4% from 92.3s (BF16) to 22.7s (W4A8); (B) Two GPUs (~32 GiB/GPU) aggregate output throughput across 32, 64, and 96 concurrent 128-input, 256-output requests, reaching 5,302 tokens/s (two W4A8 replicas) vs 1,678 tokens/s (one sharded BF16 replica), a 3.16x speedup." width="522" height="184" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="fig-cap"><span>Left: single-GPU P95 TTFT (4,096 in · 1,024 out). Right: two-GPU output throughput (128 in · 256 out; two W4A8 replicas vs one sharded BF16 replica).</span><button class="fig-zoom" type="button" data-zoom="assets/img/mxfp4_serving.svg?v=20261206a" data-zoom-alt="ZGCM-1.5-27B W4A8 vs BF16 inference latency and throughput in vLLM"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Enlarge figure</button></figcaption>
+          </figure>
         </div>
       </div>
 
@@ -936,7 +954,11 @@
         </div>
         <pre class="bib__code" id="bibtex" tabindex="0"><code>@misc{zgcm2026zgcm15,
   title  = {{ZGCM-1.5-27B}: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training},
-  author = {{ZGCM Team}},
+  author = {Haoxiang Guan and Jiyan He and Yifei Shen and Xiaoqing Zhang and Shuai Chen and Zhangquan Chen and
+            Wenjun Feng and Jinghao Guo and Guang Liang and Xinping Lei and Hao Liu and Shuai Liu and
+            Yuxuan Ren and Jinbo Sun and Chuyang Wei and Yantai Xie and Yanzhi Zhang and Kexin Zhou and
+            Minghang Zhu and Kai Chen and Yitong Duan and Weiyang Jin and Tie-Yan Liu and Duyu Tang and
+            Yu Shi and Zihan Zhang and Shuxin Zheng},
   year   = {2026},
   note   = {Zhongguancun Academy and Zhongguancun Institute of Artificial Intelligence},
   url    = {https://github.com/zgcagi/ZGCM-1.5}
@@ -968,7 +990,7 @@
           <div class="team__col">
             <p class="team__role">Contributors <span>alphabetical</span></p>
             <ul class="team__names" data-team="contributors">
-              <li>Yitong Duan</li><li>Weiyang Jin</li><li>Tie-Yan Liu</li><li>Duyu Tang</li><li>Yu Shi</li><li>Shizhao Sun</li><li>Zihan Zhang</li><li>Shuxin Zheng</li>
+              <li>Kai Chen</li><li>Yitong Duan</li><li>Weiyang Jin</li><li>Tie-Yan Liu</li><li>Duyu Tang</li><li>Yu Shi</li><li>Zihan Zhang</li><li>Shuxin Zheng</li>
             </ul>
           </div>
         </div>
