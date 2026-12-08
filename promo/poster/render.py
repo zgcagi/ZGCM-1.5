@@ -147,7 +147,7 @@ def slot_html(stem, size_cm, fig):
 
 # ------------------------------------------------------------------ QR codes and links
 QR_META = {"code": ("Code", "GitHub"), "model": ("Model", "Hugging Face"), "data": ("Data", "Hugging Face"),
-           "paper": ("Report", "PDF")}
+           "paper": ("Paper", "arXiv")}
 
 
 def qr_src(key, url):
@@ -180,7 +180,7 @@ def links_html():
     for key in ("code", "model", "data", "paper"):
         url = CONFIG["links"].get(key)
         if url:
-            label = "Read the technical report (PDF)" if key == "paper" else re.sub(r"^https?://", "", url)
+            label = re.sub(r"^https?://", "", url)
             rows.append(f'<dt>{QR_META[key][0]}</dt><dd><a href="{charts.esc(url)}">{charts.esc(label)}</a></dd>')
     contact = CONFIG.get("contact")
     c = f'<p class="rel-contact">Contact: {charts.esc(contact)}</p>' if contact else ""

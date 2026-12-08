@@ -1132,7 +1132,7 @@
       ['year', '{2026}']
     ];
     if (m) {
-      f.push(['eprint', '{' + m[1] + '}'], ['archivePrefix', '{arXiv}'], ['note', '{arXiv preprint arXiv:' + m[1] + '}'], ['url', '{https://arxiv.org/abs/' + m[1] + '}']);
+      f.push(['eprint', '{' + m[1] + '}'], ['archivePrefix', '{arXiv}'], ['primaryClass', '{cs.AI}'], ['url', '{https://arxiv.org/abs/' + m[1] + '}']);
     } else {
       f.push(['note', '{' + D.meta.affiliations.join(' and ') + '}'], ['url', '{' + (paper || (CFG.links || {}).code || D.meta.links.code) + '}']);
     }

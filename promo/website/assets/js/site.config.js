@@ -6,7 +6,7 @@ window.ZGCM_CONFIG = {
      The hero "Paper" button, the footer link and the BibTeX entry
      (eprint / archivePrefix / url) all update from this one value.
      While it is empty, the Paper button shows a "soon" badge. */
-  PAPER_URL: 'https://github.com/zgcagi/ZGCM-1.5/blob/main/docs/ZGCM-1.5_Technical_Report.pdf',
+  PAPER_URL: 'https://arxiv.org/abs/2612.09708',
 
   links: {
     code: 'https://github.com/zgcagi/ZGCM-1.5',
@@ -25,9 +25,9 @@ window.ZGCM_CONFIG = {
   /* Intro video. The player appears as soon as the MP4 exists;
      until then the frame shows a designed placeholder. */
   video: {
-    src: 'assets/video/zgcm15_intro.mp4?v=e457974f9ddb',
+    src: 'assets/video/zgcm15_intro.mp4?v=cb44235ba9d0',
     captions: 'assets/video/zgcm15_intro.vtt?v=3b84b51b10e4',
-    poster: 'assets/video/zgcm15_intro_poster.jpg?v=be2c0dbaa941'
+    poster: 'assets/video/zgcm15_intro_poster.jpg?v=3e985dafc698'
   },
 
   /* Figure slots. Drop the files in place (same names) and they replace the

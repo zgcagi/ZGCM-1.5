@@ -28,7 +28,7 @@ E.scene({
     });
     const L = D.meta.links;
     const links = [["code", "Code", "GitHub · fp8-training/"], ["model", "Model", "Hugging Face · weights"],
-      ["data", "Data", "Hugging Face · trajectories"], ["paper", "Technical report", "GitHub · PDF"]].filter(([key]) => L[key]);
+      ["data", "Data", "Hugging Face · trajectories"], ["paper", "Paper", "arXiv · 2612.09708"]].filter(([key]) => L[key]);
     const column = 1728 / links.length;
     st.links = links.map(([key, label, detail], i) => {
       const n = E.box(root, 96 + i * column, 512, column, 390, "");

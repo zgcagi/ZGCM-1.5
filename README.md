@@ -8,7 +8,7 @@ ZGCM Team · Zhongguancun Academy · Zhongguancun Institute of Artificial Intell
 <p align="center">
   <a href="#wechat-community"><img src="assets/icons/wechat.svg" width="18" height="18" alt=""> <b>WeChat Community</b></a>
   &nbsp;·&nbsp;
-  <a href="docs/ZGCM-1.5_Technical_Report.pdf">📄 Tech Report</a>
+  <a href="https://arxiv.org/abs/2612.09708">📄 Tech Report</a>
   &nbsp;·&nbsp;
   <a href="https://zgcagi.github.io/ZGCM-1.5/">🌐 Project Page</a>
   &nbsp;·&nbsp;
@@ -241,7 +241,7 @@ print(processor.decode(output_ids, skip_special_tokens=True))
 
 | Resource | Location |
 | --- | --- |
-| Technical report | [`docs/ZGCM-1.5_Technical_Report.pdf`](docs/ZGCM-1.5_Technical_Report.pdf) |
+| Technical report | [arXiv:2612.09708](https://arxiv.org/abs/2612.09708) |
 | Model weights | [`zgcagi/ZGCM-1.5-27B`](https://huggingface.co/zgcagi/ZGCM-1.5-27B) |
 | Post-training dataset | [`zgcagi/ZGCM-1.5-Data`](https://huggingface.co/datasets/zgcagi/ZGCM-1.5-Data) |
 | Project page & intro video | [zgcagi.github.io/ZGCM-1.5](https://zgcagi.github.io/ZGCM-1.5/) · [Intro Video](https://zgcagi.github.io/ZGCM-1.5/#video) |
@@ -255,7 +255,6 @@ Each top-level directory in this repository is self-contained with its own setup
 | --- | --- | --- |
 | [`fp8-training/`](fp8-training/) | Zero-patch Megatron-LM 262K FP8 SFT framework (`CP=8`, Megatron-FSDP v1, L² THD packing, FA3 replay cache) | [`fp8-training/README.md`](fp8-training/README.md) · [中文说明](fp8-training/README_zh.md) |
 | [`promo/`](promo/) | Source and build pipelines for the project website, narrated intro video, and poster | [`promo/README.md`](promo/README.md) |
-| [`docs/`](docs/) | Technical report and documentation | [`docs/ZGCM-1.5_Technical_Report.pdf`](docs/ZGCM-1.5_Technical_Report.pdf) |
 
 To reproduce 262K FP8 SFT with [`fp8-training/`](fp8-training/):
 1. Build the pinned environment via `fp8-training/environment/setup_env.sh`.
@@ -277,7 +276,9 @@ If you find ZGCM-1.5 useful in your research, please cite our technical report:
   title={ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training},
   author={Haoxiang Guan and Jiyan He and Yifei Shen and Xiaoqing Zhang and Shuai Chen and Zhangquan Chen and Wenjun Feng and Jinghao Guo and Guang Liang and Xinping Lei and Hao Liu and Shuai Liu and Yuxuan Ren and Jinbo Sun and Chuyang Wei and Yantai Xie and Yanzhi Zhang and Kexin Zhou and Minghang Zhu and Kai Chen and Yitong Duan and Weiyang Jin and Tie-Yan Liu and Duyu Tang and Yu Shi and Zihan Zhang and Shuxin Zheng},
   year={2026},
-  note={Zhongguancun Academy and Zhongguancun Institute of Artificial Intelligence},
-  url={https://github.com/zgcagi/ZGCM-1.5}
+  eprint={2612.09708},
+  archivePrefix={arXiv},
+  primaryClass={cs.AI},
+  url={https://arxiv.org/abs/2612.09708}
 }
 ```

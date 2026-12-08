@@ -19,7 +19,7 @@ All three read their numbers from `shared/data.json`, transcribed from the paper
 
 ## Paper link
 
-The website, poster and video link to the repository's technical report PDF. To change its destination,
+The website, poster and video link to the arXiv paper (`https://arxiv.org/abs/2612.09708`). To change its destination,
 update `PAPER_URL` in `website/assets/js/site.config.js`, `meta.links.paper` in `shared/data.json` and
 `links.paper` in `poster/config.json`, then rebuild the media.
 
