@@ -464,12 +464,13 @@
     const table = $('#board-table');
     if (!table) return;
     const cols = ID.columns;
-    const small = cols.filter((c) => !MODELS[c].reference);
+    const small = cols.filter((c) => !MODELS[c].reference && !MODELS[c].quantized);
     const groups = Array.from(new Set(ID.rows.map((r) => r.group)));
     const st = { group: 'all', sort: null, dir: 'desc', delta: false };
-    const colCls = (c) => [c === 'zgcm' ? 'col-ours' : '', MODELS[c].reference ? 'col-ref' : '',
+    const colCls = (c) => [MODELS[c].ours ? 'col-ours' : '', MODELS[c].reference ? 'col-ref' : '',
       c === cols.find((x) => MODELS[x].reference) ? 'col-ref-first' : ''].join(' ').trim();
     const splitName = (m) => {
+      if (m.quantized) return ['ZGCM-1.5-MXFP4', 'W4A8'];
       if (m.name.endsWith('-' + m.params)) return [m.name.slice(0, -(m.params.length + 1)), ''];
       const parts = m.name.split('-');
       const last = parts[parts.length - 1];
@@ -811,13 +812,14 @@
       { k: 'qwen', name: 'Qwen3.8-27B', sub: '27B · base' },
       { k: 'arex', name: 'AREX-2-27B', sub: '27B' },
       { k: 'zgcm', name: 'ZGCM-1.5-27B', sub: '27B · ours', cls: 'col-ours' },
+      { k: 'zgcm_mxfp4', name: 'ZGCM-1.5-27B-MXFP4', sub: 'W4A8 · 27B · ours', cls: 'col-ours' },
       { k: 'glm_public', name: 'GLM-5.2', sub: '744B · public reference', cls: 'col-ref' }
     ];
     const thead = h('thead');
     const g = h('tr', 'grp-row');
     g.appendChild(h('th'));
     const g1 = h('th', null, 'Controlled evaluation');
-    g1.colSpan = 3;
+    g1.colSpan = 4;
     g1.scope = 'colgroup';
     const g2 = h('th', 'grp--ref col-ref', 'Public reference');
     g2.scope = 'col';
@@ -854,9 +856,10 @@
         else {
           td.textContent = fmt(v);
           if (c.k !== 'glm_public' && v === top) td.classList.add('top');
-          if (c.k === 'zgcm') {
-            const d = h('span', 'dchip ' + (r.delta_vs_base >= 0 ? 'dchip--pos' : 'dchip--neg'), fmtS(r.delta_vs_base));
-            d.setAttribute('aria-label', 'change versus base ' + fmtS(r.delta_vs_base));
+          if (c.k === 'zgcm' || c.k === 'zgcm_mxfp4') {
+            const dv = c.k === 'zgcm' ? r.delta_vs_base : +(v - r.qwen).toFixed(2);
+            const d = h('span', 'dchip ' + (dv >= 0 ? 'dchip--pos' : 'dchip--neg'), fmtS(dv));
+            d.setAttribute('aria-label', 'change versus base ' + fmtS(dv));
             td.appendChild(d);
           }
         }

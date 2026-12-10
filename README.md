@@ -63,29 +63,29 @@ Scan the QR code to join the ZGCM-1.5 community group. Click the image to open i
 
 Scores are percentages except for GDPval-AA v2 (Elo). Among open-weight models below 400B total parameters, **bold** marks the best score on each row and <u>underline</u> marks the second-best. Public flagship scores (`*`) are external references that may differ in harness, inference budget, or task split.
 
-| Benchmark | **ZGCM-1.5-27B** | Qwen3.8-27B | AREX-2-27B | Nanbeige4.3-33B | Ornith-1.5-122B | Naive-N0.5-Flash (309B) | Nex-N2.5-Pro (397B) | GLM-5.2 (744B)* | Kimi K3 (2.8T)* |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Software Engineering & Terminal** | | | | | | | | | |
-| DeepSWE v1.1 | 57.50 | 42.20 | 38.90 | <u>63.70</u> | 25.70 | **67.80** | 55.80 | 43.78 | 68.51 |
-| NL2Repo (OpenHands) | **50.01** | 44.83 | 38.72 | 41.37 | 43.91 | <u>49.59</u> | 43.54 | 48.90 | 63.10 |
-| SWE Atlas QnA | **58.06** | 47.37 | 34.68 | <u>50.80</u> | 50.00 | — | 31.45 | 48.12 | 65.32 |
-| Terminal-Bench 2.1 | <u>83.15</u> | 70.79 | 73.03 | 80.90 | 81.20 | **86.70** | 82.70 | 82.70 | 88.30 |
-| **Professional & Financial Research** | | | | | | | | | |
-| GDPval-AA v2 (Elo) | **1602** | 1427 | 1267 | 1348 | 1245 | — | <u>1536</u> | 1524 | 1687 |
-| AutomationBench (Pass@1) | <u>50.08</u> | 40.00 | 32.17 | **56.33** | 21.33 | 30.58 | 38.17 | 26.17 | 46.67 |
-| APEX-Agents 1.0 (Mean) | <u>44.56</u> | 43.33 | 41.42 | 34.87 | **48.07** | 21.14 | 36.28 | 52.20 | 55.40 |
-| APEX-Agents 1.0 (Pass@1) | <u>31.46</u> | 29.79 | 27.50 | 21.94 | **32.08** | 8.33 | 23.54 | 35.60 | 39.30 |
-| FrontierFinance | **59.02** | <u>48.37</u> | 42.79 | 47.86 | 33.81 | — | 37.90 | 42.80 | 46.40 |
-| **Tool Use & Procedural Skills** | | | | | | | | | |
-| Toolathlon-Verified (Pass@1) | 68.50 | 65.70 | 54.60 | **74.00** | <u>70.80</u> | — | 68.50 | 59.88 | 76.54 |
-| SkillsBench | **51.82** | 38.38 | 39.54 | <u>43.79</u> | 30.47 | 30.89 | 20.33 | 45.08 | 51.90 |
-| **Document & Workspace Workflows** | | | | | | | | | |
-| Workspace-Bench (Success) | **12.63** | <u>9.54</u> | 8.25 | 8.76 | 7.47 | 4.12 | 3.35 | — | — |
-| Workspace-Bench (Micro Rubric) | **57.24** | <u>57.22</u> | 52.01 | 46.64 | 51.06 | 40.11 | 24.74 | — | — |
-| Workspace-Bench-Lite (Success) | **22.00** | <u>18.00</u> | 15.00 | 16.00 | 13.00 | 7.00 | 6.00 | — | — |
-| Workspace-Bench-Lite (Micro Rubric) | **67.30** | <u>63.51</u> | 58.81 | 51.57 | 55.62 | 48.43 | 29.62 | 69.30 | 72.38 |
-| **Biological Data Analysis** | | | | | | | | | |
-| BioMysteryBench | **62.20** | 55.56 | 52.22 | 44.44 | 57.78 | <u>58.89</u> | 57.78 | 64.40 | 72.59 |
+| Benchmark | **ZGCM-1.5-27B** | **ZGCM-1.5-27B-MXFP4** | Qwen3.8-27B | AREX-2-27B | Nanbeige4.3-33B | Ornith-1.5-122B | Naive-N0.5-Flash (309B) | Nex-N2.5-Pro (397B) | GLM-5.2 (744B)* | Kimi K3 (2.8T)* |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Software Engineering & Terminal** | | | | | | | | | | |
+| DeepSWE v1.1 | 57.50 | 52.50 | 42.20 | 38.90 | <u>63.70</u> | 25.70 | **67.80** | 55.80 | 43.78 | 68.51 |
+| NL2Repo (OpenHands) | **50.01** | 48.41 | 44.83 | 38.72 | 41.37 | 43.91 | <u>49.59</u> | 43.54 | 48.90 | 63.10 |
+| SWE Atlas QnA | **58.06** | 56.45 | 47.37 | 34.68 | <u>50.80</u> | 50.00 | — | 31.45 | 48.12 | 65.32 |
+| Terminal-Bench 2.1 | <u>83.15</u> | 80.90 | 70.79 | 73.03 | 80.90 | 81.20 | **86.70** | 82.70 | 82.70 | 88.30 |
+| **Professional & Financial Research** | | | | | | | | | | |
+| GDPval-AA v2 (Elo) | **1602** | 1573 | 1427 | 1267 | 1348 | 1245 | — | <u>1536</u> | 1524 | 1687 |
+| AutomationBench (Pass@1) | <u>50.08</u> | 51.83 | 40.00 | 32.17 | **56.33** | 21.33 | 30.58 | 38.17 | 26.17 | 46.67 |
+| APEX-Agents 1.0 (Mean) | <u>44.56</u> | 45.11 | 43.33 | 41.42 | 34.87 | **48.07** | 21.14 | 36.28 | 52.20 | 55.40 |
+| APEX-Agents 1.0 (Pass@1) | <u>31.46</u> | 31.67 | 29.79 | 27.50 | 21.94 | **32.08** | 8.33 | 23.54 | 35.60 | 39.30 |
+| FrontierFinance | **59.02** | 58.68 | <u>48.37</u> | 42.79 | 47.86 | 33.81 | — | 37.90 | 42.80 | 46.40 |
+| **Tool Use & Procedural Skills** | | | | | | | | | | |
+| Toolathlon-Verified (Pass@1) | 68.50 | 68.50 | 65.70 | 54.60 | **74.00** | <u>70.80</u> | — | 68.50 | 59.88 | 76.54 |
+| SkillsBench | **51.82** | 50.72 | 38.38 | 39.54 | <u>43.79</u> | 30.47 | 30.89 | 20.33 | 45.08 | 51.90 |
+| **Document & Workspace Workflows** | | | | | | | | | | |
+| Workspace-Bench (Success) | **12.63** | 11.34 | <u>9.54</u> | 8.25 | 8.76 | 7.47 | 4.12 | 3.35 | — | — |
+| Workspace-Bench (Micro Rubric) | **57.24** | 56.97 | <u>57.22</u> | 52.01 | 46.64 | 51.06 | 40.11 | 24.74 | — | — |
+| Workspace-Bench-Lite (Success) | **22.00** | 19.00 | <u>18.00</u> | 15.00 | 16.00 | 13.00 | 7.00 | 6.00 | — | — |
+| Workspace-Bench-Lite (Micro Rubric) | **67.30** | 63.08 | <u>63.51</u> | 58.81 | 51.57 | 55.62 | 48.43 | 29.62 | 69.30 | 72.38 |
+| **Biological Data Analysis** | | | | | | | | | | |
+| BioMysteryBench | **62.20** | 59.55 | 55.56 | 52.22 | 44.44 | 57.78 | <u>58.89</u> | 57.78 | 64.40 | 72.59 |
 
 ### Out-of-distribution generalization & evaluator shift
 
@@ -96,6 +96,7 @@ Held-out benchmarks are strictly excluded from task synthesis and training. Qwen
 | Qwen3.8-27B | <u>51.03</u> | <u>44.43</u> | <u>17.14</u> | 33.33 | **20.00** | 40.70 | 53.60 |
 | AREX-2-27B | **56.19** | 41.89 | 15.24 | <u>35.56</u> | <u>16.00</u> | <u>42.10</u> | <u>58.20</u> |
 | **ZGCM-1.5-27B** | 46.04 | **45.94** | **21.50** | **43.33** | <u>16.00</u> | **45.40** | **59.10** |
+| **ZGCM-1.5-27B-MXFP4** | 52.69 | 41.29 | 15.24 | 47.78 | 22.00 | 46.30 | 55.50 |
 | *GLM-5.2-744B† (Public Ref.)* | *—* | *—* | *20.39* | *40.00* | *12.40* | *54.70* | *62.10* |
 
 To test robustness when a benchmark updates its evaluator and rubrics (`APEX-Agents 1.0 → 1.1`), we compare single-benchmark specialization (`Domain Expert`) against multi-domain consolidation (`DomainMix` and full `ZGCM-1.5-27B`):
@@ -106,6 +107,7 @@ To test robustness when a benchmark updates its evaluator and rubrics (`APEX-Age
 | ZGCM-1.5 Domain Expert | **49.06** / **33.89** | +5.73 / +4.10 | 48.83 / 37.50 | -12.87 / -9.58 |
 | ZGCM-1.5 DomainMix | 44.37 / <u>32.08</u> | +1.04 / +2.29 | <u>70.26</u> / <u>57.08</u> | +8.56 / +10.00 |
 | **ZGCM-1.5-27B** | <u>44.56</u> / 31.46 | +1.23 / +1.67 | **70.37** / **59.17** | **+8.67 / +12.09** |
+| **ZGCM-1.5-27B-MXFP4** | 45.11 / 31.67 | +1.78 / +1.88 | 70.06 / 59.17 | +8.36 / +12.09 |
 
 ### Seven key findings
 

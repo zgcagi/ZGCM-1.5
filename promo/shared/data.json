@@ -64,6 +64,14 @@
    "ours": true
   },
   {
+   "id": "zgcm_mxfp4",
+   "name": "ZGCM-1.5-27B-MXFP4",
+   "params": "27B",
+   "group": "Below 100B",
+   "ours": true,
+   "quantized": true
+  },
+  {
    "id": "qwen",
    "name": "Qwen3.8-27B",
    "params": "27B",
@@ -118,6 +126,7 @@
  "in_distribution": {
   "columns": [
    "zgcm",
+   "zgcm_mxfp4",
    "qwen",
    "arex",
    "nanbeige",
@@ -134,6 +143,7 @@
     "unit": "%",
     "scores": {
      "zgcm": 57.5,
+     "zgcm_mxfp4": 52.5,
      "qwen": 42.2,
      "arex": 38.9,
      "nanbeige": 63.7,
@@ -152,6 +162,7 @@
     "unit": "%",
     "scores": {
      "zgcm": 50.01,
+     "zgcm_mxfp4": 48.41,
      "qwen": 44.83,
      "arex": 38.72,
      "nanbeige": 41.37,
@@ -170,6 +181,7 @@
     "unit": "%",
     "scores": {
      "zgcm": 58.06,
+     "zgcm_mxfp4": 56.45,
      "qwen": 47.37,
      "arex": 34.68,
      "nanbeige": 50.8,
@@ -188,6 +200,7 @@
     "unit": "%",
     "scores": {
      "zgcm": 83.15,
+     "zgcm_mxfp4": 80.9,
      "qwen": 70.79,
      "arex": 73.03,
      "nanbeige": 80.9,
@@ -206,6 +219,7 @@
     "unit": "Elo",
     "scores": {
      "zgcm": 1602,
+     "zgcm_mxfp4": 1573,
      "qwen": 1427,
      "arex": 1267,
      "nanbeige": 1348,
@@ -224,6 +238,7 @@
     "unit": "%",
     "scores": {
      "zgcm": 50.08,
+     "zgcm_mxfp4": 51.83,
      "qwen": 40.0,
      "arex": 32.17,
      "nanbeige": 56.33,
@@ -242,6 +257,7 @@
     "unit": "%",
     "scores": {
      "zgcm": 44.56,
+     "zgcm_mxfp4": 45.11,
      "qwen": 43.33,
      "arex": 41.42,
      "nanbeige": 34.87,
@@ -260,6 +276,7 @@
     "unit": "%",
     "scores": {
      "zgcm": 31.46,
+     "zgcm_mxfp4": 31.67,
      "qwen": 29.79,
      "arex": 27.5,
      "nanbeige": 21.94,
@@ -278,6 +295,7 @@
     "unit": "%",
     "scores": {
      "zgcm": 59.02,
+     "zgcm_mxfp4": 58.68,
      "qwen": 48.37,
      "arex": 42.79,
      "nanbeige": 47.86,
@@ -296,6 +314,7 @@
     "unit": "%",
     "scores": {
      "zgcm": 68.5,
+     "zgcm_mxfp4": 68.5,
      "qwen": 65.7,
      "arex": 54.6,
      "nanbeige": 74.0,
@@ -314,6 +333,7 @@
     "unit": "%",
     "scores": {
      "zgcm": 51.82,
+     "zgcm_mxfp4": 50.72,
      "qwen": 38.38,
      "arex": 39.54,
      "nanbeige": 43.79,
@@ -332,6 +352,7 @@
     "unit": "%",
     "scores": {
      "zgcm": 12.63,
+     "zgcm_mxfp4": 11.34,
      "qwen": 9.54,
      "arex": 8.25,
      "nanbeige": 8.76,
@@ -350,6 +371,7 @@
     "unit": "%",
     "scores": {
      "zgcm": 57.24,
+     "zgcm_mxfp4": 56.97,
      "qwen": 57.22,
      "arex": 52.01,
      "nanbeige": 46.64,
@@ -368,6 +390,7 @@
     "unit": "%",
     "scores": {
      "zgcm": 22.0,
+     "zgcm_mxfp4": 19.0,
      "qwen": 18.0,
      "arex": 15.0,
      "nanbeige": 16.0,
@@ -386,6 +409,7 @@
     "unit": "%",
     "scores": {
      "zgcm": 67.3,
+     "zgcm_mxfp4": 63.08,
      "qwen": 63.51,
      "arex": 58.81,
      "nanbeige": 51.57,
@@ -404,6 +428,7 @@
     "unit": "%",
     "scores": {
      "zgcm": 62.2,
+     "zgcm_mxfp4": 59.55,
      "qwen": 55.56,
      "arex": 52.22,
      "nanbeige": 44.44,
@@ -490,6 +515,7 @@
    "qwen",
    "arex",
    "zgcm",
+   "zgcm_mxfp4",
    "glm_public"
   ],
   "rows": [
@@ -499,7 +525,8 @@
     "arex": 56.19,
     "zgcm": 46.04,
     "glm_public": null,
-    "delta_vs_base": -4.99
+    "delta_vs_base": -4.99,
+    "zgcm_mxfp4": 52.69
    },
    {
     "benchmark": "ALE (Score)",
@@ -507,7 +534,8 @@
     "arex": 41.89,
     "zgcm": 45.94,
     "glm_public": null,
-    "delta_vs_base": 1.51
+    "delta_vs_base": 1.51,
+    "zgcm_mxfp4": 41.29
    },
    {
     "benchmark": "ALE (Pass Rate)",
@@ -515,7 +543,8 @@
     "arex": 15.24,
     "zgcm": 21.5,
     "glm_public": 20.39,
-    "delta_vs_base": 4.36
+    "delta_vs_base": 4.36,
+    "zgcm_mxfp4": 15.24
    },
    {
     "benchmark": "OfficeQA-Pro V2",
@@ -523,7 +552,8 @@
     "arex": 35.56,
     "zgcm": 43.33,
     "glm_public": 40.0,
-    "delta_vs_base": 10.0
+    "delta_vs_base": 10.0,
+    "zgcm_mxfp4": 47.78
    },
    {
     "benchmark": "BankerToolBench (Pass@1)",
@@ -531,7 +561,8 @@
     "arex": 16.0,
     "zgcm": 16.0,
     "glm_public": 12.4,
-    "delta_vs_base": -4.0
+    "delta_vs_base": -4.0,
+    "zgcm_mxfp4": 22.0
    },
    {
     "benchmark": "HLE w/ Tools (216-task subset)",
@@ -539,7 +570,8 @@
     "arex": 42.1,
     "zgcm": 45.4,
     "glm_public": 54.7,
-    "delta_vs_base": 4.7
+    "delta_vs_base": 4.7,
+    "zgcm_mxfp4": 46.3
    },
    {
     "benchmark": "SWE-bench Pro (110-task subset)",
@@ -547,7 +579,8 @@
     "arex": 58.2,
     "zgcm": 59.1,
     "glm_public": 62.1,
-    "delta_vs_base": 5.5
+    "delta_vs_base": 5.5,
+    "zgcm_mxfp4": 55.5
    }
   ],
   "caption": "Qwen3.8-27B, AREX-2-27B and ZGCM-1.5-27B use identical task subsets and evaluation settings. GLM-5.2 values are publicly reported references from different benchmark versions, task sets or harnesses."
@@ -1064,7 +1097,7 @@
     "bf16_p95_ttft_s": 92.3,
     "w4a8_p95_ttft_s": 22.7,
     "ttft_reduction_pct": 75.4,
-    "kv_cache_tokens_bf16_M": 0.80,
+    "kv_cache_tokens_bf16_M": 0.8,
     "kv_cache_tokens_fp8_M": 1.58
    },
    "two_gpus": {
