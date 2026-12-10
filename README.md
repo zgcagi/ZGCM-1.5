@@ -191,7 +191,7 @@ A diagnostic sensitivity screen on WikiText-2 and ARC-Easy identified two quanti
 
 ### Per-token W4A8 on one H100
 
-To serve the packed MXFP4 checkpoint on one H100 80 GB with vLLM, follow the ZGCM-Infer deployment guide. [English quickstart](https://github.com/zgcagi/ZGCM-Infer#deploy-on-one-h100) · [中文部署教程](https://github.com/zgcagi/ZGCM-Infer/blob/main/docs/deploy-per-token.md)
+To serve the [packed MXFP4 checkpoint](https://huggingface.co/zgcagi/ZGCM-1.5-27B-MXFP4) on one H100 80 GB with vLLM, follow the ZGCM-Infer deployment guide. [English quickstart](https://github.com/zgcagi/ZGCM-Infer#deploy-on-one-h100) · [中文部署教程](https://github.com/zgcagi/ZGCM-Infer/blob/main/docs/deploy-per-token.md)
 
 ### Serving with vLLM
 
@@ -249,6 +249,7 @@ print(processor.decode(output_ids, skip_special_tokens=True))
 | --- | --- |
 | Technical report | [arXiv:2612.09708](https://arxiv.org/abs/2612.09708) |
 | Model weights | [`zgcagi/ZGCM-1.5-27B`](https://huggingface.co/zgcagi/ZGCM-1.5-27B) |
+| MXFP4 weights (W4A8) | [`zgcagi/ZGCM-1.5-27B-MXFP4`](https://huggingface.co/zgcagi/ZGCM-1.5-27B-MXFP4) |
 | Per-token W4A8 inference code and deployment guide | [`zgcagi/ZGCM-Infer`](https://github.com/zgcagi/ZGCM-Infer) |
 | Post-training dataset | [`zgcagi/ZGCM-1.5-Data`](https://huggingface.co/datasets/zgcagi/ZGCM-1.5-Data) |
 | Project page & intro video | [zgcagi.github.io/ZGCM-1.5](https://zgcagi.github.io/ZGCM-1.5/) · [Intro Video](https://zgcagi.github.io/ZGCM-1.5/#video) |
